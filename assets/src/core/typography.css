@@ -36,6 +36,7 @@ h2 {
     font-weight: 700;
     line-height: 1.25;
     color: var(--text-light);
+    margin-block: 56px 20px;
 }
 
 h3 {
@@ -43,14 +44,52 @@ h3 {
     font-weight: 700;
     line-height: 1.35;
     color: var(--text-light);
+    margin-block: 32px 12px;
 }
 
-p {
+p,
+li {
     color: #A0A0A0;
-    line-height: 1.7;
+    line-height: 1.85;
 }
 
+/* حاشیهٔ سراسری پاراگراف */
+p {
+    margin-block: 0 18px;
+}
 
+/* آخرین پاراگراف در هر بلوک، فاصلهٔ پایین نگیرد */
+p:last-child {
+    margin-block-end: 0;
+}
+
+/* اولین هدینگ در هر بلوک، فاصلهٔ بالا نگیرد (الگوی عمومی تایپوگرافی) */
+h2:first-child,
+h3:first-child {
+    margin-block-start: 0;
+}
+
+/* افزایش خط‌فاصله در موبایل */
+@media (max-width: 768px) {
+    p,
+    li {
+        line-height: 1.95;
+    }
+}
+
+/* ── Lists ── */
+ul,
+ol {
+    padding-inline-start: 24px;
+}
+
+li {
+    margin-block-end: 8px;
+}
+
+li:last-child {
+    margin-block-end: 0;
+}
 /* :::::::::::::::::::::::::: SPLIT TEXT / GSAP PROTECTION :::::::::::::::::::::::::: */
 
 .split-title .word,
@@ -255,6 +294,348 @@ h1.split-title {
     font-weight: 400;
 }
 
+/* :::::::::::::::::::::::::: BLOG ARTICLE TYPOGRAPHY :::::::::::::::::::::::::: */
+
+/* ── Article meta ──────────────────────────────────── */
+.author-name {
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.telemetry-item time,
+.telemetry-item span:not(.eyebrow) {
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.telemetry-badge {
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+/* ── Featured media caption (blog-scoped to avoid clashing with base) ── */
+.article-featured-media .media-caption {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ── Prose section ─────────────────────────────────── */
+.prose-section h2 {
+  color: var(--text);
+}
+
+.prose-section p {
+  text-align: justify;
+  text-align-last: start;
+}
+
+.prose-section code {
+  color: var(--text);
+  font-size: 0.88em;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+.article-lead .section-desc {
+  text-align: justify;
+  text-align-last: start;
+}
+
+.cyber-callout p {
+  color: var(--text);
+  text-align: justify;
+  text-align-last: start;
+}
+
+/* ── Data table ────────────────────────────────────── */
+.cyber-table th,
+.cyber-table td {
+  text-align: start;
+  font-size: 0.92rem;
+}
+
+.cyber-table th {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.cyber-table td {
+  color: var(--text-muted);
+}
+
+.cyber-table tbody tr:hover td {
+  color: var(--text);
+}
+
+/* ── Code terminal ─────────────────────────────────── */
+.terminal-filename {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.code-terminal pre {
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+/* ── Highlights grid ───────────────────────────────── */
+.article-highlights-grid h3 {
+  color: var(--text);
+}
+
+/* ── Checklist ─────────────────────────────────────── */
+.cyber-checklist li {
+  color: var(--text-muted);
+  line-height: 1.7;
+  text-align: justify;
+  text-align-last: start;
+}
+
+/* ── Tags / author bio / pager ─────────────────────── */
+.tag-pill {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.86rem;
+}
+
+.tag-pill:hover {
+  color: var(--accent);
+}
+
+.author-bio-content h3 {
+  color: var(--text);
+}
+
+.author-bio-content p {
+  text-align: justify;
+  text-align-last: start;
+}
+
+.pager-card {
+  text-decoration: none;
+}
+
+.pager-card strong {
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ── Section headers ───────────────────────────────── */
+.section-header-block .section-title {
+  color: var(--text);
+}
+
+.discussion-header .section-title {
+  color: var(--text);
+}
+
+.comments-header .section-title {
+  color: var(--text);
+}
+
+/* ── Latest post card ──────────────────────────────── */
+.latest-post-card {
+  text-decoration: none;
+  color: var(--text);
+}
+
+.latest-post-card__meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.latest-post-card__category {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.latest-post-card__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.latest-post-card__excerpt {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.95;
+}
+
+.latest-post-card__cta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ── Comment list ──────────────────────────────────── */
+.comment__head {
+  font-size: 0.85rem;
+}
+
+.comment__author {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.comment__badge {
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.comment__sep {
+  color: var(--text-muted);
+}
+
+.comment__date {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.comment__text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  text-align: justify;
+  text-align-last: start;
+}
+
+.comment__reply-btn {
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* ── Reply form buttons ────────────────────────────── */
+.comment-reply-form__actions button {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.comment-reply-form__actions button[type="submit"] {
+  color: var(--text-dark);
+}
+
+.comment-reply-form__actions button[data-action="cancel"] {
+  color: var(--text-muted);
+}
+
+.comment-reply-form__actions button[data-action="cancel"]:hover {
+  color: var(--text);
+}
+
+/* ── Initial avatar ────────────────────────────────── */
+.comment__avatar--initial {
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* ── Comment composer ──────────────────────────────── */
+.comment-composer__name-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.comment-composer__name-input {
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.comment-composer__name-input::placeholder {
+  color: var(--text-muted);
+}
+
+.comment-composer__login-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.comment-composer__login-hint a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.comment-composer__login-hint a:hover {
+  text-decoration: underline;
+}
+
+.comment-composer__comment-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.comment-composer__comment-row textarea {
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-indent: 85px;
+}
+
+.comment-submit-fallback {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ── Form fields ───────────────────────────────────── */
+.field-group input,
+.field-group textarea {
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.field-group textarea {
+  line-height: 1.7;
+}
+
+.field-prefix {
+  color: #A5A5A5;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+/* ── Composer identity ─────────────────────────────── */
+.comment-composer__identity-avatar {
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.comment-composer__identity-name {
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* ── Section rail tooltip ──────────────────────────── */
+.section-rail__tooltip {
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  direction: rtl;
+  text-align: right;
+}
+
+/* ── Small-screen typography (≤480px) ──────────────── */
+@media (max-width: 480px) {
+  .comment-composer__login-hint {
+    font-size: 0.72rem;
+  }
+}
 
 /* :::::::::::::::::::::::::: SECTION EYEBROW :::::::::::::::::::::::::: */
 
@@ -357,23 +738,51 @@ li a,
         text-decoration 0.3s ease-in-out;
 }
 
-p a:hover,
-li a:hover,
-.content a:hover,
-p a:focus,
-li a:focus,
-.content a:focus {
-    color: #FF6B6B;
+/* ── Block code samples in prose ──────────────────────────── */
+
+.prose-section pre {
+  margin-block: 20px;
+  margin-inline: 0;
+  padding: 18px 20px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  line-height: 1.9;
+  direction: ltr;
+  text-align: left;
+  tab-size: 2;
+  -webkit-overflow-scrolling: touch;
 }
 
-p a:focus,
-li a:focus,
-.content a:focus {
-    outline: 2px dashed #FF6B6B;
-    outline-offset: 2px;
+.prose-section pre code {
+  display: block;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: inherit;
+  font-family: 'Fira Code', 'JetBrains Mono', 'Courier New', monospace;
+  white-space: pre;
+  direction: ltr;
+  unicode-bidi: isolate;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
-
+/* موبایل: کمی جمع‌وجورتر */
+@media (max-width: 480px) {
+  .prose-section pre {
+    padding: 14px 16px;
+    margin-block: 16px;
+  }
+  .prose-section pre code {
+    font-size: 0.82rem;
+  }
+}
 /* :::::::::::::::::::::::::: 320PX - XS - IPHONE 5 (320X568) :::::::::::::::::::::::::: */
 
 @media (min-width: 320px) {
@@ -426,7 +835,7 @@ li a:focus,
         p,
         li {
             font-size: clamp(0.9rem, 2.8vw, 1rem);
-            line-height: 1.6;
+            line-height: 1.95;
         }
 
     }
@@ -457,7 +866,7 @@ li a:focus,
 
         p {
             font-size: 1.05rem;
-            line-height: 1.55;
+            line-height: 1.95;
         }
 
     }

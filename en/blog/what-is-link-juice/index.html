@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/en/blog/what-is-link-juice/" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/whatislinkjuice/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/whatislinkjuice/FeaturedImage.webp" />
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/en/blog/what-is-link-juice/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/what-is-link-juice/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/what-is-link-juice/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/what-is-link-juice/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/what-is-link-juice/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/what-is-link-juice/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/what-is-link-juice/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/what-is-link-juice/" />
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+<body class="app-hidden">
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+
+        <main class="has-footer-gap">
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">What is Link Juice</span>
+                            <span class="h1_sub reveal-up">Discover how link equity flows between pages and boosts your Google rankings effectively</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+<section class="article-meta-section">
+    <div class="container-1300">
+        <div class="article-meta-bar reveal-up">
+            <div class="meta-author-group">
+                <div class="author-avatar-wrap">
+                    <img src="/assets/images/favicon.svg" alt="Armin Silatani" data-blurup="true" loading="lazy" decoding="async" />
+                </div>
+                <div class="author-details">
+                    <span class="eyebrow">Author</span>
+                    <strong class="author-name">Armin Silatani</strong>
+                </div>
+            </div>
+
+            <div class="meta-telemetry-grid">
+                <div class="telemetry-item">
+                    <span class="eyebrow">Publication Date</span>
+                    <time datetime="YYYY-MM-DD">30 Mehr 1402</time>
+                </div>
+                <div class="telemetry-item">
+                    <span class="eyebrow">Reading Time</span>
+                    <span>X minutes</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="eyebrow">Category</span>
+                    <span>New Category</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="what-is-link-juice"
+                             data-category-id="1">
+
+                        <div class="prose-section reveal-up" id="how-to-rank-first-on-google">
+                            <h2 class="split-text">How to Rank First on Google</h2>
+                            <p>In general, there are two strategies for reaching the top ranking on Google:</p>
+                            <ol>
+                                <li>The easier method is to manage the value of your site’s pages through internal linking.</li>
+                                <li>The more difficult method is external link building on authoritative and relevant websites targeting your keywords.</li>
+                            </ol>
+                            <p>Both of these strategies can be highly useful when used together, but you need to know which one to apply at which time to achieve better results.</p>
+                            <figure class="article-featured-media">
+    <img
+        src="/assets/images/arminsilatani/blog/whatislinkjuice/چگونه-رتبه-اول-گوگل-شویم؟.webp"
+        alt="چگونه رتبه اول گوگل شویم؟ راهنمای لینک سازی داخلی و خارجی"
+        loading="lazy"
+        decoding="async"
+    />
+</figure>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="what-is-link-juice">
+                            <h2 class="split-text">What Is the Definition of Link Juice?</h2>
+                            <p>What is link juice? (in English: <code>link juice</code> or <code>link equity</code>) refers to the authority and value that you transfer to other pages through linking so that you can manage page value.</p>
+                            <p>By transferring the power of your important pages, you can also improve the rankings of other pages in search results. One of the most important factors Google uses for ranking results is the inbound links to target pages; the more inbound links a page has, the greater its chance of surpassing competitors.</p>
+                            <p>However, an important point is that not all inbound links will be equally useful for you. There are factors for this valuation that we will cover in this article.</p>
+
+                            <h2 class="split-text">What Is Link Extract or Link Juice?</h2>
+                            <p>What is link juice? It is a very important factor in Google’s algorithm that you cannot ignore and still expect extraordinary results. But what is the idea behind link juice? Page authority is evaluated through its inbound links, and some inbound links can pass more authority into your target page. And if the position of your pages in search results matters, you should never take the question “what is link juice?” lightly.</p>
+
+                            <h2 class="split-text">What Is the Difference Between PageRank and Link Juice?</h2>
+                            <p>What is link juice is one of the factors Google uses to rank pages and determine their position in search results. In the early days of the Google search engine, PageRank (in English: <code>PageRank</code>) or simply <code>PR</code> was the only factor on which page ranking depended, but today, with the advancement of this internet giant, there are countless ranking factors.</p>
+                            <p>But what is the idea behind both PageRank and link juice? In reality, the idea behind both of them is the same thing. In other words, the higher a page’s PageRank, the stronger and more valuable its inbound links are, and the more and more useful inbound links a page has, the higher its PageRank will rise.</p>
+
+                            <h3>How Can We See Our Site’s PageRank?</h3>
+                            <p>In fact, until 2016 Google directly provided this information for every internet page. And today, with the absence of this Google authority metric, companies such as Moz (in English: <code>Moz</code>) and <code>Ahrefs</code> have simulated this capability to some extent. These metrics show us how valuable our site’s pages are from the perspective of Google’s algorithms. However, you should not forget that these are not Google’s own metrics and therefore cannot be confirmed or rejected; still, they are acceptable criteria for evaluating site pages.</p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="how-link-juice-works">
+                            <h2 class="split-text">What Is Link Juice and How Does It Work?</h2>
+                            <p>Do you know how link juice works? Its method and idea are very simple and logical.</p>
+                            <ol>
+                                <li>The authority of a page determined through link juice has a direct relationship with the number of backlinks that page has.</li>
+                                <li>When you link from one page to other pages, you transfer the power of the source page to the target pages.</li>
+                                <li>The amount of authority you distribute through link juice depends on multiple factors, including the topical relevance of the source and target pages, the number of links, and the strength of the page.</li>
+                                <li>When a backlink (in English: <code>Backlink</code>) is built for a page, that page’s authority rises (not in every case!) and from then on, if you link to other pages (whether internally or externally), this authority spreads further.</li>
+                            </ol>
+
+                            <h2 class="split-text">What Is the Importance of Link Juice?</h2>
+                            <p>In general, it can be said that Google ranks pages higher in search results when they have more backlinks.</p>
+                            <p>Imagine two pages that both target the same keyword and are optimized to exactly the same degree. If the first page has received backlinks from two places and the second page has no backlinks at all, it is clear that the first page will achieve a better result and will appear above the second page in search results. But everything is not limited only to the number of backlinks, and more factors are effective in ranking. For example, imagine that the first page has received 10 low-power backlinks, but the second page has received only 5 backlinks that are high-power and relevant to the topic of its keyword activity; in such a situation, the second page will definitely achieve a better result.</p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="link-juice-factors">
+                            <h2 class="split-text">What Are the Factors for Transferring Link Juice Authority?</h2>
+                            <p>Below we address the factors and criteria that are highly valuable to Google when ranking pages.</p>
+
+                            <h3>Domain Authority</h3>
+                            <p>Backlinks from sites or pages that have high Domain Authority are far more valuable to Google than backlinks obtained from sites or pages with low Domain Authority. Google logically places greater trust in sites with high Domain Authority, and if you can obtain backlinks from such sites, you will certainly be considered very valuable to Google. To evaluate a site’s Domain Authority you can use existing online tools. Moz and Ahrefs are among the most reputable of them.</p>
+                            <figure class="article-featured-media">
+    <img
+        src="/assets/images/arminsilatani/blog/whatislinkjuice/دامین-آتوریتیDomain-Authority-در-مقاله-لینک-جویس-چیست؟.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+</figure>
+
+                            <h3>Page Authority</h3>
+                            <p>Page Authority (in English: <code>Page Authority</code>), also abbreviated as (<code>PA</code>), is used to evaluate the strength of website pages.</p>
+                            <p>To better understand Page Authority it is better to describe it with an example; the strength of a page that was published years ago and has many backlinks is much greater than a page that was published yesterday and has no backlinks. And this holds true even when both pages belong to the same site. So do not forget that the stronger the Page Authority of the source page, the more valuable the link juice you will have.</p>
+
+                            <h3>Page Relevance</h3>
+                            <p>Topical relevance with the site from which you have obtained a backlink is one of the important link juice factors that Google has referenced both directly and indirectly many times.</p>
+                            <p>Imagine you are writing an unreliable article about sports and health. It is enough to have one authoritative link from a site or page on the same topic that is trustworthy; this alone causes Google’s algorithms to consider your article credible and recommend it to more people!</p>
+                            <p>But if you receive a link from an authoritative sports site for legal services, no matter how high the Domain Authority and Page Authority of your backlink are, from the perspective of Google’s algorithms it cannot transfer power to you.</p>
+
+                            <h3>Number of Outbound Links</h3>
+                            <p>The fewer the number of links that exist on a page, the greater the transfer of authority will be. A simpler explanation is that authority is transferred through links; if a page has linked to 100 other pages, this authority and power is divided by 100, but if there is only one link on it, the entire power of the page is transferred exclusively to the target page. For this reason it is recommended that you do not have more than 3 links on your pages so that you can have more precise management of page power transfer.</p>
+
+                            <h3>Link Placement</h3>
+                            <p>The location of the link can also affect the transfer of power from the source page. Google has officially stated that links that exist in the body section of the page have a greater impact than links that are in the footer or sidebar. Also, if you want a more powerful backlink, include it in the middle of the content and preferably do not hide it at the beginning or end of the article.</p>
+
+                            <h3>Follow and NoFollow Links</h3>
+                            <p>Imagine a site with very high power has linked to you in the middle of one of its high-value articles. Ordinarily this is very good news that can make any site manager happy, but if the link is inserted as nofollow (in English: <code>NoFollow</code>), it means that no power will be transferred, and only follow links (in English: <code>Follow</code>) are read by Google and transfer power. The reason is that with the nofollow tag Google does not crawl (in English: <code>Crawl</code>) that link, so naturally no power is transferred between these two sites either.</p>
+
+                            <h3>Which Backlinks Are More Valuable?</h3>
+                            <p>The most valuable backlinks are those that have linked to you from a page relevant to your topic and with high domain power. If there is only one outbound link on that page, that backlink will be even more valuable.</p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="ways-to-get-link-juice">
+                            <h2 class="split-text">What Are the Methods for Obtaining Link Juice?</h2>
+                            <p>After fully explaining what link juice is, it is better to address how to build it. What are the 3 most important strategies for building link juice?</p>
+                            <ol>
+                                <li>External link building</li>
+                                <li>Internal link building</li>
+                                <li>Redirect</li>
+                            </ol>
+                            <p>Each of these strategies is valuable on its own and can improve your ranking when used together. Below we examine each of them.</p>
+
+                            <h3>External Link Building</h3>
+                            <p>External link building is one of the highly effective strategies under link juice principles. With external link building you can increase Domain Authority and Page Authority. Any form of external link building can be effective for improving your site’s ranking. So below we have examined the three main strategies for external link building.</p>
+
+                            <h4>Press Release / Sponsored Content</h4>
+                            <p>The most important step in external SEO is publishing a sponsored article (raportazh). A sponsored article refers to a post on a site other than yours that, by agreement (often monetary), publishes content specifically about you as a post and places a link to your desired destination in the body of that article or news item.</p>
+                            <p>For presence in Google results when your desired keyword is highly competitive, publishing sponsored articles is a strategy without which you cannot appear in search results even if you fully know what link juice is. On the other hand, it is also a very risky activity, and if you do not perform it correctly you will be penalized by Google and may permanently lose the opportunity to appear in search results.</p>
+
+                            <h4>Guest Posting</h4>
+                            <p>Publishing a guest post in this article (what is link juice?) is also one of the effective strategies in external link building whose impact is not hidden from any SEO specialist. The idea of guest posting is that you request content production services for a site other than your own and your content is published as a post or news item on that site; as the content producer you have the ability to link to yourself and benefit from its advantages.</p>
+                            <p>Because of the many benefits of this strategy it is very popular in <a href="https://arminsilatani.com/services/seo/"><strong>SEO services</strong></a> and has become somewhat saturated. This factor has caused many criteria to be considered when choosing a source for publishing a guest post. For this reason, for publishing a guest post you must have a precise strategy and be able to prepare content that is attractive from every perspective for the reader, viewer, or listener.</p>
+
+                            <h4>Linkable Assets</h4>
+                            <p>Linkable assets (in English: <code>Linkable Assets</code>) refer to a page on your site whose purpose of creation is to receive backlinks or encourage sharing by users; this asset can take various forms including the homepage, a landing page (in English: <code>Landing Page</code>), or any other type.</p>
+                            <p>Perhaps in this method you cannot directly manage external link building, but after a certain period of time and receiving backlinks from other sites, through the science of link juice you can distribute that power to your desired pages.</p>
+
+                            <h3>Internal Link Building</h3>
+                            <p>It is very natural that certain pages of your site receive far more backlinks than other pages. And unfortunately, in many cases the exact page you have targeted receives no backlinks at all.</p>
+                            <p>Imagine there are two types of posts on your site: a blog post that discusses a specific topic and a product page whose only goal is to sell a particular product or service. It is clear that the blog post has much greater potential for attracting backlinks, while on the other side attracting backlinks for a product is very difficult because there is no logical reason that would persuade other sites to give a link.</p>
+                            <p>This is where link juice content comes to the aid of your less-seen pages. With a good strategy in internal linking you can transfer the power of your blog pages to product pages and increase their authority in search engines. Internal linking and link juice can be useful in various situations:</p>
+                            <ul>
+                                <li>Attracting backlinks and external authority is not the same for all pages.</li>
+                                <li>Transferring power from a page that has high power to a page that has no power or authority.</li>
+                                <li>Transferring power through link juice to newly published pages for faster growth in search results.</li>
+                            </ul>
+
+                            <h3>Should We Buy Backlinks or Not?</h3>
+                            <p>Buying backlinks can at the same time be both beneficial and harmful! This depends on your site, industry, and needs. So before spending money and buying backlinks, be sure to evaluate all aspects of it and then proceed with the purchase.</p>
+
+                            <h4>Internal Link Building and Its Importance in SEO</h4>
+                            <p>Internal link building is one of the simplest things you can do alone as a site manager to improve ranking and manage keywords. It is enough to carefully monitor the power of your site’s pages and then distribute the authority of high-power pages among other pages that need more authority.</p>
+                            <p>There are various tools for evaluating the power of your site’s pages that you can use and manage link juice. After you realize which page of your site has attracted more backlinks, with a proper and calculated strategy you can use it to transfer power to other target pages.</p>
+                            <p>To do this better, I recommend replacing links to pages that are less valuable to you with links to pages that are more valuable to you.</p>
+
+                            <h4>PageRank Sculpting</h4>
+                            <p>This relatively old but still effective method is used for managing link building by using follow and nofollow links. PageRank Sculpting (in English: <code>PageRank Sculpting</code>) can help you in these situations:</p>
+                            <ul>
+                                <li>Every page on your site has received a certain amount of links from other pages of your own site, and this amount can differ from page to page. For this reason managing it is of utmost necessity.</li>
+                                <li>By nofollowing the links you give to unimportant pages, you can prevent the transfer of authority to them.</li>
+                                <li>The remaining links on that page that are follow pass the full power to the destination page.</li>
+                            </ul>
+
+                            <h3>Redirect</h3>
+                            <p>When you delete a page from your site you must use a 301 redirect so that those who visit the old page are directed to the new page you have prepared for them.</p>
+                            <p>But this is not the only reason for using a redirect (in English: <code>Redirect</code>). With a 301 redirect you can transfer all the power and authority of a page that has been deleted or that you want to delete to the new page, and this is the most important point in the topic of what is link juice. With this work, so to speak, you sacrifice the old page so that your new page continues its path with (almost) the same power as the old page.</p>
+                            <p>Naturally you do not want to lose pages from which you earn revenue and that also bring good traffic to your site. In such situations you must replace it with a page that is topically related to the old page or by creating a new page transfer this traffic to it so that no harm is done to your business.</p>
+                            <p>The most important situations in which the use of a 301 redirect is recommended are:</p>
+                            <ul>
+                                <li>You will not need to attract completely new traffic.</li>
+                                <li>It is highly useful for increasing the power of a product page.</li>
+                                <li>You do not need a new strategy for link building and increasing power.</li>
+                                <li>Content updates will still be useful for the new page.</li>
+                                <li>Related pages rank in search results at a very high speed.</li>
+                            </ul>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="link-juice-summary">
+                            <h2 class="split-text">Conclusion</h2>
+                            <p>In this article we addressed all the factors that can increase your site’s ranking. It may be hard to believe that for skill in site SEO, knowing what link juice is can work a miracle for you and put you several steps ahead of those who do not know <strong>what link juice is</strong>. My personal recommendation is that you do not limit yourself only to this article and study more about it. Also, if you have any questions you can share them with me in the comments section and rest assured that I will answer them.</p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">If this article was useful to you</span>
+                        <h2 class="section-title split-title">Read More</h2>
+                        <p class="section-desc">Link juice is one of the important concepts in link building and SEO. In these writings we have gone after other topics that help your site be seen and examined better.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="en-what-is-link-juice"></comments-section>
+        </main>
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>

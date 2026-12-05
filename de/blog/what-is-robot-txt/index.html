@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/de/blog/what-is-robot-txt/" />
+        <meta property="og:locale" content="de_DE" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/de/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/what-is-robot-txt/" />
+
+
+        <!-- :::::::::::::::::::::::::: JSON-LD SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+<body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+
+        <main class="has-footer-gap">
+
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">Was ist die robots.txt-Datei?</span>
+                            <span class="h1_sub reveal-up">Erfahren Sie, wie robots.txt das Crawling steuert und Suchmaschinen gezielt lenkt.</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+            <section class="article-meta-section">
+                <div class="container-1300">
+                    <div class="article-meta-bar reveal-up">
+                        <div class="meta-author-group">
+                            <div class="author-avatar-wrap">
+                                <img src="/assets/images/favicon.svg" alt="آرمین سیلا‌طانی" data-blurup="true" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="author-details">
+                                <span class="eyebrow">Autor</span>
+                                <strong class="author-name">Armin Silatani</strong>
+                            </div>
+                        </div>
+
+                        <div class="meta-telemetry-grid">
+                            <div class="telemetry-item">
+                                <span class="eyebrow">Veröffentlichungsdatum</span>
+                                <time datetime="YYYY-MM-DD">22. Oktober 2023</time>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">Lesezeit</span>
+                                <span>X Minuten</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">Kategorie</span>
+                                <span>Neue Kategorie</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="what-is-robot-txt"
+                             data-category-id="1">
+
+                        <div class="prose-section reveal-up" id="what-is-robots-txt">
+                            <h2 class="split-text">1. Was ist eine robots.txt-Datei und welche Rolle spielt sie für SEO?</h2>
+                            <p>
+                                Was ist die <code>robots.txt</code>-Datei? Es handelt sich um eine einfache Textdatei (Plain Text), die im Root-Verzeichnis einer Website abgelegt wird. Sie teilt Suchmaschinen-Crawlern (Crawlers) mit, auf welche Bereiche und URLs sie zugreifen dürfen und welche Bereiche von der automatisierten Erfassung ausgeschlossen werden sollen. Die Datei basiert auf dem <strong>Robots Exclusion Protocol</strong>. Google-Crawler rufen die <code>robots.txt</code>-Datei vor dem Crawling einer Website ab und werten ihre Regeln aus.
+                            </p>
+                            <p>
+                                Die wichtigste SEO-Funktion der <code>robots.txt</code>-Datei besteht darin, das Crawling zu steuern und das verfügbare Crawl-Budget effizienter zu nutzen. Dadurch sollen Suchmaschinen-Crawler ihre Ressourcen nicht unnötig für Seiten mit geringem Mehrwert oder wiederkehrende URL-Varianten aufwenden. Ohne entsprechende Einschränkungen können Crawler beispielsweise Zeit und Ressourcen für Warenkorbseiten, Filterseiten oder interne Suchergebnisse verwenden. Wichtig ist jedoch: <code>robots.txt</code> verhindert nicht zuverlässig die Indexierung von URLs. Eine gesperrte URL kann unter bestimmten Umständen weiterhin in den Suchergebnissen erscheinen, auch wenn Google ihren Inhalt nicht abrufen kann.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="location-and-naming">
+                            <h2 class="split-text">2. Speicherort und Regeln für die Dateibenennung</h2>
+                            <p>
+                                Entgegen einer weit verbreiteten Annahme muss die <code>robots.txt</code>-Datei direkt im Root-Verzeichnis (Stammverzeichnis) des jeweiligen Hosts liegen und darf nicht beliebig in einem Unterverzeichnis abgelegt werden. Für eine Website unter <code>www.example.com</code> lautet die korrekte Adresse beispielsweise <code>www.example.com/robots.txt</code>. Wird die Datei dagegen unter einem Pfad wie <code>/pages/robots.txt</code> gespeichert, wird sie von Suchmaschinen-Crawlern nicht als zentrale <code>robots.txt</code>-Datei des Hosts erkannt.
+                            </p>
+                            <p>
+                                Der Dateiname muss exakt <code>robots.txt</code> lauten und die Datei muss als UTF-8-kodierte Textdatei bereitgestellt werden. Außerdem benötigt jeder Host und jede Subdomain (Subdomain) eine eigene <code>robots.txt</code>-Datei. Beispielsweise gelten die Regeln aus <code>example.com/robots.txt</code> nicht automatisch für <code>blog.example.com/robots.txt</code>. Der Gültigkeitsbereich der Datei hängt grundsätzlich vom jeweiligen Host, Protokoll und Port ab. Regeln einer Domain werden daher nicht automatisch auf andere Subdomains oder unterschiedliche Protokolle und Ports übertragen.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="core-directives">
+                            <h2 class="split-text">3. Die wichtigsten Direktiven: User-agent, Disallow, Allow und Sitemap</h2>
+                            <p>
+                                Eine <code>robots.txt</code>-Datei besteht aus einer oder mehreren Regelgruppen (Groups). Jede Gruppe beginnt mit mindestens einer <code>User-agent</code>-Angabe. Anschließend werden die zugehörigen Direktiven wie <code>Disallow</code> und <code>Allow</code> definiert. Auf diese Weise lässt sich festlegen, für welche Suchmaschinen-Crawler bestimmte Crawling-Regeln gelten und auf welche URL-Pfade sie zugreifen dürfen.
+                            </p>
+
+                            <h3>Die Direktive User-agent</h3>
+                            <p>
+                                Die Direktive <code>User-agent</code> bestimmt, für welchen Crawler die nachfolgenden Regeln gelten. Wenn Sie dieselben Regeln auf alle Crawler anwenden möchten, verwenden Sie das Sternchen (<code>*</code>). Möchten Sie dagegen einen bestimmten Crawler gezielt ansprechen, beispielsweise den Googlebot, geben Sie seinen Namen direkt an. Im folgenden Beispiel gelten die definierten Regeln für alle Crawler:
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /private/</code></pre>
+
+                            <h3>Die Direktive Disallow (Sperren)</h3>
+                            <p>
+                                Mit der Direktive <code>Disallow</code> legen Sie einen URL-Pfad fest, auf den der zugeordnete Crawler nicht zugreifen soll. Die Pfadangabe muss mit einem Schrägstrich (<code>/</code>) beginnen. Wenn Sie ein vollständiges Verzeichnis sperren möchten, sollte der Pfad mit einem abschließenden Schrägstrich enden. Bei einer einzelnen Seite geben Sie dagegen den konkreten URL-Pfad an. Im folgenden Beispiel werden der Warenkorb, der Checkout-Bereich und eine interne Suchergebnisseite für alle Crawler gesperrt:
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /search-results</code></pre>
+
+                            <h3>Die Direktive Allow (Ausnahme)</h3>
+                            <p>
+                                Mit der Direktive <code>Allow</code> können Sie gezielte Ausnahmen innerhalb eines durch <code>Disallow</code> gesperrten Bereichs definieren. Dadurch lässt sich beispielsweise ein gesamtes Verzeichnis für Crawler sperren, während eine bestimmte Datei innerhalb dieses Verzeichnisses weiterhin zugänglich bleibt. Bei widersprüchlichen Regeln ist grundsätzlich die spezifischste passende Pfadangabe entscheidend. Für Google gilt bei gleich spezifischen, widersprüchlichen Regeln die weniger restriktive Regel. Die genaue Verarbeitung kann jedoch je nach Crawler variieren. Das folgende Beispiel zeigt, wie die Datei <code>logo.png</code> trotz der allgemeinen Sperrung des Bilderverzeichnisses zugänglich bleibt:
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /images/
+Allow: /images/logo.png</code></pre>
+
+                            <h3>Die Direktive Sitemap</h3>
+                            <p>
+                                Die Direktive <code>Sitemap</code> ist optional und dient dazu, Suchmaschinen auf die Adresse einer XML-Sitemap oder eines Sitemap-Index hinzuweisen. Anders als <code>Allow</code> und <code>Disallow</code> ist sie nicht an eine bestimmte <code>User-agent</code>-Gruppe gebunden und kann an beliebiger Stelle innerhalb der <code>robots.txt</code>-Datei stehen. Dabei muss die Sitemap-Adresse als vollständige URL einschließlich Protokoll und Host angegeben werden. Das folgende Beispiel zeigt eine entsprechende Angabe:
+                            </p>
+                            <pre><code>Sitemap: https://www.example.com/sitemap.xml</code></pre>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="common-patterns">
+                            <h2 class="split-text">4. Häufig verwendete Muster und praktische Beispiele</h2>
+                            <p>
+                                Im Folgenden finden Sie drei typische Anwendungsszenarien mit passenden <code>robots.txt</code>-Beispielen. Sie zeigen, wie Sie unterschiedliche Crawling-Regeln für verschiedene Website-Situationen konfigurieren können.
+                            </p>
+
+                            <h3>Szenario 1: Die gesamte Website sperren (in der Entwicklungsumgebung)</h3>
+                            <p>
+                                Wenn sich eine Website noch in der Entwicklungsphase befindet und Suchmaschinen-Crawler keinen Zugriff auf ihre Seiten erhalten sollen, können Sie die folgende Regel verwenden. Sie schränkt den Zugriff aller angesprochenen Crawler auf sämtliche URL-Pfade ein. Auf diese Weise lassen sich unfertige oder experimentelle Seiten während der Entwicklung vom regulären Crawling ausschließen. Beachten Sie, dass diese Regel sehr weitreichend ist und nach Abschluss der Entwicklungsphase unbedingt überprüft beziehungsweise entfernt werden muss. Sie verhindert nicht zuverlässig die Indexierung der betreffenden URLs.
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /</code></pre>
+
+                            <h3>Szenario 2: Unnötige Seiten eines Onlineshops sperren</h3>
+                            <p>
+                                In einem Onlineshop gibt es häufig dynamische und funktionale Seiten, die normalerweise nicht für das Crawling durch Suchmaschinen vorgesehen sind. Dazu gehören beispielsweise der Warenkorb, der Checkout beziehungsweise Bestellabschluss, das Kundenkonto und interne Suchergebnisse. Gleichzeitig sollten CSS- und JavaScript-Dateien für Google zugänglich bleiben, damit der Suchmaschinen-Crawler die Seiten korrekt rendern und ihre Inhalte interpretieren kann. Das folgende Beispiel zeigt eine mögliche Konfiguration für entsprechende URL-Strukturen. Die tatsächlichen Pfade müssen an das verwendete Shopsystem angepasst werden:
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /my-account/
+Disallow: /?s=
+Allow: /wp-content/
+Allow: /wp-includes/
+
+Sitemap: https://www.example.com/sitemap_index.xml</code></pre>
+
+                            <h3>Szenario 3: Platzhalterzeichen (Wildcards) verwenden</h3>
+                            <p>
+                                Mit sogenannten Wildcards können Sie bestimmte URL-Muster gezielt in Ihren <code>robots.txt</code>-Regeln berücksichtigen. Das Sternchen (<code>*</code>) steht für eine beliebige Zeichenfolge, während das Dollarzeichen (<code>$</code>) das Ende einer URL kennzeichnet. Damit lassen sich beispielsweise sämtliche PDF-Dateien innerhalb eines Download-Verzeichnisses für entsprechende Suchmaschinen-Crawler sperren. Das folgende Beispiel zeigt die dafür erforderliche Regel:
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /downloads/*.pdf$</code></pre>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="mistakes">
+                            <h2 class="split-text">5. Häufige Fehler, die der SEO schaden</h2>
+                            <p>
+                                Schon ein kleiner Fehler in der <code>robots.txt</code>-Konfiguration kann den Zugriff von Suchmaschinen-Crawlern auf wichtige Seiten einschränken und die technische Suchmaschinenoptimierung beeinträchtigen. Zu den häufigsten Fehlern gehören:
+                            </p>
+                            <ul>
+                                <li><strong>CSS- und JavaScript-Dateien blockieren:</strong> Google benötigt diese Ressourcen unter Umständen, um Seiten korrekt zu rendern und ihre Inhalte zu interpretieren. Eine pauschale Sperrung kann die Beurteilung einer Seite durch den Suchmaschinen-Crawler beeinträchtigen.</li>
+                                <li><strong>Disallow zur Verhinderung der Indexierung verwenden:</strong> Die <code>robots.txt</code>-Datei steuert das Crawling, verhindert aber nicht zuverlässig die Indexierung. Wenn eine Seite durch <code>robots.txt</code> gesperrt ist, kann Google sie unter bestimmten Umständen trotzdem in den Suchergebnissen anzeigen, beispielsweise wenn andere Websites auf diese URL verlinken. Für den Ausschluss aus dem Suchindex sollten Sie geeignete Maßnahmen wie die <code>noindex</code>-Anweisung verwenden. Beachten Sie dabei, dass Google eine <code>noindex</code>-Anweisung nur erkennen kann, wenn die betreffende Seite tatsächlich gecrawlt werden darf.</li>
+                                <li><strong>Groß- und Kleinschreibung ignorieren:</strong> Bei den URL-Pfadwerten in <code>robots.txt</code> wird zwischen Groß- und Kleinschreibung unterschieden. Beispielsweise sind <code>/File.asp</code> und <code>/file.asp</code> unterschiedliche Pfade. Die Direktivenamen und die Werte der <code>User-agent</code>-Angaben werden bei Google dagegen ohne Beachtung der Groß- und Kleinschreibung verarbeitet. Pfadangaben sind somit case-sensitive, während die Verarbeitung der Direktiven und User-agent-Werte case-insensitive erfolgt.</li>
+                                <li><strong>Sitemap-Adresse nicht aktualisieren:</strong> Wenn sich die Adresse Ihrer Sitemap ändert, müssen Sie auch die entsprechende Angabe in der <code>robots.txt</code>-Datei aktualisieren. Andernfalls können Suchmaschinen-Crawler weiterhin auf eine veraltete Sitemap verwiesen werden und die aktuelle Sitemap möglicherweise nicht über diesen Eintrag finden.</li>
+                            </ul>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="testing-and-summary">
+                            <h2 class="split-text">6. Datei testen und Zusammenfassung</h2>
+                            <p>
+                                Nach dem Hochladen Ihrer <code>robots.txt</code>-Datei sollten Sie überprüfen, ob sie korrekt erreichbar ist und die gewünschten Regeln enthält. Am einfachsten funktioniert das, indem Sie die vollständige Adresse <code>https://yourdomain.com/robots.txt</code> direkt in einem privaten beziehungsweise Inkognito-Browserfenster aufrufen. So können Sie kontrollieren, ob die Datei öffentlich zugänglich ist und korrekt ausgeliefert wird. Für eine genauere Überprüfung stehen unter anderem der <strong>robots.txt report</strong> in der Google Search Console und der <strong>robots.txt Tester</strong> in Yandex Webmaster zur Verfügung. Beachten Sie, dass der aktuelle Google-Bericht nicht mit einem früheren robots.txt-Testwerkzeug verwechselt werden sollte.
+                            </p>
+                            <p>
+                                Die <code>robots.txt</code>-Datei ist ein wichtiges Werkzeug zur Steuerung des Crawlings, ersetzt jedoch keine <code>noindex</code>-Anweisung und eignet sich nicht zum Schutz oder Verbergen sensibler Informationen, da sie öffentlich zugänglich ist. Wenn Sie vertrauliche Inhalte schützen möchten, benötigen Sie geeignete Zugriffsschutzmaßnahmen. Mit einer korrekt konfigurierten und regelmäßig überprüften <code>robots.txt</code>-Datei können Sie das Crawling gezielt auf die relevanten Bereiche Ihrer Website ausrichten und vermeiden, dass Suchmaschinen-Crawler unnötig Ressourcen für weniger wichtige URL-Pfade aufwenden.
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">VERWANDTE BEITRÄGE // WEITERFÜHRENDE LEKTÜRE</span>
+                        <h2 class="section-title split-title">Verwandte Beiträge</h2>
+                        <p class="section-desc">Entdecken Sie weitere Fachartikel und vertiefende Inhalte rund um moderne Webarchitekturen, SEO-Automatisierung und die Entwicklung mehrsprachiger Systeme.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="de-what-is-robot-txt"></comments-section>
+        </main>
+
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+
+</html>

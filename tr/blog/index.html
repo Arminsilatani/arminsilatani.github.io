@@ -132,7 +132,7 @@
 
             <!-- :::::::::::::::::::::::::: SERVICES :::::::::::::::::::::::::: -->
 
-            <section class="services-overview" aria-label="دسته‌بندی خدمات">
+            <section class="services-overview" aria-label="Hizmet kategorileri">
                 <div class="container-1080">
                     <div class="services-overview__header">
                         <span class="eyebrow reveal-up">Öğrendiklerimi yazıyorum</span>
@@ -143,7 +143,7 @@
                     </div>
                 </div>
                 <div class="container-1300">
-                    <nav class="services-nav-grid categories-grid" aria-label="پیمایش سریع خدمات">
+                    <nav class="services-nav-grid categories-grid" aria-label="Hizmetlere hızlı gezinme">
                         <a class="service-nav-card reveal-card" href="#web-design" data-category="web-design">
                             <div class="service-nav-card__icon" aria-hidden="true">
                                 <div class="lottie-icon" data-lottie="/assets/lottie/code.json" data-lottie-mode="hover"></div>
@@ -214,7 +214,7 @@
 
             <!-- :::::::::::::::::::::::::: WEB DESIGN :::::::::::::::::::::::::: -->
 
-            <section id="web-design" class="service-block" aria-labelledby="heading-web-design">
+            <section id="web-design" class="service-block" data-blog-category="web-design" data-blog-category-title="Web Tasarımı" aria-labelledby="heading-web-design">
                 <div class="container-1080">
                     <div class="service-block__layout">
                         <div class="service-block__media reveal-card">
@@ -232,6 +232,26 @@
                         </div>
                     </div>
                 </div>
+                <div class="container-1300">
+                    <div class="latest-posts-slider"
+                         data-category-slug="web-design"
+                         data-category-title="Web Tasarımı"
+                         aria-roledescription="carousel"
+                         aria-label="Son makaleler — Web Tasarımı">
+                        <div class="latest-posts-slider__viewport">
+                            <div class="latest-posts-slider__track"></div>
+                        </div>
+                        <div class="latest-posts-slider__controls">
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="Önceki sayfa">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="latest-posts-slider__dots" role="tablist" aria-label="Slayt sayfaları"></div>
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="Sonraki sayfa">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <section-divider role="presentation" aria-hidden="true"></section-divider>
@@ -239,7 +259,7 @@
 
             <!-- :::::::::::::::::::::::::: SEO :::::::::::::::::::::::::: -->
 
-            <section id="seo" class="service-block service-block--alt service-block--secondary" aria-labelledby="heading-seo">
+            <section id="seo" class="service-block service-block--alt service-block--secondary" data-blog-category="seo" data-blog-category-title="SEO" aria-labelledby="heading-seo">
                 <div class="container-1080">
                     <div class="service-block__layout service-block__layout--reverse">
                         <div class="service-block__media reveal-card">
@@ -258,142 +278,26 @@
                                 <div class="popular-posts__header">
                                     <span class="eyebrow">En Çok Okunan SEO Yazıları</span>
                                 </div>
-                                <ul class="popular-posts__list" role="list">
-                                    <li class="popular-posts__item">
-                                        <a href="/blog/technical-seo-guide" class="popular-posts__link">
-                                            <span class="popular-posts__rank" aria-hidden="true">01</span>
-                                            <div class="popular-posts__body">
-                                                <strong class="popular-posts__title">Yeni Başlayanlar İçin Kapsamlı Teknik SEO Rehberi</strong>
-                                                <p class="popular-posts__meta"><span>18,5 bin görüntülenme</span><span class="popular-posts__divider">·</span><span>12 dakika okuma</span></p>
-                                            </div>
-                                            <svg class="popular-posts__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                        </a>
-                                    </li>
-                                    <li class="popular-posts__item">
-                                        <a href="/blog/keyword-research" class="popular-posts__link">
-                                            <span class="popular-posts__rank" aria-hidden="true">02</span>
-                                            <div class="popular-posts__body">
-                                                <strong class="popular-posts__title">Satış Getiren Anahtar Kelimeler Nasıl Bulunur?</strong>
-                                                <p class="popular-posts__meta"><span>14,2 bin görüntülenme</span><span class="popular-posts__divider">·</span><span>10 dakika okuma</span></p>
-                                            </div>
-                                            <svg class="popular-posts__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                        </a>
-                                    </li>
-                                    <li class="popular-posts__item">
-                                        <a href="/blog/internal-linking" class="popular-posts__link">
-                                            <span class="popular-posts__rank" aria-hidden="true">03</span>
-                                            <div class="popular-posts__body">
-                                                <strong class="popular-posts__title">Dahili Bağlantı Nedir ve Nasıl Uygulanır?</strong>
-                                                <p class="popular-posts__meta"><span>10,3 bin görüntülenme</span><span class="popular-posts__divider">·</span><span>7 dakika okuma</span></p>
-                                            </div>
-                                            <svg class="popular-posts__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                        </a>
-                                    </li>
-                                </ul>
+                                <ul class="popular-posts__list" role="list"></ul>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="container-1300">
-                    <div class="latest-posts-slider" aria-roledescription="carousel" aria-label="آخرین مطالب منتشر شده — سئو">
+                    <div class="latest-posts-slider"
+                         data-category-slug="seo"
+                         data-category-title="SEO"
+                         aria-roledescription="carousel"
+                         aria-label="Son makaleler — SEO">
                         <div class="latest-posts-slider__viewport">
-                            <div class="latest-posts-slider__track">
-                                <div class="latest-posts-slide">
-                                    <div class="latest-posts-grid">
-                                        <a href="/blog/technical-seo-guide" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">SEO</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-11-12">12 Kasım 2025</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">Yeni Başlayanlar İçin Kapsamlı Teknik SEO Rehberi</h3>
-                                            <p class="latest-post-card__excerpt">Teknik SEO’ya yeni başlayanlar için taranabilirlikten Core Web Vitals’a kadar temel konuları ele alan uygulamalı bir rehber.</p>
-                                            <span class="latest-post-card__cta">Makaleyi oku <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                        <a href="/blog/keyword-research" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">SEO</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-11-10">10 Kasım 2025</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">Satış Getiren Anahtar Kelimeler Nasıl Bulunur?</h3>
-                                            <p class="latest-post-card__excerpt">Trafik çekmenin yanı sıra satış potansiyeli de taşıyan anahtar kelimeleri bulmak için pratik yöntemler.</p>
-                                            <span class="latest-post-card__cta">Makaleyi oku <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                        <a href="/blog/internal-linking" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">SEO</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-11-07">7 Kasım 2025</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">Dahili Bağlantı Nedir ve Nasıl Uygulanır?</h3>
-                                            <p class="latest-post-card__excerpt">Dahili bağlantı yapısı SEO’nun temel unsurlarından biri. Bu rehber, sitenizde bu yapıyı nasıl kuracağınızı adım adım gösteriyor.</p>
-                                            <span class="latest-post-card__cta">Makaleyi oku <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                        <a href="/blog/schema-org" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">SEO</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-11-05">5 Kasım 2025</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">Schema.org ve Google Sıralamasına Etkisi</h3>
-                                            <p class="latest-post-card__excerpt"><strong>Yapılandırılmış veri</strong>, bir sayfanın Google’da zengin sonuç olarak görünmesine yardımcı olabilir. Bu rehber, zengin sonuçlarda görünme olasılığının neden doğrudan bir sıralama artışı anlamına gelmediğini açıklıyor.</p>
-                                            <span class="latest-post-card__cta">Makaleyi oku <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="latest-posts-slide">
-                                    <div class="latest-posts-grid">
-                                        <a href="/blog/backlink-building" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">SEO</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-10-28">28 Ekim 2025</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">Doğal ve İlkeli Bağlantı Oluşturma Rehberi</h3>
-                                            <p class="latest-post-card__excerpt">Nitelikli geri bağlantılar, alan adının itibarına katkıda bulunabilir. Rehber, bu bağlantıları doğal yollarla edinmenin yöntemlerini ele alıyor.</p>
-                                            <span class="latest-post-card__cta">Makaleyi oku <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                        <a href="/blog/google-search-console" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">SEO</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-10-20">20 Ekim 2025</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">Google Search Console Hakkında Her Şey</h3>
-                                            <p class="latest-post-card__excerpt">SEO çalışmalarında pek çok işi kolaylaştıran ücretsiz Google Search Console aracını ayrıntılarıyla tanıtan bir rehber.</p>
-                                            <span class="latest-post-card__cta">Makaleyi oku <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                        <a href="/blog/on-page-seo" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">SEO</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-10-14">14 Ekim 2025</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">Sayfa İçi SEO: Kapsamlı Kontrol Listesi</h3>
-                                            <p class="latest-post-card__excerpt"><code>title</code> etiketinden H1–H6 başlık yapısına kadar sayfa içi SEO’da kontrol edilmesi gereken noktaları bir araya getiren liste.</p>
-                                            <span class="latest-post-card__cta">Makaleyi oku <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                        <a href="/blog/seo-content-writing" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">SEO</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-10-08">8 Ekim 2025</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">SEO Uyumlu İçerik Nasıl Yazılır?</h3>
-                                            <p class="latest-post-card__excerpt">Okura hitap eden, arama motorlarının da anlayabileceği içerikler hazırlamak için bir web yazımı rehberi.</p>
-                                            <span class="latest-post-card__cta">Makaleyi oku <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
+                            <div class="latest-posts-slider__track"></div>
                         </div>
                         <div class="latest-posts-slider__controls">
-                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="صفحه قبل">
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="Önceki sayfa">
                                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             </button>
-                            <div class="latest-posts-slider__dots" role="tablist" aria-label="صفحه‌های اسلایدر"></div>
-                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="صفحه بعد">
+                            <div class="latest-posts-slider__dots" role="tablist" aria-label="Slayt sayfaları"></div>
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="Sonraki sayfa">
                                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                             </button>
                         </div>
@@ -406,7 +310,7 @@
 
             <!-- :::::::::::::::::::::::::: ECOMMERCE :::::::::::::::::::::::::: -->
 
-            <section id="ecommerce" class="service-block" aria-labelledby="heading-ecommerce">
+            <section id="ecommerce" class="service-block" data-blog-category="ecommerce" data-blog-category-title="E-ticaret Sitesi Tasarımı" aria-labelledby="heading-ecommerce">
                 <div class="container-1080">
                     <div class="service-block__layout">
                         <div class="service-block__media reveal-card">
@@ -424,6 +328,26 @@
                         </div>
                     </div>
                 </div>
+                <div class="container-1300">
+                    <div class="latest-posts-slider"
+                         data-category-slug="ecommerce"
+                         data-category-title="E-ticaret Sitesi Tasarımı"
+                         aria-roledescription="carousel"
+                         aria-label="Son makaleler — E-ticaret Sitesi Tasarımı">
+                        <div class="latest-posts-slider__viewport">
+                            <div class="latest-posts-slider__track"></div>
+                        </div>
+                        <div class="latest-posts-slider__controls">
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="Önceki sayfa">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="latest-posts-slider__dots" role="tablist" aria-label="Slayt sayfaları"></div>
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="Sonraki sayfa">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <section-divider role="presentation" aria-hidden="true"></section-divider>
@@ -431,7 +355,7 @@
 
             <!-- :::::::::::::::::::::::::: GOOGLE ADS :::::::::::::::::::::::::: -->
 
-            <section id="google-ads" class="service-block service-block--alt service-block--danger" aria-labelledby="heading-google-ads">
+            <section id="google-ads" class="service-block service-block--alt service-block--danger" data-blog-category="google-ads" data-blog-category-title="Google Ads" aria-labelledby="heading-google-ads">
                 <div class="service-block__band" aria-hidden="true" data-color="danger"></div>
                 <div class="container-1080">
                     <div class="service-block__layout service-block__layout--reverse">
@@ -450,6 +374,26 @@
                         </div>
                     </div>
                 </div>
+                <div class="container-1300">
+                    <div class="latest-posts-slider"
+                         data-category-slug="google-ads"
+                         data-category-title="Google Ads"
+                         aria-roledescription="carousel"
+                         aria-label="Son makaleler — Google Ads">
+                        <div class="latest-posts-slider__viewport">
+                            <div class="latest-posts-slider__track"></div>
+                        </div>
+                        <div class="latest-posts-slider__controls">
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="Önceki sayfa">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="latest-posts-slider__dots" role="tablist" aria-label="Slayt sayfaları"></div>
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="Sonraki sayfa">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <section-divider role="presentation" aria-hidden="true"></section-divider>
@@ -457,7 +401,7 @@
 
             <!-- :::::::::::::::::::::::::: GRAPHIC :::::::::::::::::::::::::: -->
 
-            <section id="graphic" class="service-block" aria-labelledby="heading-graphic">
+            <section id="graphic" class="service-block" data-blog-category="graphic" data-blog-category-title="Grafik Tasarım" aria-labelledby="heading-graphic">
                 <div class="container-1080">
                     <div class="service-block__layout">
                         <div class="service-block__media reveal-card">
@@ -475,6 +419,26 @@
                         </div>
                     </div>
                 </div>
+                <div class="container-1300">
+                    <div class="latest-posts-slider"
+                         data-category-slug="graphic"
+                         data-category-title="Grafik Tasarım"
+                         aria-roledescription="carousel"
+                         aria-label="Son makaleler — Grafik Tasarım">
+                        <div class="latest-posts-slider__viewport">
+                            <div class="latest-posts-slider__track"></div>
+                        </div>
+                        <div class="latest-posts-slider__controls">
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="Önceki sayfa">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="latest-posts-slider__dots" role="tablist" aria-label="Slayt sayfaları"></div>
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="Sonraki sayfa">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <section-divider role="presentation" aria-hidden="true"></section-divider>
@@ -482,7 +446,7 @@
 
             <!-- :::::::::::::::::::::::::: UI/UX :::::::::::::::::::::::::: -->
 
-            <section id="ui-ux" class="service-block service-block--alt service-block--secondary" aria-labelledby="heading-ui-ux">
+            <section id="ui-ux" class="service-block service-block--alt service-block--secondary" data-blog-category="ui-ux" data-blog-category-title="UI/UX" aria-labelledby="heading-ui-ux">
                 <div class="container-1080">
                     <div class="service-block__layout service-block__layout--reverse">
                         <div class="service-block__media reveal-card">
@@ -497,6 +461,26 @@
                             <p class="section-desc reveal-up">
                                 Kullanıcı araştırmalarında duyduklarımdan test ettiğim prototiplere kadar <strong>arayüz tasarımı ve kullanıcı deneyimi</strong> üzerine yazıyorum. Asıl ilgilendiğim, görünümü değiştirmekle kalmayıp kullanıcının arayüzde nasıl davrandığını da değiştiren düzenlemeler.
                             </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="container-1300">
+                    <div class="latest-posts-slider"
+                         data-category-slug="ui-ux"
+                         data-category-title="UI/UX"
+                         aria-roledescription="carousel"
+                         aria-label="Son makaleler — UI/UX">
+                        <div class="latest-posts-slider__viewport">
+                            <div class="latest-posts-slider__track"></div>
+                        </div>
+                        <div class="latest-posts-slider__controls">
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="Önceki sayfa">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="latest-posts-slider__dots" role="tablist" aria-label="Slayt sayfaları"></div>
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="Sonraki sayfa">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -524,7 +508,10 @@
         <script src="/assets/src/core/animations.js"></script>
         <script src="/assets/src/core/lottie_light.min.js"></script>
         <script type="module" src="/assets/src/core/lottie-icons.js"></script>
-        <script type="module" src="/assets/src/components/latest-posts-slider.js"></script>
         <script type="module" src="/assets/src/components/service-nav-auto-disable.js"></script>
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+        <script type="module" src="/assets/src/components/blog-category-posts.js"></script>
     </body>
 </html>

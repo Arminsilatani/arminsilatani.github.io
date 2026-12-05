@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/blog/what-is-robot-txt/" />
+        <meta property="og:locale" content="fa_IR" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/whatisrobottxt/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/whatisrobottxt/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/what-is-robot-txt/" />
+
+
+        <!-- :::::::::::::::::::::::::: JSON-LD SCHEMA :::::::::::::::::::::::::: -->
+
+        <script type="application/ld+json">
+
+        </script>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+    <body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+
+        <main class="has-footer-gap">
+
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">فایل Robots.txt چیست</span>
+                            <span class="h1_sub reveal-up">در این مطلب به طور کامل فایل Robots.txt را بررسی کرده‌ایم و نحوه عملکرد آن و دستورات مهم آن را آورده‌ایم.</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+            <section class="article-meta-section">
+                <div class="container-1300">
+                    <div class="article-meta-bar reveal-up">
+                        <div class="meta-author-group">
+                            <div class="author-avatar-wrap">
+                                <img src="/assets/images/favicon.svg" alt="آرمین سیلا‌طانی" data-blurup="true" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="author-details">
+                                <span class="eyebrow">نویسنده</span>
+                                <strong class="author-name">آرمین سیلا‌طانی</strong>
+                            </div>
+                        </div>
+
+                        <div class="meta-telemetry-grid">
+                            <div class="telemetry-item">
+                                <span class="eyebrow">تاریخ انتشار</span>
+                                <time datetime="YYYY-MM-DD">۳۰ مهر ۱۴۰۲</time>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">زمان مطالعه</span>
+                                <span>X دقیقه</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">دسته‌بندی</span>
+                                <span>دستهٔ جدید</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="what-is-robot-txt"
+                             data-category-id="1">
+
+                        <div class="prose-section reveal-up" id="what-is-robots-txt">
+                            <h2 class="split-text">۱. فایل robots.txt چیست و چه نقشی در سئو دارد؟</h2>
+                            <p>
+                                فایل <code>robots.txt</code> یک فایل متنی ساده (Plain Text) است که در ریشهٔ دامنهٔ اصلی سایت قرار می‌گیرد و به خزنده‌های موتورهای جستجو (Crawlers) می‌گوید که به کدام بخش‌های سایت دسترسی داشته باشند و از کدام بخش‌ها دور بمانند.[reference:2] این فایل از استاندارد «Robots Exclusion Protocol» پیروی می‌کند و اولین فایلی است که ربات‌های خوش‌رفتار پیش از خزش هر URL آن را بررسی می‌کنند.[reference:3]
+                            </p>
+                            <p>
+                                نقش اصلی <code>robots.txt</code> در سئو، مدیریت بودجهٔ خزش (Crawl Budget) و جلوگیری از ایندکس شدن صفحات کم‌ارزش یا تکراری است. اگر این فایل وجود نداشته باشد، ربات‌ها به‌صورت پیش‌فرض اجازهٔ خزش تمام صفحات را دارند و ممکن است زمان و منابع خود را صرف بررسی صفحاتی مانند سبد خرید، فیلترها یا صفحات نتیجهٔ جستجوی داخلی کنند که ارزش ایندکس ندارند.[reference:4][reference:5]
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="location-and-naming">
+                            <h2 class="split-text">۲. محل قرارگیری و قوانین نام‌گذاری</h2>
+                            <p>
+                                برخلاف تصور رایج، <code>robots.txt</code> باید دقیقاً در ریشهٔ دامنه (Root Domain) قرار بگیرد؛ نه در یک زیرپوشه. برای مثال، برای سایت <code>www.example.com</code>، آدرس فایل باید <code>www.example.com/robots.txt</code> باشد.[reference:6] اگر فایل را در مسیری مانند <code>/pages/robots.txt</code> قرار دهید، خزنده‌ها آن را نادیده می‌گیرند.
+                            </p>
+                            <p>
+                                نام فایل باید دقیقاً <code>robots.txt</code> (با حروف کوچک) باشد و encoding آن باید UTF-8 باشد.[reference:7] همچنین هر دامنه و زیردامنه (Subdomain) فایل <code>robots.txt</code> مستقل خود را نیاز دارد. برای مثال، قوانین موجود در <code>example.com/robots.txt</code> بر روی <code>blog.example.com</code> اعمال نمی‌شود.[reference:8]
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="core-directives">
+                            <h2 class="split-text">۳. دستورات اصلی: User-agent، Disallow، Allow و Sitemap</h2>
+                            <p>
+                                یک فایل <code>robots.txt</code> از یک یا چند «گروه» (Group) تشکیل شده است. هر گروه با دستور <code>User-agent</code> شروع می‌شود و سپس دستورات <code>Disallow</code> یا <code>Allow</code> برای آن گروه تعریف می‌شوند.[reference:9]
+                            </p>
+
+                            <h3>دستور User-agent</h3>
+                            <p>
+                                این دستور مشخص می‌کند که قوانین گروه برای کدام ربات اعمال شود. برای اعمال قوانین به تمام ربات‌ها از ستاره (<code>*</code>) استفاده می‌شود. برای هدف‌گیری یک ربات خاص (مثلاً Googlebot) نام آن را دقیقاً می‌نویسید.[reference:10]
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /private/</code></pre>
+
+                            <h3>دستور Disallow (مسدودسازی)</h3>
+                            <p>
+                                مسیری را مشخص می‌کند که ربات نباید آن را خزش کند. این مسیر باید با کاراکتر <code>/</code> شروع شود. اگر به یک پوشه اشاره می‌کند، بهتر است با <code>/</code> پایان یابد. برای مسدود کردن یک صفحهٔ خاص، نام کامل صفحه را بنویسید.[reference:11]
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /search-results</code></pre>
+
+                            <h3>دستور Allow (استثنا)</h3>
+                            <p>
+                                این دستور برای ایجاد استثنا در قوانین <code>Disallow</code> استفاده می‌شود. اگر پوشه‌ای را مسدود کرده‌اید اما می‌خواهید یک زیرپوشه یا فایل خاص در آن ایندکس شود، از <code>Allow</code> استفاده کنید. توجه داشته باشید که خزنده‌ها معمولاً خاص‌ترین قانون را اولویت می‌دهند.[reference:12]
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /images/
+Allow: /images/logo.png</code></pre>
+
+                            <h3>دستور Sitemap</h3>
+                            <p>
+                                این دستور اختیاری است و آدرس کامل نقشهٔ سایت (Sitemap) را به خزنده‌ها نشان می‌دهد. برخلاف <code>Disallow</code> و <code>Allow</code>، دستور <code>Sitemap</code> به گروه خاصی وابسته نیست و می‌تواند در هر جای فایل قرار بگیرد. آدرس باید کامل (شامل پروتکل و دامنه) باشد.[reference:13]
+                            </p>
+                            <pre><code>Sitemap: https://www.example.com/sitemap.xml</code></pre>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="common-patterns">
+                            <h2 class="split-text">۴. الگوهای پرکاربرد و مثال‌های عملی</h2>
+                            <p>
+                                در ادامه چند سناریوی رایج و کد <code>robots.txt</code> مناسب برای هر کدام آورده شده است:
+                            </p>
+
+                            <h3>سناریو ۱: مسدود کردن کل سایت (در محیط توسعه)</h3>
+                            <p>
+                                اگر سایت در حال توسعه است و نمی‌خواهید هیچ صفحه‌ای ایندکس شود، از قانون زیر استفاده کنید. این کار از ایندکس شدن صفحات ناقص یا آزمایشی جلوگیری می‌کند.[reference:14]
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /</code></pre>
+
+                            <h3>سناریو ۲: مسدود کردن صفحات غیرضروری برای فروشگاه اینترنتی</h3>
+                            <p>
+                                صفحات سبد خرید، تسویه‌حساب، تاریخچهٔ سفارش و جستجوی داخلی معمولاً نباید ایندکس شوند. با این حال، فایل‌های CSS و JS باید برای رندر صحیح صفحات توسط گوگل در دسترس باشند، بنابراین آن‌ها را مسدود نکنید.
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /my-account/
+Disallow: /?s=
+Allow: /wp-content/
+Allow: /wp-includes/
+
+Sitemap: https://www.example.com/sitemap_index.xml</code></pre>
+
+                            <h3>سناریو ۳: استفاده از کاراکترهای عام (Wildcards)</h3>
+                            <p>
+                                ستاره (<code>*</code>) نشان‌دهندهٔ هر دنباله‌ای از کاراکترها و علامت دلار (<code>$</code>) نشان‌دهندهٔ پایان URL است. برای مثال، برای مسدود کردن تمام فایل‌های PDF در پوشهٔ دانلود:
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /downloads/*.pdf$</code></pre>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="mistakes">
+                            <h2 class="split-text">۵. خطاهای رایج که به سئو آسیب می‌زنند</h2>
+                            <p>
+                                یک اشتباه کوچک در <code>robots.txt</code> می‌تواند منجر به حذف صفحات مهم از نتایج جستجو شود. در ادامه به مهم‌ترین خطاها اشاره می‌شود:
+                            </p>
+                            <ul>
+                                <li><strong>مسدود کردن فایل‌های CSS و JS:</strong> گوگل برای رندر صحیح صفحه به این فایل‌ها نیاز دارد. مسدود کردن آن‌ها می‌تواند درک محتوای صفحه را مختل کند.</li>
+                                <li><strong>استفاده از <code>Disallow</code> برای جلوگیری از ایندکس:</strong> <code>robots.txt</code> فقط از <em>خزش</em> جلوگیری می‌کند، نه از ایندکس. اگر صفحه‌ای خزش نشود، گوگل ممکن است بدون خواندن محتوای آن، بر اساس لینک‌های ورودی آن را ایندکس کند. برای جلوگیری از ایندکس باید از تگ <code>noindex</code> استفاده کنید.</li>
+                                <li><strong>حساسیت به حروف بزرگ و کوچک:</strong> قوانین <code>robots.txt</code> به حروف بزرگ و کوچک حساس هستند. مسیر <code>/File.asp</code> با <code>/file.asp</code> متفاوت است.[reference:15]</li>
+                                <li><strong>عدم به‌روزرسانی <code>Sitemap</code>:</strong> اگر آدرس نقشهٔ سایت تغییر کرده باشد اما در <code>robots.txt</code> به‌روزرسانی نشود، خزنده‌ها ممکن است نقشهٔ جدید را پیدا نکنند.</li>
+                            </ul>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="testing-and-summary">
+                            <h2 class="split-text">۶. تست فایل و جمع‌بندی</h2>
+                            <p>
+                                پس از آپلود فایل، حتماً آن را تست کنید. ساده‌ترین راه این است که آدرس <code>https://yourdomain.com/robots.txt</code> را در مرورگر (حالت ناشناس) باز کنید و از دسترسی عمومی فایل مطمئن شوید.[reference:16] برای تست دقیق‌تر دستورات، از ابزار <strong>Robots.txt Report</strong> در Google Search Console یا ابزار <strong>robots.txt Tester</strong> در Yandex Webmaster استفاده کنید.[reference:17][reference:18]
+                            </p>
+                            <p>
+                                <code>robots.txt</code> ابزاری قدرتمند برای مدیریت خزش است، اما جایگزین <code>noindex</code> نمی‌شود و نباید برای پنهان‌سازی اطلاعات حساس استفاده شود، زیرا این فایل به‌صورت عمومی قابل مشاهده است.[reference:19] با رعایت دستورات صحیح و تست منظم، می‌توانید اطمینان حاصل کنید که خزنده‌ها زمان خود را صرف صفحات ارزشمند سایت شما می‌کنند.
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">اگر این مطلب به کارتان آمد</span>
+                        <h2 class="section-title split-title">بیشتر بخوانید</h2>
+                        <p class="section-desc">فایل Robots.txt فقط یک بخش از سئو است. در این نوشته‌ها سراغ موضوعات دیگری رفته‌ایم که کمک می‌کنند سایتتان بهتر دیده و بررسی شود.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="what-is-robot-txt"></comments-section>
+        </main>
+
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>

@@ -1,10 +1,6 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
     <head>
-
-
-        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
-
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>وبلاگ | آرمین سیلاطانی</title>
@@ -13,9 +9,6 @@
         <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
         <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
         <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
-
-
-        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
 
         <link rel="stylesheet" href="/assets/src/core/z-index.css" />
         <link rel="stylesheet" href="/assets/src/core/fonts.css" />
@@ -31,9 +24,6 @@
         <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
         <link rel="stylesheet" href="/assets/src/styles/blog.css" />
 
-
-        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
-
         <meta property="og:title" content="خدمات حرفه‌ای | آرمین سیلاطانی" />
         <meta property="og:description" content="خدمات حرفه‌ای آرمین سیلاطانی: طراحی سایت، سئو، فروشگاه اینترنتی، گوگل ادز، گرافیک و UI/UX با رویکرد تخصصی و نتیجه‌محور." />
         <meta property="og:type" content="website" />
@@ -46,9 +36,6 @@
         <meta name="twitter:description" content="خدمات حرفه‌ای آرمین سیلاطانی: طراحی سایت، سئو، فروشگاه اینترنتی، گوگل ادز، گرافیک و UI/UX با رویکرد تخصصی و نتیجه‌محور." />
         <meta name="twitter:image" content="https://arminsilatani.com/assets/images/og-services.jpg" />
 
-
-        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
-
         <link rel="canonical" href="https://arminsilatani.com/blog/" />
         <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/" />
         <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/" />
@@ -58,15 +45,9 @@
         <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/" />
         <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/" />
 
-
-        <!-- :::::::::::::::::::::::::: JSON-LD SCHEMA :::::::::::::::::::::::::: -->
-
         <script type="application/ld+json">
 
         </script>
-
-
-        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
 
         <script src="/assets/src/core/gsap.min.js" defer></script>
         <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
@@ -83,18 +64,9 @@
         <div class="cursor"></div>
         <div class="cursor-follower"></div>
 
-
-        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
-
         <header-component></header-component>
 
-
-        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
-
         <main class="has-footer-gap">
-
-
-            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
 
             <section class="hero-section">
                 <div class="container-1300">
@@ -127,9 +99,6 @@
                     <terminal-breadcrumb></terminal-breadcrumb>
                 </div>
             </section>
-
-
-            <!-- :::::::::::::::::::::::::: SERVICES :::::::::::::::::::::::::: -->
 
             <section class="services-overview" aria-label="دسته‌بندی خدمات">
                 <div class="container-1080">
@@ -209,10 +178,7 @@
 
             <section-divider role="presentation" aria-hidden="true"></section-divider>
 
-
-            <!-- :::::::::::::::::::::::::: WEB DESIGN :::::::::::::::::::::::::: -->
-
-            <section id="web-design" class="service-block" aria-labelledby="heading-web-design">
+            <section id="web-design" class="service-block" data-blog-category="web-design" data-blog-category-title="طراحی سایت" aria-labelledby="heading-web-design">
                 <div class="container-1080">
                     <div class="service-block__layout">
                         <div class="service-block__media reveal-card">
@@ -230,14 +196,31 @@
                         </div>
                     </div>
                 </div>
+                <div class="container-1300">
+                    <div class="latest-posts-slider"
+                         data-category-slug="web-design"
+                         data-category-title="طراحی سایت"
+                         aria-roledescription="carousel"
+                         aria-label="آخرین مطالب — طراحی سایت">
+                        <div class="latest-posts-slider__viewport">
+                            <div class="latest-posts-slider__track"></div>
+                        </div>
+                        <div class="latest-posts-slider__controls">
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="صفحه قبل">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="latest-posts-slider__dots" role="tablist" aria-label="صفحه‌های اسلایدر"></div>
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="صفحه بعد">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <section-divider role="presentation" aria-hidden="true"></section-divider>
 
-
-            <!-- :::::::::::::::::::::::::: SEO :::::::::::::::::::::::::: -->
-
-            <section id="seo" class="service-block service-block--alt service-block--secondary" aria-labelledby="heading-seo">
+            <section id="seo" class="service-block service-block--alt service-block--secondary" data-blog-category="seo" data-blog-category-title="سئو" aria-labelledby="heading-seo">
                 <div class="container-1080">
                     <div class="service-block__layout service-block__layout--reverse">
                         <div class="service-block__media reveal-card">
@@ -256,135 +239,19 @@
                                 <div class="popular-posts__header">
                                     <span class="eyebrow">پربازدیدترین مطالب سئو</span>
                                 </div>
-                                <ul class="popular-posts__list" role="list">
-                                    <li class="popular-posts__item">
-                                        <a href="/blog/technical-seo-guide" class="popular-posts__link">
-                                            <span class="popular-posts__rank" aria-hidden="true">۰۱</span>
-                                            <div class="popular-posts__body">
-                                                <strong class="popular-posts__title">راهنمای کامل سئو تکنیکال برای مبتدیان</strong>
-                                                <p class="popular-posts__meta"><span>۱۸.۵k بازدید</span><span class="popular-posts__divider">·</span><span>۱۲ دقیقه مطالعه</span></p>
-                                            </div>
-                                            <svg class="popular-posts__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                        </a>
-                                    </li>
-                                    <li class="popular-posts__item">
-                                        <a href="/blog/keyword-research" class="popular-posts__link">
-                                            <span class="popular-posts__rank" aria-hidden="true">۰۲</span>
-                                            <div class="popular-posts__body">
-                                                <strong class="popular-posts__title">چطور کلمات کلیدی پرسود پیدا کنیم</strong>
-                                                <p class="popular-posts__meta"><span>۱۴.۲k بازدید</span><span class="popular-posts__divider">·</span><span>۱۰ دقیقه مطالعه</span></p>
-                                            </div>
-                                            <svg class="popular-posts__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                        </a>
-                                    </li>
-                                    <li class="popular-posts__item">
-                                        <a href="/blog/internal-linking" class="popular-posts__link">
-                                            <span class="popular-posts__rank" aria-hidden="true">۰۳</span>
-                                            <div class="popular-posts__body">
-                                                <strong class="popular-posts__title">Internal Linking چیست و چطور اجرا می‌شود</strong>
-                                                <p class="popular-posts__meta"><span>۱۰.۳k بازدید</span><span class="popular-posts__divider">·</span><span>۷ دقیقه مطالعه</span></p>
-                                            </div>
-                                            <svg class="popular-posts__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                        </a>
-                                    </li>
-                                </ul>
+                                <ul class="popular-posts__list" role="list"></ul>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="container-1300">
-                    <div class="latest-posts-slider" aria-roledescription="carousel" aria-label="آخرین مطالب منتشر شده — سئو">
+                    <div class="latest-posts-slider"
+                         data-category-slug="seo"
+                         data-category-title="سئو"
+                         aria-roledescription="carousel"
+                         aria-label="آخرین مطالب — سئو">
                         <div class="latest-posts-slider__viewport">
-                            <div class="latest-posts-slider__track">
-                                <div class="latest-posts-slide">
-                                    <div class="latest-posts-grid">
-                                        <a href="/blog/technical-seo-guide" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">سئو</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-11-12">۲۱ آبان ۱۴۰۴</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">راهنمای کامل سئو تکنیکال برای مبتدیان</h3>
-                                            <p class="latest-post-card__excerpt">از crawlability تا Core Web Vitals — همه‌چیز درباره سئو تکنیکال در یک راهنمای کاربردی.</p>
-                                            <span class="latest-post-card__cta">مطالعه مقاله <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                        <a href="/blog/keyword-research" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">سئو</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-11-10">۱۹ آبان ۱۴۰۴</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">چطور کلمات کلیدی پرسود پیدا کنیم</h3>
-                                            <p class="latest-post-card__excerpt">روش‌های عملی برای کشف کلمات کلیدی که واقعاً فروش می‌آورند، نه فقط ترافیک.</p>
-                                            <span class="latest-post-card__cta">مطالعه مقاله <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                        <a href="/blog/internal-linking" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">سئو</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-11-07">۱۶ آبان ۱۴۰۴</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">Internal Linking چیست و چطور اجرا می‌شود</h3>
-                                            <p class="latest-post-card__excerpt">ساختار لینک‌دهی داخلی، ستون فقرات سئوی موفق است. راهنمای گام‌به‌گام پیاده‌سازی.</p>
-                                            <span class="latest-post-card__cta">مطالعه مقاله <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                        <a href="/blog/schema-org" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">سئو</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-11-05">۱۴ آبان ۱۴۰۴</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">Schema.org و تاثیر آن روی رتبه گوگل</h3>
-                                            <p class="latest-post-card__excerpt">داده‌های ساختاریافته چطور می‌توانند شانس دیده شدن سایت را در نتایج گوگل چند برابر کنند.</p>
-                                            <span class="latest-post-card__cta">مطالعه مقاله <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="latest-posts-slide">
-                                    <div class="latest-posts-grid">
-                                        <a href="/blog/backlink-building" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">سئو</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-10-28">۶ آبان ۱۴۰۴</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">راهنمای لینک‌سازی طبیعی و اصولی</h3>
-                                            <p class="latest-post-card__excerpt">بک‌لینک خوب، اعتبار دامنه می‌سازد. راهکارهای لینک‌سازی سالم را بشناسید.</p>
-                                            <span class="latest-post-card__cta">مطالعه مقاله <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                        <a href="/blog/google-search-console" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">سئو</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-10-20">۲۸ مهر ۱۴۰۴</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">همه‌چیز درباره Google Search Console</h3>
-                                            <p class="latest-post-card__excerpt">ابزار رایگان گوگل که بسیاری از کارها را ساده می‌کند. راهنمای کامل.</p>
-                                            <span class="latest-post-card__cta">مطالعه مقاله <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                        <a href="/blog/on-page-seo" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">سئو</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-10-14">۲۲ مهر ۱۴۰۴</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">سئوی داخلی صفحات؛ چک‌لیست کامل</h3>
-                                            <p class="latest-post-card__excerpt">از تگ title تا ساختار H1-H6 — چک‌لیست بهینه‌سازی درون‌صفحه‌ای.</p>
-                                            <span class="latest-post-card__cta">مطالعه مقاله <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                        <a href="/blog/seo-content-writing" class="latest-post-card latest-post-card--warning">
-                                            <div class="latest-post-card__meta">
-                                                <span class="latest-post-card__category">سئو</span>
-                                                <span class="latest-post-card__divider">·</span>
-                                                <time datetime="2025-10-08">۱۶ مهر ۱۴۰۴</time>
-                                            </div>
-                                            <h3 class="latest-post-card__title">چطور محتوای سئوپسند بنویسیم</h3>
-                                            <p class="latest-post-card__excerpt">محتوایی که هم کاربر و هم گوگل دوست دارد — راهنمای نویسندگی برای وب.</p>
-                                            <span class="latest-post-card__cta">مطالعه مقاله <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
+                            <div class="latest-posts-slider__track"></div>
                         </div>
                         <div class="latest-posts-slider__controls">
                             <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="صفحه قبل">
@@ -401,10 +268,7 @@
 
             <section-divider role="presentation" aria-hidden="true"></section-divider>
 
-
-            <!-- :::::::::::::::::::::::::: ECOMMERCE :::::::::::::::::::::::::: -->
-
-            <section id="ecommerce" class="service-block" aria-labelledby="heading-ecommerce">
+            <section id="ecommerce" class="service-block" data-blog-category="ecommerce" data-blog-category-title="فروشگاه اینترنتی" aria-labelledby="heading-ecommerce">
                 <div class="container-1080">
                     <div class="service-block__layout">
                         <div class="service-block__media reveal-card">
@@ -422,14 +286,31 @@
                         </div>
                     </div>
                 </div>
+                <div class="container-1300">
+                    <div class="latest-posts-slider"
+                         data-category-slug="ecommerce"
+                         data-category-title="فروشگاه اینترنتی"
+                         aria-roledescription="carousel"
+                         aria-label="آخرین مطالب — فروشگاه اینترنتی">
+                        <div class="latest-posts-slider__viewport">
+                            <div class="latest-posts-slider__track"></div>
+                        </div>
+                        <div class="latest-posts-slider__controls">
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="صفحه قبل">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="latest-posts-slider__dots" role="tablist" aria-label="صفحه‌های اسلایدر"></div>
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="صفحه بعد">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <section-divider role="presentation" aria-hidden="true"></section-divider>
 
-
-            <!-- :::::::::::::::::::::::::: GOOGLE ADS :::::::::::::::::::::::::: -->
-
-            <section id="google-ads" class="service-block service-block--alt service-block--danger" aria-labelledby="heading-google-ads">
+            <section id="google-ads" class="service-block service-block--alt service-block--danger" data-blog-category="google-ads" data-blog-category-title="گوگل ادز" aria-labelledby="heading-google-ads">
                 <div class="service-block__band" aria-hidden="true" data-color="danger"></div>
                 <div class="container-1080">
                     <div class="service-block__layout service-block__layout--reverse">
@@ -448,14 +329,31 @@
                         </div>
                     </div>
                 </div>
+                <div class="container-1300">
+                    <div class="latest-posts-slider"
+                         data-category-slug="google-ads"
+                         data-category-title="گوگل ادز"
+                         aria-roledescription="carousel"
+                         aria-label="آخرین مطالب — گوگل ادز">
+                        <div class="latest-posts-slider__viewport">
+                            <div class="latest-posts-slider__track"></div>
+                        </div>
+                        <div class="latest-posts-slider__controls">
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="صفحه قبل">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="latest-posts-slider__dots" role="tablist" aria-label="صفحه‌های اسلایدر"></div>
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="صفحه بعد">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <section-divider role="presentation" aria-hidden="true"></section-divider>
 
-
-            <!-- :::::::::::::::::::::::::: GRAPHIC :::::::::::::::::::::::::: -->
-
-            <section id="graphic" class="service-block" aria-labelledby="heading-graphic">
+            <section id="graphic" class="service-block" data-blog-category="graphic" data-blog-category-title="گرافیک" aria-labelledby="heading-graphic">
                 <div class="container-1080">
                     <div class="service-block__layout">
                         <div class="service-block__media reveal-card">
@@ -473,14 +371,31 @@
                         </div>
                     </div>
                 </div>
+                <div class="container-1300">
+                    <div class="latest-posts-slider"
+                         data-category-slug="graphic"
+                         data-category-title="گرافیک"
+                         aria-roledescription="carousel"
+                         aria-label="آخرین مطالب — گرافیک">
+                        <div class="latest-posts-slider__viewport">
+                            <div class="latest-posts-slider__track"></div>
+                        </div>
+                        <div class="latest-posts-slider__controls">
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="صفحه قبل">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="latest-posts-slider__dots" role="tablist" aria-label="صفحه‌های اسلایدر"></div>
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="صفحه بعد">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <section-divider role="presentation" aria-hidden="true"></section-divider>
 
-
-            <!-- :::::::::::::::::::::::::: UI/UX :::::::::::::::::::::::::: -->
-
-            <section id="ui-ux" class="service-block service-block--alt service-block--secondary" aria-labelledby="heading-ui-ux">
+            <section id="ui-ux" class="service-block service-block--alt service-block--secondary" data-blog-category="ui-ux" data-blog-category-title="UI/UX" aria-labelledby="heading-ui-ux">
                 <div class="container-1080">
                     <div class="service-block__layout service-block__layout--reverse">
                         <div class="service-block__media reveal-card">
@@ -498,18 +413,32 @@
                         </div>
                     </div>
                 </div>
+                <div class="container-1300">
+                    <div class="latest-posts-slider"
+                         data-category-slug="ui-ux"
+                         data-category-title="UI/UX"
+                         aria-roledescription="carousel"
+                         aria-label="آخرین مطالب — UI/UX">
+                        <div class="latest-posts-slider__viewport">
+                            <div class="latest-posts-slider__track"></div>
+                        </div>
+                        <div class="latest-posts-slider__controls">
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="صفحه قبل">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="latest-posts-slider__dots" role="tablist" aria-label="صفحه‌های اسلایدر"></div>
+                            <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="صفحه بعد">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </section>
 
         </main>
 
-
-        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
-
         <footer-component></footer-component>
         <back-to-top></back-to-top>
-
-
-        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
 
         <script src="/assets/src/core/i18n.js"></script>
         <script type="module" src="/assets/src/components/header.js"></script>
@@ -522,7 +451,10 @@
         <script src="/assets/src/core/animations.js"></script>
         <script src="/assets/src/core/lottie_light.min.js"></script>
         <script type="module" src="/assets/src/core/lottie-icons.js"></script>
-        <script type="module" src="/assets/src/components/latest-posts-slider.js"></script>
         <script type="module" src="/assets/src/components/service-nav-auto-disable.js"></script>
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+        <script type="module" src="/assets/src/components/blog-category-posts.js"></script>
     </body>
 </html>

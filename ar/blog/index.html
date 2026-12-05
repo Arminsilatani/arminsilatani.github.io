@@ -213,7 +213,7 @@
 
 <!-- :::::::::::::::::::::::::: WEB DESIGN :::::::::::::::::::::::::: -->
 
-<section id="web-design" class="service-block" aria-labelledby="heading-web-design">
+<section id="web-design" class="service-block" data-blog-category="web-design" data-blog-category-title="تصميم المواقع" aria-labelledby="heading-web-design">
     <div class="container-1080">
         <div class="service-block__layout">
             <div class="service-block__media reveal-card">
@@ -231,6 +231,26 @@
             </div>
         </div>
     </div>
+    <div class="container-1300">
+        <div class="latest-posts-slider"
+             data-category-slug="web-design"
+             data-category-title="تصميم المواقع"
+             aria-roledescription="carousel"
+             aria-label="آخر المقالات — تصميم المواقع">
+            <div class="latest-posts-slider__viewport">
+                <div class="latest-posts-slider__track"></div>
+            </div>
+            <div class="latest-posts-slider__controls">
+                <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="الصفحة السابقة">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="latest-posts-slider__dots" role="tablist" aria-label="صفحات الشريط"></div>
+                <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="الصفحة التالية">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
 </section>
 
 <section-divider role="presentation" aria-hidden="true"></section-divider>
@@ -238,7 +258,7 @@
 
 <!-- :::::::::::::::::::::::::: SEO :::::::::::::::::::::::::: -->
 
-<section id="seo" class="service-block service-block--alt service-block--secondary" aria-labelledby="heading-seo">
+<section id="seo" class="service-block service-block--alt service-block--secondary" data-blog-category="seo" data-blog-category-title="تحسين محركات البحث" aria-labelledby="heading-seo">
     <div class="container-1080">
         <div class="service-block__layout service-block__layout--reverse">
             <div class="service-block__media reveal-card">
@@ -257,142 +277,26 @@
                     <div class="popular-posts__header">
                         <span class="eyebrow">أكثر المقالات قراءةً في تحسين محركات البحث</span>
                     </div>
-                    <ul class="popular-posts__list" role="list">
-                        <li class="popular-posts__item">
-                            <a href="/blog/technical-seo-guide" class="popular-posts__link">
-                                <span class="popular-posts__rank" aria-hidden="true">01</span>
-                                <div class="popular-posts__body">
-                                    <strong class="popular-posts__title">الدليل الشامل لتحسين محركات البحث التقني للمبتدئين</strong>
-                                    <p class="popular-posts__meta"><span>18.5 ألف مشاهدة</span><span class="popular-posts__divider">·</span><span>12 دقيقة قراءة</span></p>
-                                </div>
-                                <svg class="popular-posts__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            </a>
-                        </li>
-                        <li class="popular-posts__item">
-                            <a href="/blog/keyword-research" class="popular-posts__link">
-                                <span class="popular-posts__rank" aria-hidden="true">02</span>
-                                <div class="popular-posts__body">
-                                    <strong class="popular-posts__title">كيف تجد كلمات رئيسية مربحة</strong>
-                                    <p class="popular-posts__meta"><span>14.2 ألف مشاهدة</span><span class="popular-posts__divider">·</span><span>10 دقائق قراءة</span></p>
-                                </div>
-                                <svg class="popular-posts__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            </a>
-                        </li>
-                        <li class="popular-posts__item">
-                            <a href="/blog/internal-linking" class="popular-posts__link">
-                                <span class="popular-posts__rank" aria-hidden="true">03</span>
-                                <div class="popular-posts__body">
-                                    <strong class="popular-posts__title">ما الربط الداخلي وكيف يُطبَّق</strong>
-                                    <p class="popular-posts__meta"><span>10.3 آلاف مشاهدة</span><span class="popular-posts__divider">·</span><span>7 دقائق قراءة</span></p>
-                                </div>
-                                <svg class="popular-posts__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            </a>
-                        </li>
-                    </ul>
+                    <ul class="popular-posts__list" role="list"></ul>
                 </div>
             </div>
         </div>
     </div>
     <div class="container-1300">
-        <div class="latest-posts-slider" aria-roledescription="carousel" aria-label="آخرین مطالب منتشر شده — سئو">
+        <div class="latest-posts-slider"
+             data-category-slug="seo"
+             data-category-title="تحسين محركات البحث"
+             aria-roledescription="carousel"
+             aria-label="آخر المقالات — تحسين محركات البحث">
             <div class="latest-posts-slider__viewport">
-                <div class="latest-posts-slider__track">
-                    <div class="latest-posts-slide">
-                        <div class="latest-posts-grid">
-                            <a href="/blog/technical-seo-guide" class="latest-post-card latest-post-card--warning">
-                                <div class="latest-post-card__meta">
-                                    <span class="latest-post-card__category">تحسين محركات البحث</span>
-                                    <span class="latest-post-card__divider">·</span>
-                                    <time datetime="2025-11-12">12 نوفمبر 2025</time>
-                                </div>
-                                <h3 class="latest-post-card__title">الدليل الشامل لتحسين محركات البحث التقني للمبتدئين</h3>
-                                <p class="latest-post-card__excerpt">من قابلية الزحف حتى Core Web Vitals — كل ما يخص السيو التقني في دليل عملي واحد.</p>
-                                <span class="latest-post-card__cta">اقرأ المقال <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                            </a>
-                            <a href="/blog/keyword-research" class="latest-post-card latest-post-card--warning">
-                                <div class="latest-post-card__meta">
-                                    <span class="latest-post-card__category">تحسين محركات البحث</span>
-                                    <span class="latest-post-card__divider">·</span>
-                                    <time datetime="2025-11-10">10 نوفمبر 2025</time>
-                                </div>
-                                <h3 class="latest-post-card__title">كيف تجد كلمات رئيسية مربحة</h3>
-                                <p class="latest-post-card__excerpt">طرق عملية للعثور على كلمات رئيسية تدعم المبيعات، لا مجرد الزيارات.</p>
-                                <span class="latest-post-card__cta">اقرأ المقال <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                            </a>
-                            <a href="/blog/internal-linking" class="latest-post-card latest-post-card--warning">
-                                <div class="latest-post-card__meta">
-                                    <span class="latest-post-card__category">تحسين محركات البحث</span>
-                                    <span class="latest-post-card__divider">·</span>
-                                    <time datetime="2025-11-07">7 نوفمبر 2025</time>
-                                </div>
-                                <h3 class="latest-post-card__title">ما الربط الداخلي وكيف يُطبَّق</h3>
-                                <p class="latest-post-card__excerpt">بنية الربط الداخلي ودليل تطبيقها خطوة بخطوة.</p>
-                                <span class="latest-post-card__cta">اقرأ المقال <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                            </a>
-                            <a href="/blog/schema-org" class="latest-post-card latest-post-card--warning">
-                                <div class="latest-post-card__meta">
-                                    <span class="latest-post-card__category">تحسين محركات البحث</span>
-                                    <span class="latest-post-card__divider">·</span>
-                                    <time datetime="2025-11-05">5 نوفمبر 2025</time>
-                                </div>
-                                <h3 class="latest-post-card__title">Schema.org وتأثيره في ترتيب Google</h3>
-                                <p class="latest-post-card__excerpt">البيانات المنظمة تمنح موقعك أهلية الظهور في نتائج Google المحسّنة؛ والمقال يوضح كيف تبني هذه الفرصة دون ادعاءات مبالغ فيها.</p>
-                                <span class="latest-post-card__cta">اقرأ المقال <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="latest-posts-slide">
-                        <div class="latest-posts-grid">
-                            <a href="/blog/backlink-building" class="latest-post-card latest-post-card--warning">
-                                <div class="latest-post-card__meta">
-                                    <span class="latest-post-card__category">تحسين محركات البحث</span>
-                                    <span class="latest-post-card__divider">·</span>
-                                    <time datetime="2025-10-28">28 أكتوبر 2025</time>
-                                </div>
-                                <h3 class="latest-post-card__title">دليل بناء الروابط بطريقة طبيعية وسليمة</h3>
-                                <p class="latest-post-card__excerpt">الروابط الخلفية الجيدة تبني موثوقية الموقع على المدى البعيد. يناقش المقال ممارسات بناء الروابط السليمة دون الاستناد إلى مؤشرات غير رسمية.</p>
-                                <span class="latest-post-card__cta">اقرأ المقال <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                            </a>
-                            <a href="/blog/google-search-console" class="latest-post-card latest-post-card--warning">
-                                <div class="latest-post-card__meta">
-                                    <span class="latest-post-card__category">تحسين محركات البحث</span>
-                                    <span class="latest-post-card__divider">·</span>
-                                    <time datetime="2025-10-20">20 أكتوبر 2025</time>
-                                </div>
-                                <h3 class="latest-post-card__title">كل ما تحتاج إلى معرفته عن Google Search Console</h3>
-                                <p class="latest-post-card__excerpt">Google Search Console أداة مجانية من Google تُيسّر كثيراً من المهام المرتبطة بالموقع. الدليل شامل، ولا يخلط بينها وبين Google Analytics أو Google Ads.</p>
-                                <span class="latest-post-card__cta">اقرأ المقال <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                            </a>
-                            <a href="/blog/on-page-seo" class="latest-post-card latest-post-card--warning">
-                                <div class="latest-post-card__meta">
-                                    <span class="latest-post-card__category">تحسين محركات البحث</span>
-                                    <span class="latest-post-card__divider">·</span>
-                                    <time datetime="2025-10-14">14 أكتوبر 2025</time>
-                                </div>
-                                <h3 class="latest-post-card__title">تحسين محركات البحث داخل الصفحات: قائمة تحقق شاملة</h3>
-                                <p class="latest-post-card__excerpt">يعرض المقال قائمة تحقق تمتد من وسم title إلى بنية العناوين H1–H6، مع التمييز بين الاثنين، دون نسخ القائمة داخل هذه الصفحة.</p>
-                                <span class="latest-post-card__cta">اقرأ المقال <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                            </a>
-                            <a href="/blog/seo-content-writing" class="latest-post-card latest-post-card--warning">
-                                <div class="latest-post-card__meta">
-                                    <span class="latest-post-card__category">تحسين محركات البحث</span>
-                                    <span class="latest-post-card__divider">·</span>
-                                    <time datetime="2025-10-08">8 أكتوبر 2025</time>
-                                </div>
-                                <h3 class="latest-post-card__title">كيف تكتب محتوى ملائمًا لمحركات البحث</h3>
-                                <p class="latest-post-card__excerpt">يناقش المقال كتابة محتوى يخدم القارئ ويظل مفهوماً لمحركات البحث، وهو دليل للكتابة على الويب بلا وعود بالتصدر أو قواعد كثافة كلمات.</p>
-                                <span class="latest-post-card__cta">اقرأ المقال <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+                <div class="latest-posts-slider__track"></div>
             </div>
             <div class="latest-posts-slider__controls">
-                <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="صفحه قبل">
+                <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="الصفحة السابقة">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
-                <div class="latest-posts-slider__dots" role="tablist" aria-label="صفحه‌های اسلایدر"></div>
-                <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="صفحه بعد">
+                <div class="latest-posts-slider__dots" role="tablist" aria-label="صفحات الشريط"></div>
+                <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="الصفحة التالية">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
             </div>
@@ -405,7 +309,7 @@
 
 <!-- :::::::::::::::::::::::::: ECOMMERCE :::::::::::::::::::::::::: -->
 
-<section id="ecommerce" class="service-block" aria-labelledby="heading-ecommerce">
+<section id="ecommerce" class="service-block" data-blog-category="ecommerce" data-blog-category-title="المتاجر الإلكترونية" aria-labelledby="heading-ecommerce">
     <div class="container-1080">
         <div class="service-block__layout">
             <div class="service-block__media reveal-card">
@@ -423,6 +327,26 @@
             </div>
         </div>
     </div>
+    <div class="container-1300">
+        <div class="latest-posts-slider"
+             data-category-slug="ecommerce"
+             data-category-title="المتاجر الإلكترونية"
+             aria-roledescription="carousel"
+             aria-label="آخر المقالات — المتاجر الإلكترونية">
+            <div class="latest-posts-slider__viewport">
+                <div class="latest-posts-slider__track"></div>
+            </div>
+            <div class="latest-posts-slider__controls">
+                <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="الصفحة السابقة">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="latest-posts-slider__dots" role="tablist" aria-label="صفحات الشريط"></div>
+                <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="الصفحة التالية">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
 </section>
 
 <section-divider role="presentation" aria-hidden="true"></section-divider>
@@ -430,7 +354,7 @@
 
 <!-- :::::::::::::::::::::::::: GOOGLE ADS :::::::::::::::::::::::::: -->
 
-<section id="google-ads" class="service-block service-block--alt service-block--danger" aria-labelledby="heading-google-ads">
+<section id="google-ads" class="service-block service-block--alt service-block--danger" data-blog-category="google-ads" data-blog-category-title="إعلانات Google" aria-labelledby="heading-google-ads">
     <div class="service-block__band" aria-hidden="true" data-color="danger"></div>
     <div class="container-1080">
         <div class="service-block__layout service-block__layout--reverse">
@@ -449,6 +373,26 @@
             </div>
         </div>
     </div>
+    <div class="container-1300">
+        <div class="latest-posts-slider"
+             data-category-slug="google-ads"
+             data-category-title="إعلانات Google"
+             aria-roledescription="carousel"
+             aria-label="آخر المقالات — إعلانات Google">
+            <div class="latest-posts-slider__viewport">
+                <div class="latest-posts-slider__track"></div>
+            </div>
+            <div class="latest-posts-slider__controls">
+                <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="الصفحة السابقة">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="latest-posts-slider__dots" role="tablist" aria-label="صفحات الشريط"></div>
+                <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="الصفحة التالية">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
 </section>
 
 <section-divider role="presentation" aria-hidden="true"></section-divider>
@@ -456,7 +400,7 @@
 
 <!-- :::::::::::::::::::::::::: GRAPHIC :::::::::::::::::::::::::: -->
 
-<section id="graphic" class="service-block" aria-labelledby="heading-graphic">
+<section id="graphic" class="service-block" data-blog-category="graphic" data-blog-category-title="التصميم الجرافيكي" aria-labelledby="heading-graphic">
     <div class="container-1080">
         <div class="service-block__layout">
             <div class="service-block__media reveal-card">
@@ -474,6 +418,26 @@
             </div>
         </div>
     </div>
+    <div class="container-1300">
+        <div class="latest-posts-slider"
+             data-category-slug="graphic"
+             data-category-title="التصميم الجرافيكي"
+             aria-roledescription="carousel"
+             aria-label="آخر المقالات — التصميم الجرافيكي">
+            <div class="latest-posts-slider__viewport">
+                <div class="latest-posts-slider__track"></div>
+            </div>
+            <div class="latest-posts-slider__controls">
+                <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="الصفحة السابقة">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="latest-posts-slider__dots" role="tablist" aria-label="صفحات الشريط"></div>
+                <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="الصفحة التالية">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
 </section>
 
 <section-divider role="presentation" aria-hidden="true"></section-divider>
@@ -481,7 +445,7 @@
 
 <!-- :::::::::::::::::::::::::: UI/UX :::::::::::::::::::::::::: -->
 
-<section id="ui-ux" class="service-block service-block--alt service-block--secondary" aria-labelledby="heading-ui-ux">
+<section id="ui-ux" class="service-block service-block--alt service-block--secondary" data-blog-category="ui-ux" data-blog-category-title="UI/UX" aria-labelledby="heading-ui-ux">
     <div class="container-1080">
         <div class="service-block__layout service-block__layout--reverse">
             <div class="service-block__media reveal-card">
@@ -496,6 +460,26 @@
                 <p class="section-desc reveal-up">
                     في هذا التصنيف أكتب عن تصميم الواجهة وتجربة المستخدم؛ من الملاحظات التي سمعتها في بحث المستخدم إلى النماذج الأولية التي اختبرتها. تركيزي على التغييرات التي أثرت فعلاً في سلوك المستخدم، لا على تلك التي غيّرت المظهر وحده.
                 </p>
+            </div>
+        </div>
+    </div>
+    <div class="container-1300">
+        <div class="latest-posts-slider"
+             data-category-slug="ui-ux"
+             data-category-title="UI/UX"
+             aria-roledescription="carousel"
+             aria-label="آخر المقالات — UI/UX">
+            <div class="latest-posts-slider__viewport">
+                <div class="latest-posts-slider__track"></div>
+            </div>
+            <div class="latest-posts-slider__controls">
+                <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--prev" aria-label="الصفحة السابقة">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="latest-posts-slider__dots" role="tablist" aria-label="صفحات الشريط"></div>
+                <button type="button" class="latest-posts-slider__btn latest-posts-slider__btn--next" aria-label="الصفحة التالية">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
             </div>
         </div>
     </div>
@@ -523,7 +507,10 @@
 <script src="/assets/src/core/animations.js"></script>
 <script src="/assets/src/core/lottie_light.min.js"></script>
 <script type="module" src="/assets/src/core/lottie-icons.js"></script>
-<script type="module" src="/assets/src/components/latest-posts-slider.js"></script>
 <script type="module" src="/assets/src/components/service-nav-auto-disable.js"></script>
+
+<script src="/assets/src/core/supabase.min.js"></script>
+<script src="/assets/src/core/supabase.js"></script>
+<script type="module" src="/assets/src/components/blog-category-posts.js"></script>
 </body>
 </html>

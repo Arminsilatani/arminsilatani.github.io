@@ -149,3 +149,51 @@
 @media (max-height: 500px) and (orientation: landscape) {
 
 }
+
+.field-group {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.field-group input,
+.field-group textarea {
+  margin-top: 0 !important;
+  width: 100%;
+  background: var(--bg-secondary, #141414);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.06));
+  border-radius: 5px;
+  padding: 14px 16px;
+  color: var(--text, #F5F5F5);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: var(--transition-smooth, 0.4s cubic-bezier(0.4, 0, 0.2, 1));
+  outline: none;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.field-group textarea {
+  min-height: 199.5px;
+  line-height: 1.7;
+}
+
+.field-prefix {
+  position: absolute;
+  right: 12px;
+  z-index: var(--z-content);
+  pointer-events: none;
+  color: #A5A5A5;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+[dir="ltr"] .field-prefix {
+  right: auto;
+  left: 12px;
+}
+
+.field-group:has(textarea) {
+  overflow: hidden;
+}
+

@@ -156,7 +156,7 @@
 }
 
 .service-block__content .section-title {
-    margin-block: 0 -.7rem;
+    margin-block: 0 .7rem;
 }
 
 .service-block__content .section-desc {
@@ -667,14 +667,49 @@ html[dir="ltr"] .latest-post-card:focus-visible .latest-post-card__cta svg {
     user-select: none;
 }
 
+/* پیام خطا/خالی برای گرید */
+.latest-posts-empty {
+    grid-column: 1 / -1;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    background: transparent;
+}
+
+/* placeholder popular-posts — متن خالی */
+.popular-posts__item.is-placeholder .popular-posts__title {
+    filter: blur(3px) brightness(0.35);
+    opacity: 0.45;
+}
+.popular-posts__item.is-placeholder .popular-posts__meta {
+    color: var(--text-muted);
+    opacity: 0.4;
+}
+
+/* placeholder کارت — متن خالی */
+.latest-post-card.is-placeholder .latest-post-card__title {
+    filter: blur(3px) brightness(0.35);
+    opacity: 0.45;
+}
+.latest-post-card.is-placeholder .latest-post-card__excerpt {
+    filter: blur(3px) brightness(0.35);
+    opacity: 0.4;
+}
+
+/* سکشن کاملاً خالی — نقطه سبک برای پنهان‌سازی کنترل‌ها */
+.service-block.is-empty .latest-posts-slider__controls {
+    visibility: hidden;
+}
+
 @media (max-width: 767px) {
     .service-block__media {
         display: none;
     }
 
-    .latest-posts-slider .latest-posts-grid .latest-post-card:nth-child(n+3) {
-        display: none;
-    }
+
 }
 
 @media (max-width: 480px) {

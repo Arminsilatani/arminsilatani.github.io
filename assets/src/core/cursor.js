@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const ALL_MODES = ['link-mode', 'text-mode', 'card-mode', 'drag-mode', 'disabled-mode',
       'scroll-up-mode', 'scroll-down-mode', 'download-mode', 'tel-mode',
-      'mail-mode', 'send-mode', 'toggle-closed-mode', 'toggle-open-mode', 'btt-mode'];
+      'mail-mode', 'send-mode', 'toggle-closed-mode', 'toggle-open-mode', 'btt-mode', 'empty-mode'];
 
     function enterScrollMode(clientY) {
       scrollModeActive = true;
@@ -142,6 +142,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (check.tagName === 'BACK-TO-TOP' || (check.matches && check.matches('back-to-top'))) {
           return true;
         }
+        if (check.getAttribute && check.getAttribute('data-cursor') === 'hide') {
+  return true;
+}
         if (check.parentElement) {
           check = check.parentElement;
         } else {
@@ -305,7 +308,21 @@ document.addEventListener("DOMContentLoaded", () => {
     function isElementDisabled(el) {
       if (!(el instanceof Element)) return false;
 
+      if (el.matches('.is-placeholder')) {
+        return true;
+    }
+
       if (el.matches('[disabled], .disabled, button:disabled, input:disabled, [aria-disabled="true"], [data-cursor="disabled"]')) {
+        return true;
+      }
+
+      if (el.matches('.section-rail__tick.is-active')) {
+        return true;
+      }
+
+      if (el.disabled === true) return true;
+
+      if (el.matches('.red-checkbox, .red-checkbox-container, .disabled-checkbox, .is-disabled')) {
         return true;
       }
 
@@ -420,9 +437,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function detectLight(x, y) {
+      return false;
       const els = getAllElementsAtPoint(x, y);
       for (const el of els) {
         if (!(el instanceof Element)) continue;
+
+        if (el.closest && el.closest('.section-rail')) continue;
+        
         const tag = el.tagName;
         if (tag === 'IMG' || tag === 'VIDEO' || tag === 'PICTURE' || tag === 'CANVAS' || tag === 'IFRAME') continue;
 
@@ -567,12 +588,18 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
 
-      elements.forEach(el => {
-        if (el.style && el.style.cursor !== 'none') {
-          el.style.setProperty('cursor', 'none', 'important');
-        }
-      });
-
+elements.forEach(el => {
+  if (el.style && el.style.cursor !== 'none') {
+    el.style.setProperty('cursor', 'none', 'important');
+  }
+});
+let isEmpty = false;
+for (const el of elements) {
+  if (el.getAttribute && el.getAttribute('data-cursor') === 'empty' && !isElementDisabled(el)) {
+    isEmpty = true;
+    break;
+  }
+}
       let isDisabled = false, isText = false, isCard = false, isLink = false, isDrag = false;
       let anchorUp = false, anchorDown = false, isDownload = false, isTel = false, isMail = false, isSend = false;
       let isToggleOpen = false, isToggleClosed = false, isBtt = false;
@@ -611,21 +638,22 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
 
-      let newState = "default";
-      if (isDisabled) newState = "disabled";
-      else if (isText) newState = "text";
-      else if (isDownload) newState = "download";
-      else if (isTel) newState = "tel";
-      else if (isMail) newState = "mail";
-      else if (isSend) newState = "send";
-      else if (isToggleOpen) newState = "toggle-open";
-      else if (isToggleClosed) newState = "toggle-closed";
-      else if (isBtt) newState = "btt";
-      else if (anchorUp) newState = "scroll-up";
-      else if (anchorDown) newState = "scroll-down";
-      else if (isCard) newState = "card";
-      else if (isLink) newState = "link";
-      else if (isDrag) newState = "drag";
+let newState = "default";
+if (isEmpty) newState = "empty";
+else if (isDisabled) newState = "disabled";
+else if (isText) newState = "text";
+else if (isDownload) newState = "download";
+else if (isTel) newState = "tel";
+else if (isMail) newState = "mail";
+else if (isSend) newState = "send";
+else if (isToggleOpen) newState = "toggle-open";
+else if (isToggleClosed) newState = "toggle-closed";
+else if (isBtt) newState = "btt";
+else if (anchorUp) newState = "scroll-up";
+else if (anchorDown) newState = "scroll-down";
+else if (isCard) newState = "card";
+else if (isLink) newState = "link";
+else if (isDrag) newState = "drag";
 
       if (newState !== currentState) {
         currentState = newState;

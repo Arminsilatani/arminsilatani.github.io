@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/tr/blog/what-is-robot-txt/" />
+        <meta property="og:locale" content="tr_TR" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/tr/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/what-is-robot-txt/" />
+
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+<body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+
+        <main class="has-footer-gap">
+
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">Robots.txt Dosyası Nedir</span>
+                            <span class="h1_sub reveal-up">Robots.txt Kurallarıyla Tarama Bütçesini ve Site Erişimini Yönetin</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+<section class="article-meta-section">
+    <div class="container-1300">
+        <div class="article-meta-bar reveal-up">
+            <div class="meta-author-group">
+                <div class="author-avatar-wrap">
+                    <img src="/assets/images/favicon.svg" alt="Armin Silatani" data-blurup="true" loading="lazy" decoding="async" />
+                </div>
+                <div class="author-details">
+                    <span class="eyebrow">Yazar</span>
+                    <strong class="author-name">Armin Silatani</strong>
+                </div>
+            </div>
+
+            <div class="meta-telemetry-grid">
+                <div class="telemetry-item">
+                    <span class="eyebrow">Yayın Tarihi</span>
+                    <time datetime="YYYY-MM-DD">30 Ekim 1402</time>
+                </div>
+                <div class="telemetry-item">
+                    <span class="eyebrow">Okuma Süresi</span>
+                    <span>X dakika</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="eyebrow">Kategori</span>
+                    <span>Yeni Kategori</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="what-is-robot-txt"
+                             data-category-id="1">
+
+                        <div class="prose-section reveal-up" id="what-is-robots-txt">
+                            <h2 class="split-text">1. Robots.txt Dosyası Nedir ve SEO Açısından Nasıl Bir Rol Oynar?</h2>
+                            <p>
+                                Robots.txt Dosyası Nedir sorusunun yanıtı, arama motorlarının bir web sitesini nasıl taradığını anlamak için önemlidir. <code>robots.txt</code>, düz metin (Plain Text) formatında hazırlanan ve sitenin ana alan adının kök dizininde bulunan bir dosyadır. Arama motoru tarayıcılarına (Crawler), hangi URL yollarını tarayabilecekleri ve hangilerinden uzak durmaları gerektiği konusunda talimatlar verir. Bu dosya, Robots Exclusion Protocol standardına dayanır ve standartla uyumlu botlar, bir URL'yi taramadan önce ilgili robots.txt dosyasını kontrol eder.
+                            </p>
+                            <p>
+                                <code>robots.txt</code> dosyasının SEO açısından temel işlevi, tarama bütçesini (Crawl Budget) yönetmek ve düşük değerli veya tekrarlayan sayfaların gereksiz yere taranmasını önlemektir. Bu dosya bulunmadığında arama motoru botları, genel olarak site içindeki URL'leri tarayabilir. Böylece zaman ve kaynaklarını sepet sayfaları, filtreleme URL'leri veya site içi arama sonuçları gibi arama görünürlüğü açısından düşük değer taşıyan sayfaları incelemek için harcayabilir.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="location-and-naming">
+                            <h2 class="split-text">2. Dosyanın Konumu ve Adlandırma Kuralları</h2>
+                            <p>
+                                Yaygın inanışın aksine, <code>robots.txt</code> dosyası tam olarak ana alan adının kök dizininde (Root Domain) bulunmalıdır; bir alt klasöre yerleştirilmemelidir. Örneğin, <code>www.example.com</code> adresindeki bir web sitesi için dosyanın doğru adresi <code>www.example.com/robots.txt</code> şeklindedir. Dosyayı <code>/pages/robots.txt</code> gibi bir alt dizine yerleştirirseniz arama motoru tarayıcıları beklenen robots.txt dosyası olarak bu dosyayı dikkate almaz.
+                            </p>
+                            <p>
+                                Dosya adı tam olarak küçük harflerle <code>robots.txt</code> olmalı ve UTF-8 encoding kullanılmalıdır. Ayrıca her alan adı ve alt alan adının (Subdomain) kendisine ait bağımsız bir <code>robots.txt</code> dosyasına ihtiyacı vardır. Örneğin, <code>example.com/robots.txt</code> içerisinde tanımlanan kurallar <code>blog.example.com</code> adresine otomatik olarak uygulanmaz. Her alt alan adı için ayrı bir yapılandırma yapılmalıdır.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="core-directives">
+                            <h2 class="split-text">3. Temel Direktifler: User-agent, Disallow, Allow ve Sitemap</h2>
+                            <p>
+                                Bir <code>robots.txt</code> dosyası, bir veya birden fazla direktif grubundan (Group) oluşur. Her grup <code>User-agent</code> direktifiyle başlar ve ardından ilgili botlar için <code>Disallow</code> veya <code>Allow</code> kuralları tanımlanır. <code>Sitemap</code> direktifi de dosyanın temel bileşenlerinden biridir ve arama motoru botlarının XML site haritasını keşfetmesine yardımcı olur.
+                            </p>
+
+                            <h3>User-agent Direktifi</h3>
+                            <p>
+                                <code>User-agent</code> direktifi, ilgili kuralların hangi arama motoru botlarına uygulanacağını belirler. Tüm botları hedeflemek için yıldız (<code>*</code>) karakteri kullanılır. Yalnızca belirli bir botu hedeflemek istiyorsanız botun adını açıkça yazmanız gerekir. Örneğin, Googlebot için özel tarama kuralları tanımlayabilirsiniz.
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /private/</code></pre>
+
+                            <h3>Disallow Direktifi (Engelleme)</h3>
+                            <p>
+                                <code>Disallow</code> direktifi, arama motoru botlarının taramaması gereken URL yollarını belirtir. Tanımlanan yol <code>/</code> karakteriyle başlamalıdır. Bir klasörü hedefliyorsanız yolun sonunda <code>/</code> kullanmak, ilgili klasörün kapsamını açıkça belirtir. Yalnızca belirli bir sayfanın taranmasını engellemek içinse sayfanın tam yolunu yazmanız gerekir.
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /search-results</code></pre>
+
+                            <h3>Allow Direktifi (İstisna Tanımlama)</h3>
+                            <p>
+                                <code>Allow</code> direktifi, mevcut <code>Disallow</code> kurallarına istisna oluşturmak için kullanılır. Örneğin, bir klasörün tamamını taramaya kapatmış olmanıza rağmen bu klasör içerisindeki belirli bir dosyanın veya alt yolun taranmasına izin vermek isteyebilirsiniz. Böyle bir durumda <code>Allow</code> direktifinden yararlanabilirsiniz. Arama motoru botları kuralları değerlendirirken genellikle en spesifik eşleşmeyi dikkate alır. Dolayısıyla birbiriyle çakışan kurallarda yalnızca direktifin türü değil, eşleşen URL yolunun uzunluğu ve spesifikliği de önemlidir.
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /images/
+Allow: /images/logo.png</code></pre>
+
+                            <h3>Sitemap Direktifi</h3>
+                            <p>
+                                <code>Sitemap</code> direktifi isteğe bağlıdır ve arama motoru botlarına XML site haritasının tam adresini bildirir. <code>Disallow</code> ve <code>Allow</code> direktiflerinden farklı olarak belirli bir <code>User-agent</code> grubuna bağlı değildir; bu nedenle robots.txt dosyasının farklı konumlarında bulunabilir. Site haritasının adresini belirtirken protokolü ve alan adını içeren tam URL kullanılmalıdır.
+                            </p>
+                            <pre><code>Sitemap: https://www.example.com/sitemap.xml</code></pre>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="common-patterns">
+                            <h2 class="split-text">4. Yaygın Kullanım Kalıpları ve Uygulamalı Örnekler</h2>
+                            <p>
+                                Aşağıda farklı web sitesi ihtiyaçlarına göre hazırlanmış yaygın <code>robots.txt</code> örneklerini inceleyebilirsiniz. Bu örnekler; geliştirme ortamlarında site taramasını engelleme, e-ticaret sitelerinde gereksiz URL'leri sınırlandırma ve joker karakterlerle belirli dosya türlerini hedefleme senaryolarını kapsar.
+                            </p>
+
+                            <h3>Senaryo 1: Geliştirme Ortamında Tüm Siteyi Engelleme</h3>
+                            <p>
+                                Bir web sitesi henüz geliştirme aşamasındaysa ve tamamlanmamış veya test amaçlı sayfaların arama motoru botları tarafından taranmasını istemiyorsanız aşağıdaki yapılandırmayı kullanabilirsiniz. <code>Disallow: /</code> direktifi, ilgili bot için sitenin tüm URL yollarının taranmasını engeller. Ancak bu kural, sayfaların dizine eklenmesini kesin olarak engellemez.
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /</code></pre>
+
+                            <h3>Senaryo 2: E-Ticaret Sitelerinde Gereksiz Sayfaları Engelleme</h3>
+                            <p>
+                                E-ticaret sitelerinde sepet, ödeme, kullanıcı hesabı, sipariş geçmişi ve dahili arama sonuçları gibi sayfalar genellikle arama sonuçlarında görünmesi hedeflenmeyen URL'lerdir. Bu sayfaların taranmasını sınırlandırmak için <code>Disallow</code> direktifi kullanılabilir. Buna karşılık Google'ın sayfaları doğru şekilde oluşturabilmesi (Rendering) için CSS ve JavaScript dosyalarına erişebilmesi gerekir. Bu nedenle gerekli kaynak dosyalarını engellememek önemlidir. Aşağıdaki örnekte <code>/cart/</code> sepet sayfasını, <code>/checkout/</code> ödeme sayfasını, <code>/my-account/</code> kullanıcı hesabı sayfasını ve <code>/?s=</code> dahili arama sonuçlarını hedefler. WordPress'in <code>/wp-content/</code> ve <code>/wp-includes/</code> dizinleri ise gerekli kaynaklara erişimi korumak amacıyla <code>Allow</code> direktifiyle tanımlanmıştır.
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /my-account/
+Disallow: /?s=
+Allow: /wp-content/
+Allow: /wp-includes/
+
+Sitemap: https://www.example.com/sitemap_index.xml</code></pre>
+
+                            <h3>Senaryo 3: Joker Karakterlerin (Wildcards) Kullanımı</h3>
+                            <p>
+                                <code>robots.txt</code> içerisinde joker karakterler (Wildcards), belirli URL kalıplarını eşleştirmek için kullanılır. Yıldız (<code>*</code>) karakteri herhangi bir karakter dizisini, dolar işareti (<code>$</code>) ise URL'nin sonunu ifade eder. Örneğin, indirme klasöründeki tüm PDF dosyalarının taranmasını engellemek için aşağıdaki kuralı kullanabilirsiniz.
+                            </p>
+                            <pre><code>User-agent: *
+Disallow: /downloads/*.pdf$</code></pre>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="mistakes">
+                            <h2 class="split-text">5. SEO'ya Zarar Veren Yaygın Hatalar</h2>
+                            <p>
+                                <code>robots.txt</code> dosyasındaki küçük yapılandırma hataları, önemli sayfaların arama sonuçlarındaki görünürlüğünü olumsuz etkileyebilir. Özellikle tarama ve dizine ekleme arasındaki farkı göz ardı etmek, gerekli kaynakları engellemek veya yanlış direktifler kullanmak SEO açısından sorunlara yol açabilir. Kaçınılması gereken dört yaygın hata şunlardır:
+                            </p>
+                            <ul>
+                                <li><strong>CSS ve JavaScript dosyalarını engellemek:</strong> Google, web sayfalarını doğru biçimde oluşturabilmek (Rendering) için CSS ve JavaScript dosyalarına ihtiyaç duyar. Bu kaynakların robots.txt üzerinden engellenmesi, arama motorunun sayfa içeriğini anlamasını ve sayfayı doğru şekilde oluşturmasını olumsuz etkileyebilir.</li>
+                                <li><strong>Dizine eklemeyi engellemek için Disallow kullanmak:</strong> <code>robots.txt</code> yalnızca URL'lerin taranmasını engeller; dizine eklenmeyi kesin olarak önlemez. Bir sayfanın taranması engellenmiş olsa bile Google, harici bağlantılar aracılığıyla bu URL'yi keşfedebilir ve içeriğini okuyamadan dizine ekleyebilir. Bir sayfanın dizine eklenmesini engellemek için <code>noindex</code> direktifinin uygun şekilde kullanılması gerekir.</li>
+                                <li><strong>Büyük ve küçük harf duyarlılığını göz ardı etmek:</strong> <code>robots.txt</code> kuralları URL yollarında büyük ve küçük harf ayrımına duyarlıdır. Bu nedenle <code>/File.asp</code> ve <code>/file.asp</code> farklı yollar olarak değerlendirilir. Kuralları oluştururken URL'lerdeki harf kullanımına dikkat edilmelidir.</li>
+                                <li><strong>Sitemap adresini güncellememek:</strong> XML site haritasının URL'si değiştiğinde robots.txt içerisindeki <code>Sitemap</code> direktifinin de güncellenmesi gerekir. Aksi takdirde arama motoru botları güncel site haritasını bulmakta zorlanabilir.</li>
+                            </ul>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="testing-and-summary">
+                            <h2 class="split-text">6. Robots.txt Dosyasını Test Etme ve Genel Değerlendirme</h2>
+                            <p>
+                                <code>robots.txt</code> dosyasını sunucuya yükledikten sonra doğru çalıştığını kontrol etmeniz gerekir. Bunun için ilk olarak <code>https://yourdomain.com/robots.txt</code> adresini tarayıcınızda, tercihen gizli sekmede açarak dosyanın herkese açık biçimde erişilebilir olduğunu doğrulayın. Daha kapsamlı kontroller yapmak ve direktiflerin doğru uygulanıp uygulanmadığını incelemek için Google Search Console içerisindeki <strong>Robots.txt Report</strong> ve Yandex Webmaster içerisindeki <strong>robots.txt Tester</strong> araçlarından yararlanabilirsiniz.
+                            </p>
+                            <p>
+                                <code>robots.txt</code> dosyası, arama motoru botlarının siteyi tarama biçimini yönetmek için güçlü bir araçtır; ancak <code>noindex</code> direktifinin yerine geçmez ve hassas bilgileri gizlemek amacıyla kullanılmamalıdır. Çünkü bu dosya herkese açık olarak görüntülenebilir. Doğru direktifleri kullanarak ve yapılandırmanızı düzenli olarak test ederek arama motoru botlarının zamanlarını sitenizin değerli sayfalarına odaklamalarına yardımcı olabilirsiniz.
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">RELATED TRANSMISSIONS // FURTHER READING</span>
+                        <h2 class="section-title split-title">İlgili Teknik Makaleler</h2>
+                        <p class="section-desc">Modern web mimarisini keşfetmeye, SEO otomasyonunu daha yakından tanımaya ve çok dilli SEO sistemleri hakkında bilgi edinmeye yönelik diğer teknik makalelerimize de göz atabilirsiniz.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="tr-what-is-robot-txt"></comments-section>
+        </main>
+
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>

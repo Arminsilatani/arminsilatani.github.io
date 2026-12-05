@@ -69,23 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-
-    /* :::::::::::::::::::::::::: EMPTY SECTION CHECK :::::::::::::::::::::::::: */
-
-    const realTotal = section.querySelectorAll(
-      '.popular-posts__link[href], .latest-post-card[href]'
-    ).length;
-
-    if (realTotal === 0) {
-      section.classList.add('is-empty');
-      const navCard = document.querySelector(`.service-nav-card[href="#${section.id}"]`);
-      if (navCard) {
-        navCard.setAttribute('aria-disabled', 'true');
-        navCard.removeAttribute('href');
-        navCard.setAttribute('tabindex', '-1');
-        navCard.addEventListener('click', e => e.preventDefault());
-      }
-    }
   });
 
   if (typeof window.initLatestPostsSliders === 'function') {

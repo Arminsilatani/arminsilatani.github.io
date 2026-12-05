@@ -20,30 +20,71 @@ terminal-breadcrumb {
     margin: 0 auto;
     display: flex;
     align-items: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #2A2A2A transparent;
     font-size: 17px;
     color: #F5F5F5;
     font-family: "Ubuntu Mono", "DejaVu Sans Mono", "Liberation Mono", "Consolas", "Menlo", "Courier New", monospace;
 }
 
+.breadcrumb-inner::-webkit-scrollbar { height: 4px; }
+.breadcrumb-inner::-webkit-scrollbar-track { background: transparent; }
+.breadcrumb-inner::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 2px; }
+.breadcrumb-inner::-webkit-scrollbar-thumb:hover { background: #3A3A3A; }
+
+/* ✦ آیکون — هم به‌عنوان <a> و هم <span> */
 .breadcrumb-deco {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: 0 0 auto;
     min-width: 1.2em;
     margin-right: 8px;
     color: var(--breadcrumb-symbol-color, #4ECDC4);
+}
+
+/* فقط وقتی لینکه، hover و pointer */
+a.breadcrumb-deco {
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+a.breadcrumb-deco:hover { opacity: 0.7; }
+
+/* ✦ جداکننده‌ی اولیه بعد از آیکون */
+.breadcrumb-sep {
+    flex: 0 0 auto;
+    color: #F5F5F5;
+    margin-right: 0;
+}
+
+.breadcrumb-path {
+    flex: 0 0 auto;
+    white-space: nowrap;
 }
 
 .breadcrumb-path a {
     color: #F5F5F5;
     text-decoration: none;
 }
+.breadcrumb-path a:hover { color: #4ECDC4; }
 
-.breadcrumb-path a:hover {
-    color: #4ECDC4;
+/* ✦ قطعه‌ی صفحه‌ی فعلی — نه لینکه، نه hover */
+.breadcrumb-path .breadcrumb-current {
+    color: #F5F5F5;
+    opacity: 0.75;
+    white-space: nowrap;
+    flex: 0 0 auto;
 }
 
 .breadcrumb-cursor {
+    flex: 0 0 auto;
     width: 10px;
     height: 18px;
     background: #F5F5F5;
@@ -51,118 +92,8 @@ terminal-breadcrumb {
     animation: breadcrumb-blink 0.8s infinite;
 }
 
-@keyframes breadcrumb-blink {
-    50% {
-        opacity: 0;
-    }
-}
-
-
-/* :::::::::::::::::::::::::: 320PX - XS - IPHONE 5 (320X568) :::::::::::::::::::::::::: */
-
-@media (min-width: 320px) {
-
-}
-
-@media (min-width: 568px) and (max-height: 320px) and (orientation: landscape) {
-
-}
-
-
-/* :::::::::::::::::::::::::: 380PX - S - GALAXY Z FLIP 3 / S24 ULTRA (380X880) :::::::::::::::::::::::::: */
-
-@media (min-width: 380px) {
-
-}
-
-@media (min-width: 880px) and (max-height: 412px) and (orientation: landscape) {
-
-}
-
-
-/* :::::::::::::::::::::::::: 440PX - S+ - IPHONE 17 PRO MAX (440X956) :::::::::::::::::::::::::: */
-
-@media (min-width: 440px) {
-
-}
-
-@media (min-width: 956px) and (max-height: 440px) and (orientation: landscape) {
-
-}
-
-
-/* :::::::::::::::::::::::::: 480PX - M - LARGE MOBILE :::::::::::::::::::::::::: */
-
-@media (min-width: 480px) {
-
-}
-
-@media (min-width: 480px) and (max-height: 500px) and (orientation: landscape) {
-
-}
-
-
-/* :::::::::::::::::::::::::: 768PX - TAB - IPAD MINI / GALAXY FOLD INNER (768X1024) :::::::::::::::::::::::::: */
+@keyframes breadcrumb-blink { 50% { opacity: 0; } }
 
 @media (min-width: 768px) {
-
-    .breadcrumb-inner {
-        font-size: 13px;
-        line-height: 1.6;
-    }
-
-}
-
-@media (min-width: 1024px) and (max-height: 768px) and (orientation: landscape) {
-
-}
-
-
-/* :::::::::::::::::::::::::: 800PX - TAB+ - GALAXY TAB S7 (800X1280) :::::::::::::::::::::::::: */
-
-@media (min-width: 800px) {
-
-}
-
-@media (min-width: 1280px) and (max-height: 800px) and (orientation: landscape) {
-
-}
-
-
-/* :::::::::::::::::::::::::: 1024PX - L - IPAD PRO 13 (1024X1376) :::::::::::::::::::::::::: */
-
-@media (min-width: 1024px) {
-
-}
-
-@media (min-width: 1376px) and (max-height: 1032px) and (orientation: landscape) {
-
-}
-
-
-/* :::::::::::::::::::::::::: 1366PX - XL - DESKTOP / LAPTOP FHD :::::::::::::::::::::::::: */
-
-@media (min-width: 1366px) {
-
-}
-
-
-/* :::::::::::::::::::::::::: 1920PX - 2XL - FULL HD / 2K :::::::::::::::::::::::::: */
-
-@media (min-width: 1920px) {
-
-}
-
-
-/* :::::::::::::::::::::::::: 2560PX - UW - ULTRAWIDE / 4K UHD :::::::::::::::::::::::::: */
-
-@media (min-width: 2560px) {
-
-}
-
-
-/* :::::::::::::::::::::::::: LANDSCAPE PHONE - GENERAL LOW HEIGHT :::::::::::::::::::::::::: */
-
-@media (max-height: 500px) and (orientation: landscape) {
-
+    .breadcrumb-inner { font-size: 13px; line-height: 1.6; }
 }

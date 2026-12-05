@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/en/blog/what-is-robot-txt/" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/en/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/what-is-robot-txt/" />
+
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+<body class="app-hidden">
+
+
+    <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+    <div id="initial-loader" class="fullpage-loader">
+        <div class="lds-grid">
+            <div></div><div></div><div></div>
+            <div></div><div></div><div></div>
+            <div></div><div></div><div></div>
+        </div>
+    </div>
+
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <header-component></header-component>
+
+
+    <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+
+    <main class="has-footer-gap">
+
+
+        <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+        <section class="hero-section">
+            <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+            </video>
+            <div class="hero-section__noise" aria-hidden="true"></div>
+            <div class="hero-section__scanlines" aria-hidden="true"></div>
+            <div class="hero-section__glitch" aria-hidden="true"></div>
+            <div class="hero-container container-1300">
+                <language-component></language-component>
+                <div class="hero-title">
+                    <h1>
+                        <span class="split-title">What is robots.txt?</span>
+                        <span class="h1_sub reveal-up">In this guide, we explore the robots.txt file, how it works, and the most important directives used to manage search engine crawling.</span>
+                    </h1>
+                </div>
+            </div>
+            <div class="pro-divider">
+                <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                    <defs>
+                        <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                            <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                        </filter>
+                    </defs>
+                    <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                          d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                </svg>
+            </div>
+            <terminal-breadcrumb></terminal-breadcrumb>
+        </section>
+
+
+        <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+        <section class="article-meta-section">
+            <div class="container-1300">
+                <div class="article-meta-bar reveal-up">
+                    <div class="meta-author-group">
+                        <div class="author-avatar-wrap">
+                            <img src="/assets/images/favicon.svg" alt="آرمین سیلا‌طانی" data-blurup="true" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="author-details">
+                            <span class="eyebrow">Author</span>
+                            <strong class="author-name">Armin Silatani</strong>
+                        </div>
+                    </div>
+
+                    <div class="meta-telemetry-grid">
+                        <div class="telemetry-item">
+                            <span class="eyebrow">Publication Date</span>
+                            <time datetime="YYYY-MM-DD">۳۰ مهر ۱۴۰۲</time>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="eyebrow">Reading Time</span>
+                            <span>X دقیقه</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="eyebrow">Category</span>
+                            <span>SEO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+        <section class="article-main-section">
+            <div class="container-1300">
+                <article class="article-content-wrapper"
+                         data-post-slug="what-is-robot-txt"
+                         data-category-id="1">
+
+                    <div class="prose-section reveal-up" id="what-is-robots-txt">
+                        <h2 class="split-text">What Is a robots.txt File, and What Role Does It Play in SEO?</h2>
+                        <p>
+                            A <code>robots.txt</code> file is a plain-text file located at the root of a website's origin. It communicates which parts of a website search engine crawlers may or may not access. This file follows the <strong>Robots Exclusion Protocol (REP)</strong>, a standard that allows website owners to specify crawling rules for automated agents. Search engine crawlers, such as Googlebot, retrieve and process these rules before crawling URLs on the relevant origin. However, not every automated crawler is required to follow the protocol.
+                        </p>
+                        <p>
+                            One of the main SEO benefits of <code>robots.txt</code> is crawl management and helping search engines use their crawl budget efficiently. For example, website owners may restrict crawling of URLs such as shopping cart pages, filter combinations, and internal search results when these pages do not need to be crawled. However, restricting crawling does not guarantee that a URL will be excluded from search results. Search engines may still discover and index a blocked URL through external links or other signals. Understanding how crawling restrictions work is therefore essential before configuring the directives described in the following sections.
+                        </p>
+                    </div>
+
+                    <div class="prose-section reveal-up" id="location-and-naming">
+                        <h2 class="split-text">File Location and Naming Rules</h2>
+                        <p>
+                            Unlike many other website files, <code>robots.txt</code> must be placed at the root path of the relevant website origin, not inside a subdirectory. For example, for <code>www.example.com</code>, the correct file address is <code>www.example.com/robots.txt</code>. Placing the file at a path such as <code>/pages/robots.txt</code> does not make it the applicable <code>robots.txt</code> file for the website. Crawlers look for the file at the root path of the origin.
+                        </p>
+                        <p>
+                            The filename must be exactly <code>robots.txt</code>, using lowercase letters, and the file must use UTF-8 encoding. Each origin, including different subdomains and protocol versions, has its own <code>robots.txt</code> scope. For example, the rules in <code>https://example.com/robots.txt</code> do not automatically apply to <code>https://blog.example.com/robots.txt</code>. The applicable scope is determined by the protocol, host, and port, rather than simply by the registered domain name.
+                        </p>
+                    </div>
+
+                    <div class="prose-section reveal-up" id="core-directives">
+                        <h2 class="split-text">Core Directives: User-agent, Disallow, Allow, and Sitemap</h2>
+                        <p>
+                            A <code>robots.txt</code> file consists of one or more groups. Each group begins with a <code>User-agent</code> directive, which identifies the crawler targeted by that group, followed by rules such as <code>Disallow</code> and <code>Allow</code> that specify which URL paths the crawler may or may not access.
+                        </p>
+
+                        <h3>User-agent Directive</h3>
+                        <p>
+                            The <code>User-agent</code> directive identifies the crawler to which a group of rules applies. To define rules for crawlers without a more specific matching group, use an asterisk (<code>*</code>). To target a particular crawler, such as Googlebot, specify its exact product token. When a crawler has a specifically matching group, its rules are considered separately from the general wildcard group.
+                        </p>
+                        <pre><code>User-agent: *
+Disallow: /private/</code></pre>
+
+                        <h3>Disallow Directive (Blocking)</h3>
+                        <p>
+                            The <code>Disallow</code> directive specifies a URL path that a compliant crawler should not access. The path must begin with a forward slash (<code>/</code>). When restricting an entire directory, the path generally ends with <code>/</code>, while an individual page can be specified using its full path without the trailing slash. The following example restricts access to the shopping cart directory, checkout directory, and a specific search-results path.
+                        </p>
+                        <pre><code>User-agent: *
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /search-results</code></pre>
+
+                        <h3>Allow Directive (Exceptions)</h3>
+                        <p>
+                            The <code>Allow</code> directive creates an exception to a broader <code>Disallow</code> rule. For example, if an entire directory is restricted but a particular file inside it should remain accessible to crawlers, an <code>Allow</code> rule can specify that exception. In implementations that support these directives, the most specific matching rule determines the result, so a more specific <code>Allow</code> rule can take precedence over a broader restriction.
+                        </p>
+                        <pre><code>User-agent: *
+Disallow: /images/
+Allow: /images/logo.png</code></pre>
+
+                        <h3>Sitemap Directive</h3>
+                        <p>
+                            The <code>Sitemap</code> directive is an optional additional directive that specifies the complete URL of a website's sitemap. Unlike <code>Allow</code> and <code>Disallow</code>, which belong to crawler-specific groups, the sitemap declaration is not restricted to an individual crawler group and can appear anywhere in the file. Its value should be an absolute URL containing the protocol and domain.
+                        </p>
+                        <pre><code>Sitemap: https://www.example.com/sitemap.xml</code></pre>
+                    </div>
+
+                    <div class="prose-section reveal-up" id="common-patterns">
+                        <h2 class="split-text">Common Patterns and Practical Examples</h2>
+                        <p>
+                            The following <code>robots.txt</code> examples demonstrate three common crawling scenarios. Each configuration addresses a specific requirement and should be adapted to the website's actual URL structure, platform, and crawling needs.
+                        </p>
+
+                        <h3>Scenario 1: Blocking the Entire Site in a Development Environment</h3>
+                        <p>
+                            When a website is still under development, you may want to prevent compliant search engine crawlers from accessing unfinished or test pages. The following configuration uses <code>Disallow: /</code> under the general <code>User-agent: *</code> group to restrict crawling across the entire website. However, this rule does not provide security or guarantee that URLs will remain absent from search results. The website must be protected separately if its content should not be publicly accessible.
+                        </p>
+                        <pre><code>User-agent: *
+Disallow: /</code></pre>
+
+                        <h3>Scenario 2: Blocking Nonessential Pages on an Online Store</h3>
+                        <p>
+                            An online store may contain URLs that do not need to be crawled in the same way as valuable product and category pages. Examples include shopping carts, checkout pages, account areas, and internal search results. These paths can be restricted when appropriate, while CSS and JavaScript resources required by Google to render and understand important pages should remain accessible. The following example illustrates a possible configuration using WordPress-style directory paths. However, the rules must be checked against the website's actual URL structure, and allowing <code>/wp-content/</code> and <code>/wp-includes/</code> should depend on which resources crawlers need to access.
+                        </p>
+                        <pre><code>User-agent: *
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /my-account/
+Disallow: /?s=
+Allow: /wp-content/
+Allow: /wp-includes/
+
+Sitemap: https://www.example.com/sitemap_index.xml</code></pre>
+
+                        <h3>Scenario 3: Using Wildcard Characters</h3>
+                        <p>
+                            Wildcard characters make it possible to define URL matching patterns without listing every individual URL. The asterisk (<code>*</code>) represents a sequence of characters, while the dollar sign (<code>$</code>) indicates the end of a URL pattern. For example, the following rule restricts crawling of PDF files within the downloads directory by matching their filenames and extensions. These patterns are supported by major search engine crawlers, but implementation details may differ between automated agents.
+                        </p>
+                        <pre><code>User-agent: *
+Disallow: /downloads/*.pdf$</code></pre>
+                    </div>
+
+                    <div class="prose-section reveal-up" id="mistakes">
+                        <h2 class="split-text">Common Mistakes That Can Harm SEO</h2>
+                        <p>
+                            Incorrect <code>robots.txt</code> configuration can prevent search engine crawlers from accessing important pages or resources, potentially affecting rendering, crawling, and search visibility. Even small mistakes in URL matching or directive selection can lead to unintended restrictions. The following are four common configuration mistakes worth avoiding:
+                        </p>
+                        <ul>
+                            <li><strong>Blocking CSS and JavaScript files:</strong> Google may need access to CSS and JavaScript resources to render and understand a webpage correctly. Restricting resources required for rendering can interfere with Google's ability to interpret the page and its content. Review resource restrictions carefully rather than blocking entire file types or directories without considering their purpose.</li>
+                            <li><strong>Using <code>Disallow</code> to prevent indexing:</strong> The <code>robots.txt</code> file controls crawling, not guaranteed exclusion from search results. If a page is blocked from crawling, Google may still discover and index its URL through external links or other signals, even without accessing its content. If the goal is to prevent a page from appearing in search results, use a <code>noindex</code> meta tag or an appropriate HTTP header. The crawler must be able to access the page to read the <code>noindex</code> instruction, so the URL must not simultaneously be blocked by a conflicting <code>Disallow</code> rule.</li>
+                            <li><strong>Ignoring case sensitivity:</strong> URL path matching in <code>robots.txt</code> is case-sensitive in relevant crawler implementations. For example, <code>/File.asp</code> and <code>/file.asp</code> are different paths and should not be assumed to match the same rule. Remember that this case-sensitivity distinction applies to URL path matching; directive field names themselves are interpreted case-insensitively by major search engines.</li>
+                            <li><strong>Failing to update the <code>Sitemap</code> directive:</strong> If the location of your sitemap changes, update its URL in <code>robots.txt</code> accordingly. An outdated sitemap declaration may prevent crawlers from discovering the current sitemap through this directive, making it important to review the declaration whenever the sitemap location changes.</li>
+                        </ul>
+                    </div>
+
+                    <div class="prose-section reveal-up" id="testing-and-summary">
+                        <h2 class="split-text">Testing the File and Summary</h2>
+                        <p>
+                            After uploading your file, verify that it is publicly accessible. The simplest way to do this is to open <code>https://yourdomain.com/robots.txt</code> in a private browsing window and confirm that the file contents are displayed correctly. For additional checks, use the <strong>robots.txt report</strong> in Google Search Console to see which <code>robots.txt</code> files Google has discovered, whether they have been fetched, and whether processing warnings or errors have occurred. To investigate whether a particular URL can be crawled by Google, use the URL Inspection tool instead. You can also use <strong>Robots.txt analysis</strong> in Yandex Webmaster to validate the file's syntax, review its directives, and check whether specific URL paths are allowed. These tools serve different purposes: checking file availability, validating configuration, and examining individual URLs are separate testing tasks.
+                        </p>
+                        <p>
+                            The <code>robots.txt</code> file is an important tool for crawl management, but it does not replace <code>noindex</code> and must never be used to hide sensitive information. Because the file is publicly accessible, anyone can view its contents and discover the paths listed in it. If certain information must be restricted from public access, use proper authentication or access-control mechanisms instead. By maintaining accurate crawling rules and testing the file regularly, you can help search engine crawlers focus on the website resources you intend them to access.
+                        </p>
+                    </div>
+
+                </article>
+            </div>
+        </section>
+
+
+        <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+        <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+        <section class="related-posts-section">
+            <div class="container-1300">
+                <div class="section-header-block reveal-up">
+                    <span class="eyebrow">RELATED TRANSMISSIONS // FURTHER READING</span>
+                    <h2 class="section-title split-title">Related Expert Articles</h2>
+                    <p class="section-desc">Continue exploring modern web architecture, SEO automation, and multilingual systems through our collection of related expert articles.</p>
+                </div>
+
+                <div class="latest-posts-grid" id="related-posts-grid"></div>
+            </div>
+        </section>
+
+
+        <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+        <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+        <comments-section post-slug="en-what-is-robot-txt"></comments-section>
+    </main>
+
+
+    <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+    <section-rail></section-rail>
+    <footer-component></footer-component>
+    <back-to-top></back-to-top>
+
+    <auth-overlay></auth-overlay>
+
+
+    <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+    <script src="/assets/src/core/i18n.js"></script>
+    <script src="/assets/src/core/cursor.js"></script>
+    <script src="/assets/src/core/loader.js"></script>
+    <script src="/assets/src/core/animations.js"></script>
+
+    <script type="module" src="/assets/src/components/header.js"></script>
+    <script type="module" src="/assets/src/components/language-selector.js"></script>
+    <script type="module" src="/assets/src/components/footer.js"></script>
+    <script type="module" src="/assets/src/components/back-to-top.js"></script>
+    <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+    <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+    <script src="/assets/src/components/field-prefix.js"></script>
+    <script src="/assets/src/components/comments.js"></script>
+    <script src="/assets/src/components/auth-overlay.js"></script>
+
+    <script type="module" src="/assets/src/components/related-posts.js"></script>
+</body>
+</html>

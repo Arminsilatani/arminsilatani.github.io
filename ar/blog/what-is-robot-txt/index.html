@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/ar/blog/what-is-robot-txt/" />
+        <meta property="og:locale" content="ar_AR" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/ar/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/what-is-robot-txt/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/what-is-robot-txt/" />
+
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+<body class="app-hidden">
+
+
+    <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+    <div id="initial-loader" class="fullpage-loader">
+        <div class="lds-grid">
+            <div></div><div></div><div></div>
+            <div></div><div></div><div></div>
+            <div></div><div></div><div></div>
+        </div>
+    </div>
+
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <header-component></header-component>
+
+
+    <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+
+    <main class="has-footer-gap">
+
+
+        <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+        <section class="hero-section">
+            <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+            </video>
+            <div class="hero-section__noise" aria-hidden="true"></div>
+            <div class="hero-section__scanlines" aria-hidden="true"></div>
+            <div class="hero-section__glitch" aria-hidden="true"></div>
+            <div class="hero-container container-1300">
+                <language-component></language-component>
+                <div class="hero-title">
+                    <h1>
+                        <span class="split-title">ملف robots.txt</span>
+                        <span class="h1_sub reveal-up">دليل إعداد ملف robots.txt وتحسين الزحف</span>
+                    </h1>
+                </div>
+            </div>
+            <div class="pro-divider">
+                <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                    <defs>
+                        <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                            <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                        </filter>
+                    </defs>
+                    <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                          d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                </svg>
+            </div>
+            <terminal-breadcrumb></terminal-breadcrumb>
+        </section>
+
+
+        <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+        <section class="article-meta-section">
+            <div class="container-1300">
+                <div class="article-meta-bar reveal-up">
+                    <div class="meta-author-group">
+                        <div class="author-avatar-wrap">
+                            <img src="/assets/images/favicon.svg" alt="آرمین سیلا‌طانی" data-blurup="true" loading="lazy" decoding="async" />
+                        </div>
+                        <div class="author-details">
+                            <span class="eyebrow">الكاتب</span>
+                            <strong class="author-name">آرمین سیلا‌طانی</strong>
+                        </div>
+                    </div>
+
+                    <div class="meta-telemetry-grid">
+                        <div class="telemetry-item">
+                            <span class="eyebrow">تاريخ النشر</span>
+                            <time datetime="YYYY-MM-DD">۳۰ مهر ۱۴۰۲</time>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="eyebrow">مدة القراءة</span>
+                            <span>X دقیقه</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="eyebrow">التصنيف</span>
+                            <span>دستهٔ جدید</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+        <section class="article-main-section">
+            <div class="container-1300">
+                <article class="article-content-wrapper"
+                         data-post-slug="what-is-robot-txt"
+                         data-category-id="1">
+
+                    <div class="prose-section reveal-up" id="what-is-robots-txt">
+                        <h2 class="split-text">۱. ما هو ملف robots.txt وما دوره في تحسين محركات البحث؟</h2>
+                        <p>
+                            ملف <code>robots.txt</code> هو ملف نصي بسيط (Plain Text) يوضع في جذر النطاق الرئيسي للموقع، ويحدد لعناكب محركات البحث (Crawlers) المسارات التي يمكنها زحفها وتلك التي ينبغي استبعادها. يعتمد الملف على بروتوكول استبعاد الروبوتات (Robots Exclusion Protocol)، إذ تتحقق الروبوتات المتوافقة مع هذا البروتوكول من تعليماته قبل زحف عناوين URL.
+                        </p>
+                        <p>
+                            تتمثل الوظيفة الأساسية لملف <code>robots.txt</code> في إدارة ميزانية الزحف (Crawl Budget)، أي توجيه موارد الزحف نحو الصفحات الأكثر أهمية في الموقع. فعلى سبيل المثال، يمكن استخدامه لاستبعاد المسارات منخفضة القيمة أو المكررة، مثل سلة التسوق والفلاتر ونتائج البحث الداخلي، من الزحف.
+                        </p>
+                    </div>
+
+                    <div class="prose-section reveal-up" id="location-and-naming">
+                        <h2 class="split-text">۲. موقع الملف وقواعد تسميته</h2>
+                        <p>
+                            يجب وضع ملف <code>robots.txt</code> في جذر النطاق (Root Domain)، وليس داخل مجلد فرعي. على سبيل المثال، إذا كان الموقع يستخدم النطاق <code>www.example.com</code>، فيجب أن يكون عنوان الملف <code>www.example.com/robots.txt</code>. أما وضعه في مسار مثل <code>/pages/robots.txt</code>، فلا يمنحه القدرة على التحكم في الزحف على مستوى النطاق، لأن محركات البحث تبحث عن الملف في المسار المحدد لجذر النطاق.
+                        </p>
+                        <p>
+                            يجب كتابة اسم الملف بالأحرف الصغيرة <code>robots.txt</code> وحفظه بترميز UTF-8. كذلك يحتاج كل نطاق ونطاق فرعي (Subdomain) إلى ملف مستقل. فعلى سبيل المثال، لا تنطبق القواعد الموجودة في <code>example.com/robots.txt</code> تلقائيًا على <code>blog.example.com</code>، لأن النطاق الفرعي له ملفه وقواعده الخاصة.
+                        </p>
+                    </div>
+
+                    <div class="prose-section reveal-up" id="core-directives">
+                        <h2 class="split-text">۳. الأوامر الأساسية: User-agent وDisallow وAllow وSitemap</h2>
+                        <p>
+                            يتكون ملف <code>robots.txt</code> من مجموعة واحدة أو أكثر من القواعد. تبدأ كل مجموعة بتعليمة <code>User-agent</code> التي تحدد الروبوت المستهدف، ثم تتبعها تعليمات مثل <code>Disallow</code> أو <code>Allow</code> لتحديد المسارات التي ينبغي حظر زحفها أو السماح به.
+                        </p>
+
+                        <h3>تعليمة User-agent</h3>
+                        <p>
+                            تحدد تعليمة <code>User-agent</code> الروبوت الذي تنطبق عليه قواعد المجموعة. يُستخدم الرمز <code>*</code> لاستهداف جميع الروبوتات، بينما يمكن كتابة اسم روبوت محدد، مثل <code>Googlebot</code>، لتطبيق القواعد عليه مباشرة.
+                        </p>
+                        <pre><code>User-agent: *
+Disallow: /private/</code></pre>
+
+                        <h3>تعليمة Disallow (حظر الزحف)</h3>
+                        <p>
+                            تحدد تعليمة <code>Disallow</code> المسار الذي لا ينبغي للروبوت زحفه، ويجب أن يبدأ المسار بالرمز <code>/</code>. عند الإشارة إلى مجلد، يُفضّل إنهاء المسار بالرمز <code>/</code>، أما إذا كان المطلوب حظر صفحة مفردة، فيُكتب اسم الصفحة كاملًا.
+                        </p>
+                        <pre><code>User-agent: *
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /search-results</code></pre>
+
+                        <h3>تعليمة Allow (الاستثناء)</h3>
+                        <p>
+                            تُستخدم تعليمة <code>Allow</code> لاستثناء ملف أو مسار من قاعدة <code>Disallow</code>. فإذا كان مجلد كامل محظورًا، ولكن المطلوب السماح بزحف ملف معين داخله، يمكن تحديد ذلك باستخدام <code>Allow</code>.
+                        </p>
+                        <pre><code>User-agent: *
+Disallow: /images/
+Allow: /images/logo.png</code></pre>
+
+                        <h3>تعليمة Sitemap</h3>
+                        <p>
+                            تُستخدم تعليمة <code>Sitemap</code> للإشارة إلى عنوان خريطة الموقع (Sitemap) الكامل، وهي تعليمة اختيارية لا ترتبط بمجموعة <code>User-agent</code> محددة. ويمكن وضعها في أي موضع داخل الملف. يجب أن يتضمن عنوان خريطة الموقع البروتوكول والنطاق، كما في المثال التالي:
+                        </p>
+                        <pre><code>Sitemap: https://www.example.com/sitemap.xml</code></pre>
+                    </div>
+
+                    <div class="prose-section reveal-up" id="common-patterns">
+                        <h2 class="split-text">۴. الأنماط الشائعة والأمثلة العملية</h2>
+                        <p>
+                            بعد التعرف على الأوامر الأساسية، يمكن تطبيق قواعد <code>robots.txt</code> على مجموعة من السيناريوهات الشائعة. توضح الأمثلة التالية كيفية استخدام القواعد لتوجيه الزحف بما يتناسب مع احتياجات الموقع.
+                        </p>
+
+                        <h3>السيناريو 1: حظر الموقع بالكامل (في بيئة التطوير)</h3>
+                        <p>
+                            إذا كان الموقع لا يزال قيد التطوير، ولا ينبغي لمحركات البحث زحف صفحاته، يمكن استخدام القاعدة التالية لحظر جميع المسارات. يساعد ذلك على تجنب زحف الصفحات الناقصة أو التجريبية أثناء العمل على الموقع:
+                        </p>
+                        <pre><code>User-agent: *
+Disallow: /</code></pre>
+
+                        <h3>السيناريو 2: حظر الصفحات غير الضرورية في المتجر الإلكتروني</h3>
+                        <p>
+                            في المتاجر الإلكترونية، لا تحتاج صفحات سلة التسوق والدفع وسجل الطلبات والبحث الداخلي عادةً إلى الظهور في نتائج البحث. ويمكن استخدام قواعد الزحف لاستبعاد هذه المسارات. في المقابل، ينبغي إبقاء ملفات CSS وJS متاحة حتى يتمكن Google من عرض الصفحات بصورة صحيحة. يوضح المثال التالي كيفية الجمع بين قواعد الحظر والسماح وتعليمة خريطة الموقع:
+                        </p>
+                        <pre><code>User-agent: *
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /my-account/
+Disallow: /?s=
+Allow: /wp-content/
+Allow: /wp-includes/
+
+Sitemap: https://www.example.com/sitemap_index.xml</code></pre>
+
+                        <h3>السيناريو 3: استخدام الرموز العامة (Wildcards)</h3>
+                        <p>
+                            تُستخدم الرموز العامة (Wildcards) لاستهداف أنماط من عناوين URL بدلًا من تحديد كل مسار على حدة. ويمثل الرمز <code>*</code> سلسلة من المحارف، بينما يشير الرمز <code>$</code> إلى نهاية عنوان URL. على سبيل المثال، يمكن استخدام القاعدة التالية لحظر ملفات PDF الموجودة في مجلد التنزيلات:
+                        </p>
+                        <pre><code>User-agent: *
+Disallow: /downloads/*.pdf$</code></pre>
+                    </div>
+
+                    <div class="prose-section reveal-up" id="mistakes">
+                        <h2 class="split-text">۵. الأخطاء الشائعة التي تضر بتحسين محركات البحث</h2>
+                        <p>
+                            قد يؤدي خطأ صغير في ملف <code>robots.txt</code> إلى منع زحف صفحات مهمة أو التأثير في ظهورها ضمن نتائج البحث. وفيما يلي أبرز الأخطاء التي ينبغي تجنبها عند إعداد الملف وإدارته:
+                        </p>
+                        <ul>
+                            <li><strong>حظر ملفات CSS وJS:</strong> يحتاج Google إلى هذه الملفات لعرض الصفحات بصورة صحيحة. وقد يؤدي حظرها إلى إعاقة فهم محتوى الصفحة وطريقة عرضها.</li>
+                            <li><strong>استخدام <code>Disallow</code> لمنع الفهرسة:</strong> يمنع <code>robots.txt</code> الزحف، وليس الفهرسة. وقد يفهرس Google صفحة لا يستطيع زحفها بالاعتماد على الروابط الواردة إليها، حتى إذا لم يتمكن من قراءة محتواها. ولمنع الفهرسة، ينبغي استخدام توجيه <code>noindex</code> مع إتاحة الصفحة للزحف حتى يتمكن محرك البحث من قراءة هذا التوجيه.</li>
+                            <li><strong>الحساسية لحالة الأحرف:</strong> قد تختلف المسارات التي تحتوي على أحرف كبيرة عن المسارات التي تستخدم أحرفًا صغيرة. فعلى سبيل المثال، يختلف <code>/File.asp</code> عن <code>/file.asp</code>، ولذلك يجب الانتباه إلى حالة الأحرف عند كتابة القواعد.</li>
+                            <li><strong>عدم تحديث <code>Sitemap</code>:</strong> إذا تغير عنوان خريطة الموقع ولم يُحدّث في <code>robots.txt</code>، فقد لا تتمكن عناكب البحث من اكتشاف الخريطة الجديدة من خلال الملف.</li>
+                        </ul>
+                    </div>
+
+                    <div class="prose-section reveal-up" id="testing-and-summary">
+                        <h2 class="split-text">۶. اختبار الملف والخلاصة</h2>
+                        <p>
+                            بعد رفع ملف <code>robots.txt</code>، يجب اختباره للتأكد من صحة القواعد وإمكانية الوصول إليه. ويمكن إجراء فحص أولي بفتح العنوان <code>https://yourdomain.com/robots.txt</code> في نافذة تصفح خاصة، ثم التحقق من أن الملف متاح للعامة. ولإجراء اختبارات إضافية، يمكن الرجوع إلى تقرير <strong>Robots.txt Report</strong> في Google Search Console أو أداة <strong>robots.txt Tester</strong> في Yandex Webmaster، مع مراعاة أن الأدوات قد تختلف في وظائفها ونطاق الاختبار الذي توفره.
+                        </p>
+                        <p>
+                            يُعد ملف <code>robots.txt</code> أداة مهمة لإدارة الزحف وتوجيه موارده نحو الصفحات ذات القيمة، لكنه لا يحل محل <code>noindex</code> ولا يضمن منع الفهرسة. كما لا ينبغي استخدامه لإخفاء المعلومات الحساسة، لأن الملف متاح للعامة ويمكن لأي شخص الاطلاع عليه. يساعد إعداد القواعد بصورة صحيحة واختبارها بانتظام على إدارة الزحف بكفاءة وتجنب الأخطاء التي قد تؤثر في ظهور صفحات الموقع ضمن نتائج البحث.
+                        </p>
+                    </div>
+
+                </article>
+            </div>
+        </section>
+
+
+        <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+        <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+        <section class="related-posts-section">
+            <div class="container-1300">
+                <div class="section-header-block reveal-up">
+                    <span class="eyebrow">RELATED TRANSMISSIONS // FURTHER READING</span>
+                    <h2 class="section-title split-title">المقالات المتخصصة ذات الصلة</h2>
+                    <p class="section-desc">تابع استكشاف موضوعات بنية الويب الحديثة، وأتمتة تحسين محركات البحث، وهندسة الأنظمة متعددة اللغات من خلال المقالات المرتبطة.</p>
+                </div>
+
+                <div class="latest-posts-grid" id="related-posts-grid"></div>
+            </div>
+        </section>
+
+
+        <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+        <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+        <comments-section post-slug="ar-what-is-robot-txt"></comments-section>
+    </main>
+
+
+    <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+    <section-rail></section-rail>
+    <footer-component></footer-component>
+    <back-to-top></back-to-top>
+
+    <auth-overlay></auth-overlay>
+
+
+    <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+    <script src="/assets/src/core/i18n.js"></script>
+    <script src="/assets/src/core/cursor.js"></script>
+    <script src="/assets/src/core/loader.js"></script>
+    <script src="/assets/src/core/animations.js"></script>
+
+    <script type="module" src="/assets/src/components/header.js"></script>
+    <script type="module" src="/assets/src/components/language-selector.js"></script>
+    <script type="module" src="/assets/src/components/footer.js"></script>
+    <script type="module" src="/assets/src/components/back-to-top.js"></script>
+    <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+    <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+    <script src="/assets/src/components/field-prefix.js"></script>
+    <script src="/assets/src/components/comments.js"></script>
+    <script src="/assets/src/components/auth-overlay.js"></script>
+
+    <script type="module" src="/assets/src/components/related-posts.js"></script>
+</body>
+</html>
