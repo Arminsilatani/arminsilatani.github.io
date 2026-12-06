@@ -839,6 +839,34 @@ const TRANSLATIONS = {
 };
 
 
+/* :::::::::::::::::::::::::: NUMBER FORMATTING :::::::::::::::::::::::::: */
+
+const NUMBER_LOCALES = {
+    fa: "fa-IR",   // ۰۱۲۳...
+    ar: "ar-EG",   // ٠١٢٣...
+    tr: "tr-TR",   // 0123...
+    en: "en-US",   // 0123...
+    de: "de-DE",   // 0123...
+    it: "it-IT",   // 0123...
+};
+
+/**
+ * عدد را با ارقام محلی زبان فعلی برمی‌گرداند.
+ * @param {number|string} value
+ * @param {{minDigits?: number, useGrouping?: boolean}} options
+ */
+function formatNumber(value, options = {}) {
+    const lang = detectLang();
+    const locale = NUMBER_LOCALES[lang] || "en-US";
+    const num = typeof value === "number" ? value : Number(value);
+    if (!Number.isFinite(num)) return String(value);
+
+    return new Intl.NumberFormat(locale, {
+        minimumIntegerDigits: options.minDigits || 1,
+        useGrouping: options.useGrouping ?? false,
+    }).format(num);
+}
+
 /* :::::::::::::::::::::::::: MENU :::::::::::::::::::::::::: */
 
 const MENU_PATHS = {
@@ -922,6 +950,7 @@ window.i18n = {
     applyDocumentLang,
     t,
     getCategoryLabel,
+    formatNumber,
     TRANSLATIONS,
     SUPPORTED_LANGS,
     DEFAULT_LANG,

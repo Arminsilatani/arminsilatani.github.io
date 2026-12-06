@@ -183,6 +183,33 @@ html {
     border-radius: var(--radius);
 }
 
+/* ═══════════════════════════════════════════════════
+   ARTICLE CONTENT — RESPONSIVE IMAGES
+   ═══════════════════════════════════════════════════ */
+
+.article-content-wrapper .prose-section img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 28px auto;
+    object-fit: contain;
+    box-sizing: border-box;
+}
+
+.article-content-wrapper {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.article-content-wrapper img,
+.article-content-wrapper video,
+.article-content-wrapper iframe {
+    max-width: 100%;
+}
+
 .cyber-callout {
     margin-block: 28px;
     margin-inline: 0;

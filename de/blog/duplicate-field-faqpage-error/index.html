@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/de/blog/duplicate-field-faqpage-error/" />
+        <meta property="og:locale" content="de_DE" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/whatisrobottxt/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/whatisrobottxt/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/de/blog/duplicate-field-faqpage-error/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/duplicate-field-faqpage-error/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/duplicate-field-faqpage-error/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/duplicate-field-faqpage-error/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/duplicate-field-faqpage-error/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/duplicate-field-faqpage-error/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/duplicate-field-faqpage-error/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/duplicate-field-faqpage-error/" />
+
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+    <body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+
+<main class="has-footer-gap">
+
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">Duplicate field FAQPage Fehler beheben</span>
+                            <span class="h1_sub reveal-up">Duplicate FAQPage-Markups erkennen und doppelte strukturierte Daten in WordPress gezielt entfernen</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+            <section class="article-meta-section">
+    <div class="container-1300">
+        <div class="article-meta-bar reveal-up">
+            <div class="meta-author-group">
+                <div class="author-avatar-wrap">
+                    <img src="/assets/images/favicon.svg" alt="Armin Silatani" data-blurup="true" loading="lazy" decoding="async" />
+                </div>
+                <div class="author-details">
+                    <span class="eyebrow">Autor</span>
+                    <strong class="author-name">Armin Silatani</strong>
+                </div>
+            </div>
+
+            <div class="meta-telemetry-grid">
+                <div class="telemetry-item">
+                    <span class="eyebrow">Veröffentlichungsdatum</span>
+                    <time datetime="YYYY-MM-DD">22. Oktober 2023</time>
+                </div>
+                <div class="telemetry-item">
+                    <span class="eyebrow">Lesezeit</span>
+                    <span>X Minuten</span>
+                </div>
+                <div class="telemetry-item">
+                    <span class="eyebrow">Kategorie</span>
+                    <span>Neue Kategorie</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="duplicate-field-faqpage-error"
+                             data-category-id="1">
+
+                        <div class="prose-section reveal-up" id="what-is-robots-txt">
+                            <p>
+                                Viele SEO-Verantwortliche, die mit strukturierten Daten arbeiten, stoßen in der Google Search Console (Google Search Console) auf Fehlermeldungen, deren Ursachen nicht immer leicht zu erkennen sind. Ein häufiges Problem ist der Fehler <strong>Duplicate field FAQPage</strong>. Wenn Sie diese Meldung erhalten, sollten Sie die Schema-Markups Ihrer Website überprüfen und die doppelte Ausgabe des FAQPage-Markups beseitigen.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/duplicatefieldfaqpageerror/ارور-Duplicate-field-FAQPage-در-سرچ-کنسول-گوگل-1.webp" alt="ارور Duplicate field FAQPage در سرچ کنسول گوگل" loading="lazy" decoding="async" />
+                            <p>
+                                Der Fehler Duplicate field FAQPage in der Google Search Console weist darauf hin, dass das FAQ-Schema (FAQPage) auf einer Seite mehrfach ausgegeben wird. Dieses Problem lässt sich in der Regel durch die Überprüfung der verschiedenen Schema-Quellen beheben. Im Folgenden erfahren Sie, welche Ursachen dafür infrage kommen und wie Sie die doppelten strukturierten Daten Schritt für Schritt entfernen.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="location-and-naming">
+                            <h2 class="split-text">Duplicate field FAQPage Fehler in der Google Search Console durch Entfernen eines Plugins beheben</h2>
+                            <p>
+                                Bei der Suchmaschinenoptimierung kann der Fehler Duplicate field FAQPage in der Google Search Console auftreten, wenn Sie zwei verschiedene Plugins zur Erstellung strukturierter Daten (Schema Markup) verwenden und beide das FAQPage-Schema für dieselbe Seite generieren. Überprüfen Sie daher sorgfältig die installierten WordPress-Plugins. Wenn Sie feststellen, dass zwei Plugins für die Erstellung des FAQ-Schemas zuständig sind, sollten Sie eine der beiden Schema-Quellen entfernen beziehungsweise deaktivieren.
+                            </p>
+                            <p>
+                                Beachten Sie, dass viele SEO-Plugins bereits eigene Funktionen zur Generierung strukturierter Daten enthalten. Zusätzliche Plugins für Schema Markup sind deshalb nicht automatisch erforderlich. Falls Sie nicht herausfinden können, welche Erweiterung den Duplicate field FAQPage Fehler verursacht, können Sie die installierten Plugins einzeln deaktivieren und anschließend die ausgegebenen strukturierten Daten mit dem Google Rich-Results-Test überprüfen. So können Sie feststellen, welches Plugin für die doppelte Ausgabe verantwortlich ist. Berücksichtigen Sie dabei mögliche Auswirkungen der Deaktivierung auf andere Funktionen Ihrer Website.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/duplicatefieldfaqpageerror/ابزار-بررسی-ریچ-اسنیپت_های-گوگل-برای-رفع-ارور-Duplicate-field-FAQPage-1.webp" alt="ابزار بررسی ریچ اسنیپت‌های گوگل برای رفع ارور Duplicate field FAQPage" loading="lazy" decoding="async" />
+                        </div>
+
+                        <div class="prose-section reveal-up" id="core-directives">
+                            <h2 class="split-text">Den Block mit dem Schema-Markup entfernen</h2>
+                            <p>
+                                Wenn Sie den Duplicate field FAQPage Fehler in der Google Search Console mit der vorherigen Methode nicht beheben konnten, kommt möglicherweise eine zusätzliche manuelle Einbindung des Schema-Markups als Ursache infrage.
+                            </p>
+                            <p>
+                                Viele Websitebetreiber verwenden für ihre FAQ-Inhalte einen Frage-Antwort-Block innerhalb eines Beitrags und fügen zusätzlich ein FAQPage-Schema als strukturiertes Daten-Markup ein. Wird dadurch dieselbe FAQ-Information mehrfach ausgezeichnet, kann der Fehler Duplicate field FAQPage in der Google Search Console entstehen. Wenn Sie einen entsprechenden FAQ-Block in Ihren Beitrag eingefügt haben, sollten Sie überprüfen, ob zusätzlich ein manuelles Schema-Markup vorhanden ist. Das kann beispielsweise in Form eines JSON-LD-Codeblocks eingebunden worden sein. Prüfen Sie zunächst, welche Quelle die FAQ-Daten bereits ausgibt, und entfernen Sie anschließend die redundante manuelle Schema-Einbindung. Der sichtbare FAQ-Inhaltsblock und das dazugehörige strukturierte Daten-Markup sind zwei unterschiedliche Elemente.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/duplicatefieldfaqpageerror/حذف-اسکیما-برای-رفع-ارور-Duplicate-field-FAQPage-1.webp" alt="حذف اسکیما برای رفع ارور Duplicate field FAQPage" loading="lazy" decoding="async" />
+                        </div>
+
+                        <div class="prose-section reveal-up" id="common-patterns">
+                            <h2 class="split-text">Das FAQ-Schema im Elementor Page Builder deaktivieren</h2>
+                            <p>
+                                Der Page Builder Elementor kann ebenso wie SEO-Plugins strukturierte Daten generieren. Wenn Sie beide Lösungen verwenden, kann es zu einer doppelten Ausgabe des FAQPage-Markups kommen. In diesem Fall sollten Sie die Schema-Funktion in einer der beiden Anwendungen deaktivieren. Da die Funktionen zur Erstellung strukturierter Daten in SEO-Plugins häufig umfangreicher sind als die entsprechenden Möglichkeiten von Elementor, empfiehlt es sich, die FAQ-Schema-Funktion von Elementor zu deaktivieren, wenn Ihr SEO-Plugin diese Aufgabe bereits übernimmt.
+                            </p>
+                            <p>
+                                Öffnen Sie zunächst die WordPress-Seite, auf der der Duplicate field FAQPage Fehler auftritt. Klicken Sie anschließend auf die Schaltfläche <strong>„Mit Elementor bearbeiten“</strong>, um die betreffende Seite im Elementor-Editor zu öffnen.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/duplicatefieldfaqpageerror/ویرایش-با-المنتور-برای-رفع-خطا-Duplicate-field-FAQPage-1.webp" alt="ویرایش با المنتور برای رفع خطا Duplicate field FAQPage" loading="lazy" decoding="async" />
+                            <p>
+                                Öffnen Sie anschließend im Bereich der Elemente den Tab <strong>„Allgemein“</strong> und suchen Sie dort nach dem Element beziehungsweise Widget <strong>Accordion</strong>. Klicken Sie auf das entsprechende Widget, um dessen Einstellungen aufzurufen.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/duplicatefieldfaqpageerror/ویرایش-ویجت-آکاردئون-المنتور-برای-رفع-خطا-Duplicate-field-FAQPage-1.webp" alt="ویرایش ویجت آکاردئون المنتور برای رفع خطا Duplicate field FAQPage" loading="lazy" decoding="async" />
+                        </div>
+
+                        <div class="prose-section reveal-up" id="mistakes">
+                            <p>
+                                Wechseln Sie anschließend innerhalb der Einstellungen des ausgewählten Accordion-Widgets zum Tab <strong>„Inhalt“</strong> und scrollen Sie bis zum unteren Bereich. Deaktivieren Sie dort die Option zum Hinzufügen des FAQ-Schemas und speichern beziehungsweise aktualisieren Sie die Seite. Damit wird die zusätzliche Schema-Ausgabe dieses Widgets deaktiviert. Die sichtbaren FAQ-Inhalte auf der Seite müssen dadurch nicht entfernt werden. Die genaue Bezeichnung der Einstellung kann je nach Elementor-Version und Sprache der Benutzeroberfläche variieren.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/duplicatefieldfaqpageerror/غیر-فعال-کردن-افزودن-اسکیمای-سوالات-متداول-المنتور-برای-رفع-خطا-Duplicate-field-FAQPage-1.webp" alt="غیر فعال کردن افزودن اسکیمای سوالات متداول المنتور برای رفع خطا Duplicate field FAQPage" loading="lazy" decoding="async" />
+                        </div>
+
+                        <div class="prose-section reveal-up" id="testing-and-summary">
+                            <h2 class="split-text">Den Duplicate field FAQPage Fehler in der Google Search Console beheben</h2>
+                            <p>
+                                Nachdem Sie die Ursache des Duplicate field FAQPage Fehlers identifiziert und die doppelte Schema-Ausgabe auf Ihrer Website korrigiert haben, müssen Sie die Änderung in der Google Search Console überprüfen lassen. Öffnen Sie dazu die Google Search Console und wählen Sie im linken Menü den Bereich <strong>FAQ</strong> aus. Im unteren Bereich der Seite werden die betroffenen Einträge beziehungsweise URLs angezeigt. Klicken Sie auf einen entsprechenden Eintrag, um die zugehörigen Details aufzurufen. Wählen Sie anschließend auf der geöffneten Seite die Schaltfläche <strong>VALIDATE FIX</strong>, um Google zur erneuten Überprüfung der Korrektur aufzufordern. Warten Sie danach, bis Google die betroffenen strukturierten Daten erneut geprüft hat. Die Dauer dieser Überprüfung kann variieren.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/duplicatefieldfaqpageerror/رفع-ارور-Duplicate-field-FAQPage-در-سرچ-کنسول-گوگل-1.webp" alt="رفع ارور Duplicate field FAQPage در سرچ کنسول گوگل" loading="lazy" decoding="async" />
+                            <p>
+                                Das Ergebnis der Überprüfung kann Ihnen anschließend per E-Mail mitgeteilt werden. Ob die Korrektur erfolgreich validiert wird, hängt vom Ergebnis der erneuten Prüfung durch Google ab. Eine erfolgreiche technische Fehlerbehebung bedeutet außerdem nicht automatisch, dass FAQ-Rich-Results wieder in den Suchergebnissen angezeigt werden.
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">Wenn Ihnen dieser Beitrag weitergeholfen hat</span>
+                        <h2 class="section-title split-title">Mehr lesen</h2>
+                        <p class="section-desc">Die Behebung von Fehlern bei strukturierten Daten ist nur ein Teil der technischen Suchmaschinenoptimierung. In unseren weiteren Beiträgen finden Sie zusätzliche Informationen zu Themen, die Ihnen dabei helfen, die Sichtbarkeit Ihrer Website zu verbessern und ihren technischen Zustand besser zu überprüfen.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="de-duplicate-field-faqpage-error"></comments-section>
+        </main>
+
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script src="/assets/src/components/blurup.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>
