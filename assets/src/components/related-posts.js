@@ -95,15 +95,24 @@
 
   // ─── Load Related Posts ────────────────────────────────────
 
-  async function loadRelated() {
-    try {
-      if (!supabase) {
-        throw new Error('Supabase client is unavailable.');
-      }
+async function loadRelated() {
+  try {
+    if (!supabase) throw new Error('Supabase client is unavailable.');
 
-      const currentSlug = article.dataset.postSlug || '';
+    const currentSlug = article.dataset.postSlug || '';
 
-      // ۱) دسته‌های مقاله فعلی
+    // ← اول از data-category-ids استفاده کن
+    const manualIds = (article.dataset.categoryIds || '')
+      .split(',')
+      .map(s => Number(s.trim()))
+      .filter(n => Number.isFinite(n) && n > 0);
+
+    let categoryIds;
+
+    if (manualIds.length) {
+      categoryIds = [...new Set(manualIds)];
+    } else {
+      // fallback: از دیتابیس
       const { data: myCats, error: catErr } = await supabase
         .from('post_categories')
         .select('category_id, posts!inner(slug)')
@@ -111,109 +120,147 @@
 
       if (catErr) throw catErr;
 
-      const categoryIds = [
-        ...new Set((myCats || []).map(c => c.category_id))
-      ];
-
-      if (!categoryIds.length) {
-        grid.innerHTML = renderMessage(t('empty'));
-        return;
-      }
-
-      // ۲) مطالب مرتبط
-      const { data: rel, error: relErr } = await supabase
-        .from('post_categories')
-        .select(`
-          posts!inner(
-            id,
-            slug,
-            title,
-            excerpt,
-            published_at,
-            status,
-            language
-          )
-        `)
-        .in('category_id', categoryIds)
-        .eq('posts.status', 'published')
-        .eq('posts.language', currentLang)
-        .neq('posts.slug', currentSlug)
-        .order('posts(published_at)', { ascending: false })
-        .limit(20);
-
-      if (relErr) throw relErr;
-
-      // ۳) حذف تکراری
-      const seen = new Set();
-      const unique = [];
-
-      for (const row of (rel || [])) {
-        const post = row.posts;
-        if (post && !seen.has(post.id)) {
-          seen.add(post.id);
-          unique.push(post);
-          if (unique.length === 4) break;
-        }
-      }
-
-      if (!unique.length) {
-        grid.innerHTML = renderMessage(t('emptyLanguage'));
-        return;
-      }
-
-      // ۴) نام دسته‌بندی هر کارت (ترجمه‌شده بر اساس slug)
-      const cardCatMap = await fetchCardCategoryName(
-        unique.map(p => p.id)
-      );
-
-      grid.innerHTML = unique.map(post =>
-        renderCard(
-          post,
-          cardCatMap[post.id] || t('related'),
-          currentLang
-        )
-      ).join('');
-
-    } catch (err) {
-      console.error('[related-posts] Error details:', {
-        message: err?.message,
-        details: err?.details,
-        hint: err?.hint,
-        code: err?.code,
-        error: err
-      });
-
-      grid.innerHTML = renderMessage(t('error'));
+      categoryIds = [...new Set((myCats || []).map(c => c.category_id))];
     }
-  }
 
-  // ─── Fetch Category Names (translated) ─────────────────────
+    if (!categoryIds.length) {
+      grid.innerHTML = renderMessage(t('empty'));
+      return;
+    }
 
-  async function fetchCardCategoryName(postIds) {
-    if (!postIds.length) return {};
-
-    const { data, error } = await supabase
+    // ۲) مطالب مرتبط — فقط مقالاتی که در این دسته‌ها هستند
+    const { data: rel, error: relErr } = await supabase
       .from('post_categories')
-      .select('post_id, categories!inner(slug, name)')
-      .in('post_id', postIds);
+      .select(`
+        posts!inner(
+          id, slug, title, excerpt, published_at, status, language
+        )
+      `)
+      .in('category_id', categoryIds)
+      .eq('posts.status', 'published')
+      .eq('posts.language', currentLang)
+      .neq('posts.slug', currentSlug)
+      .order('posts(published_at)', { ascending: false })
+      .limit(20);
 
-    if (error) throw error;
+    if (relErr) throw relErr;
 
-    const map = {};
-
-    for (const row of (data || [])) {
-      if (!map[row.post_id]) {
-        const cat = row.categories;
-        // ابتدا از ترجمه‌ی i18n استفاده می‌کنیم، در نبود آن نام فارسی
-        map[row.post_id] = window.i18n?.getCategoryLabel
-          ? window.i18n.getCategoryLabel(cat?.slug, cat?.name)
-          : (cat?.name || null);
+    // ۳) حذف تکراری
+    const seen = new Set();
+    const unique = [];
+    for (const row of (rel || [])) {
+      const post = row.posts;
+      if (post && !seen.has(post.id)) {
+        seen.add(post.id);
+        unique.push(post);
+        if (unique.length === 4) break;
       }
     }
 
-    return map;
+    if (!unique.length) {
+      grid.innerHTML = renderMessage(t('emptyLanguage'));
+      return;
+    }
+
+    // ۴) نام دسته‌بندی هر کارت — فقط مشترک‌ها
+    const cardCatMap = await fetchCardCategoryName(
+      unique.map(p => p.id),
+      categoryIds
+    );
+
+    // ۵) فیلتر نهایی: کارت‌هایی که دسته مشترک دارند
+    const filtered = unique.filter(post => {
+      const names = cardCatMap[post.id];
+      return Array.isArray(names) && names.length > 0;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = renderMessage(t('emptyLanguage'));
+      return;
+    }
+
+    grid.innerHTML = filtered.map(post =>
+      renderCard(post, cardCatMap[post.id], currentLang)
+    ).join('');
+
+} catch (err) {
+  console.error('[related-posts] Error details:', {
+    message: err?.message,
+    details: err?.details,
+    hint: err?.hint,
+    code: err?.code,
+    error: err
+  });
+
+  grid.innerHTML = renderMessage(t('error'));
+}
+}
+// ─── Fetch Category Names (فقط دسته‌های مشترک) ────────────
+// ─── Fetch Category Names (همه دسته‌های هر مقاله) ──────────
+
+async function fetchCardCategoryName(postIds, priorityCategoryIds = []) {
+  if (!postIds.length) return {};
+
+  const prioritySet = new Set(
+    (Array.isArray(priorityCategoryIds)
+      ? priorityCategoryIds
+      : [priorityCategoryIds]
+    ).map(Number)
+  );
+
+  // ← بدون فیلتر category_id: همه دسته‌های این مقالات
+  const { data, error } = await supabase
+    .from('post_categories')
+    .select('post_id, category_id, categories!inner(slug, name)')
+    .in('post_id', postIds);
+
+  if (error) throw error;
+
+  const map = {};
+
+  for (const row of (data || [])) {
+    const cat = row.categories;
+    if (!cat) continue;
+
+    const categoryName = window.i18n?.getCategoryLabel
+      ? window.i18n.getCategoryLabel(cat.slug, cat.name)
+      : cat.name;
+
+    if (!categoryName) continue;
+
+    if (!map[row.post_id]) map[row.post_id] = [];
+
+    map[row.post_id].push({
+      id: Number(row.category_id),
+      name: categoryName
+    });
   }
 
+  const result = {};
+
+  for (const [postId, cats] of Object.entries(map)) {
+    // اول دسته‌های مشترک با مقاله فعلی، بعد بقیه
+    cats.sort((a, b) => {
+      const aPriority = prioritySet.has(a.id) ? 0 : 1;
+      const bPriority = prioritySet.has(b.id) ? 0 : 1;
+      return aPriority - bPriority;
+    });
+
+    // حذف تکراری بر اساس نام
+    const seen = new Set();
+    const names = [];
+    for (const c of cats) {
+      if (!seen.has(c.name)) {
+        seen.add(c.name);
+        names.push(c.name);
+      }
+    }
+
+    result[postId] = names;
+  }
+
+  return result;
+}
   // ─── URL (بازنویسی‌شده) ────────────────────────────────────
 
   function blogUrl(lang, slug) {
@@ -231,54 +278,70 @@
     `;
   }
 
-  function renderCard(post, categoryName, lang) {
-    return `
-      <a
-        href="${escapeHtml(blogUrl(lang, post.slug))}"
-        class="latest-post-card latest-post-card--warning"
-      >
-        <div class="latest-post-card__meta">
-          <span class="latest-post-card__category">
-            ${escapeHtml(categoryName)}
-          </span>
 
-          <span class="latest-post-card__divider">·</span>
+function renderCard(post, categoryNames, lang) {
+  const categories = Array.isArray(categoryNames)
+    ? categoryNames
+    : [];
 
-          <time datetime="${escapeHtml(post.published_at || '')}">
-            ${escapeHtml(formatDate(post.published_at, lang))}
-          </time>
-        </div>
-
-        <h3 class="latest-post-card__title">
-          ${escapeHtml(post.title || '')}
-        </h3>
-
-        <p class="latest-post-card__excerpt">
-          ${escapeHtml(post.excerpt || '')}
-        </p>
-
-        <span class="latest-post-card__cta">
-          ${escapeHtml(t('readMore'))}
-
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M3 8h10M9 4l4 4-4 4"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
+  const categoryHTML = categories.length
+    ? categories.map((name, index) => `
+        ${index > 0
+          ? '<span class="latest-post-card__divider">·</span>'
+          : ''
+        }
+        <span class="latest-post-card__category">
+          ${escapeHtml(name)}
         </span>
-      </a>
-    `;
-  }
+      `).join('')
+    : `<span class="latest-post-card__category">${escapeHtml(t('related'))}</span>`;
+
+  return `
+    <a
+      href="${escapeHtml(blogUrl(lang, post.slug))}"
+      class="latest-post-card latest-post-card--warning"
+    >
+      <div class="latest-post-card__meta">
+        ${categoryHTML}
+
+        <span class="latest-post-card__divider">·</span>
+
+        <time datetime="${escapeHtml(post.published_at || '')}">
+          ${escapeHtml(formatDate(post.published_at, lang))}
+        </time>
+      </div>
+
+      <h3 class="latest-post-card__title">
+        ${escapeHtml(post.title || '')}
+      </h3>
+
+      <p class="latest-post-card__excerpt">
+        ${escapeHtml(post.excerpt || '')}
+      </p>
+
+      <span class="latest-post-card__cta">
+        ${escapeHtml(t('readMore'))}
+
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3 8h10M9 4l4 4-4 4"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+      </span>
+    </a>
+  `;
+}
+
 
   // ─── Date Formatting ───────────────────────────────────────
 

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/tr/blog/changewordpresstheme/" />
+        <meta property="og:locale" content="tr_TR" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/whatisrobottxt/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/whatisrobottxt/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/tr/blog/changewordpresstheme/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/changewordpresstheme/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/changewordpresstheme/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/changewordpresstheme/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/changewordpresstheme/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/changewordpresstheme/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/changewordpresstheme/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/changewordpresstheme/" />
+
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+    <body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+
+<main class="has-footer-gap">
+
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">WordPress tema değiştirme</span>
+                            <span class="h1_sub reveal-up">SEO sıralamalarını koruyarak WordPress temanızı güvenle değiştirin</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+            <section class="article-meta-section">
+                <div class="container-1300">
+                    <div class="article-meta-bar reveal-up">
+                        <div class="meta-author-group">
+                            <div class="author-avatar-wrap">
+                                <img src="/assets/images/favicon.svg" alt="آرمین سیلا‌طانی" data-blurup="true" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="author-details">
+                                <span class="eyebrow">نویسنده</span>
+                                <strong class="author-name">آرمین سیلا‌طانی</strong>
+                            </div>
+                        </div>
+
+                        <div class="meta-telemetry-grid">
+                            <div class="telemetry-item">
+                                <span class="eyebrow">تاریخ انتشار</span>
+                                <time datetime="YYYY-MM-DD">تاریخ انتشار</time>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">زمان مطالعه</span>
+                                <span>X دقیقه</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">دسته‌بندی</span>
+                                <span>دستهٔ جدید</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="change-wordpress-theme"
+                             data-category-ids="3">
+
+                        <div class="prose-section reveal-up" id="introduction">
+                            <p>
+                                WordPress tema değiştirme işlemi normal şartlarda yalnızca birkaç dakikanızı alabilir. Ancak siteniz aktifse ve Google arama sonuçlarında belirli sıralamalara sahipse bu işlemi aceleyle gerçekleştirmek ciddi sorunlara yol açabilir. Bu nedenle değişikliğe başlamadan önce tüm olasılıkları değerlendirmelisiniz. Çünkü WordPress teması sitenizin birçok bölümünü etkiler ve hazırlıksız yapılan bir tema değişikliği mevcut site yapısına zarar verebilir.
+                            </p>
+                            <p>
+                                WordPress tema değiştirme işleminin kendine özgü teknik zorlukları vardır. Bu süreçte beklenmedik bir sorunla karşılaşırsanız hatayı düzeltmek için önemli miktarda zaman harcamanız gerekebilir. Ancak doğru hazırlıkları yapıp belirli adımları takip ederek bu işlemi kontrollü ve düşük riskli bir şekilde gerçekleştirebilir, yeni temanızın sunduğu avantajlardan yararlanabilirsiniz.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="what-is-seo-plugin">
+                            <h2 class="split-text">SEO Sıralamalarını Kaybetmeden WordPress Temasını Değiştirme Aşamaları</h2>
+                            <p>
+                                SEO sıralamalarınızı koruyarak WordPress temanızı değiştirmek istiyorsanız aşağıdaki aşamaları sırasıyla takip etmelisiniz.
+                            </p>
+                            <p>
+                                İlk olarak WordPress siteniz için bir test ortamı (Staging) oluşturmalısınız. Böylece canlı sitenizi doğrudan etkilemeden yeni temayı deneyebilir ve gerekli değişiklikleri gerçekleştirebilirsiniz.
+                            </p>
+                            <p>
+                                İkinci aşamada yeni WordPress temanızı yüklemeli ve etkinleştirmeden önce canlı önizleme aracılığıyla nasıl göründüğünü incelemelisiniz.
+                            </p>
+                            <p>
+                                Üçüncü aşamada, gerekli hazırlıkları ve önizleme kontrollerini tamamladıktan sonra yeni temayı etkinleştirmelisiniz.
+                            </p>
+                            <p>
+                                Dördüncü aşamada tema değişikliğinin ardından ortaya çıkabilecek hataları incelemeli ve tespit ettiğiniz bütün uyumluluk sorunlarını gidermelisiniz.
+                            </p>
+                            <p>
+                                Beşinci ve son aşamada ise test ortamında hazırladığınız yeni siteyi canlı ortama aktarmalısınız.
+                            </p>
+                            <p>
+                                Makalenin devamında bu beş aşamanın tamamını ayrıntılı olarak ele alacağız. Ayrıca WordPress tema değiştirme sürecinde SEO performansınızı korumak için dikkat etmeniz gereken önemli noktaları da birlikte inceleyeceğiz.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="why-seo-plugin">
+                            <h2 class="split-text">WordPress Tema Değiştirmenin Riskleri</h2>
+                            <p>
+                                Bu işleme başlamadan önce <a href="https://dokan.co/blog/3349/what-is-wordpress/?utm_source=chatgpt.com">en iyi WordPress temalarını</a> incelemenizi öneririm. Çünkü seçeceğiniz temanın kurumsal web sitenizin ihtiyaçlarına mı yoksa bir e-ticaret sitesinin tasarım ve işlevsel gereksinimlerine mi uygun olduğunu değerlendirmeniz önemlidir.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/changewordpresstheme/بهترین-قالب_های-وردپرس.webp" alt="ارور Duplicate field FAQPage در سرچ کنسول گوگل" loading="lazy" decoding="async" />
+                            
+                            <p>
+                                Yeni temayı sitenize yüklemeden önce canlı önizleme özelliğini kullanarak ortaya çıkacak görsel değişiklikleri inceleyebilirsiniz. Tema değişikliği normal koşullarda WordPress'in temel işlevlerini doğrudan değiştirmez. Bununla birlikte sitenizin tasarımında ve sayfa düzeninde çeşitli bozulmalar meydana gelebilir. Bu durum, özellikle mevcut tasarımınıza alışkınsanız başlangıçta biraz kafa karıştırıcı olabilir.
+                            </p>
+                            <p>
+                                En iyi senaryoda yalnızca bazı görsel öğeler ve sayfa bileşenleri bozulur ve bunları düzeltmek fazla zamanınızı almaz. Ancak önceki temanızı kapsamlı biçimde özelleştirdiyseniz yeni bir temaya geçiş çok daha fazla çalışma gerektirebilir. WordPress tema değişikliği sonrasında karşılaşabileceğiniz başlıca sorunlar şunlardır:
+                            </p>
+                            <p>
+                                Sitenin temel işlevlerinde değişiklikler: Önceki temanın değiştirilmesi, sitenin bazı temel işlevlerinde beklenmedik sorunlara yol açabilir.
+                            </p>
+                            <p>
+                                Kısa kodların (Shortcodes) devre dışı kalması: Önceki temaya ait kısa kodlar yeni temada desteklenmiyorsa bunlarla oluşturulan içerikler ve bileşenler beklediğiniz şekilde görüntülenmeyebilir.
+                            </p>
+                            <p>
+                                Önceki temaya özel özelliklerin kaybolması: Eski temanız için özel olarak geliştirilmiş bazı özellikler yeni temada bulunmayabilir. Bu nedenle önceki temanın sunduğu bütün işlevlerin otomatik olarak korunacağını varsaymamalısınız.
+                            </p>
+                            <p>
+                                Schema Markup çakışmaları: Eski ve yeni temaların yapılandırılmış veri oluşturma yöntemleri farklı olabilir. Bu durum, özellikle her iki tema aynı türde Schema işaretlemesi üretiyorsa yinelenen yapılandırılmış verilere neden olabilir.
+                            </p>
+                            <p>
+                                Genel olarak kullandığınız WordPress teması ne kadar gelişmiş ve özelleştirilmişse tema değişikliği o kadar fazla çalışma gerektirebilir. Elementor gibi sayfa oluşturuculardan yararlanıyorsanız yeni temanın uyumluluğunu kontrol etmek için ek çalışmalar yapmanız gerekebilir.
+                            </p>
+                            <p>
+                                Bu nedenle her zaman gereksiz özelliklerle karmaşıklaştırılmış temalardan kaçınmanızı öneririm. Öncelikle web sitenizin ihtiyaçlarını belirlemeli, ardından bu ihtiyaçlara uygun bir tema seçmelisiniz.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="best-plugins">
+                            <h2 class="split-text">WordPress Sitesinin Temasını Doğru Şekilde Değiştirmek İçin 5 Adım</h2>
+                            <p>
+                                WordPress tema değişikliğinin siteniz açısından oluşturabileceği riskleri göz önünde bulundurarak uygulamaya başlamadan önce mutlaka sitenizin tam bir yedeğini almalısınız. Böylece işlemler sırasında çözemediğiniz bir sorunla karşılaşırsanız sitenizin önceki durumuna geri dönebilirsiniz. Dosyalarınızı ve veritabanınızı kapsayan bir yedekleme, tema değişikliği öncesindeki en önemli hazırlıklardan biridir.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="yoast-seo">
+                            <h2 class="split-text">WordPress Sitesi İçin Test Ortamı Oluşturma</h2>
+                            <p>
+                                WordPress test ortamı tam anlamıyla bir laboratuvar görevi görür. Öncelikle canlı sitenizin bir kopyasını test ortamına aktarırsınız. Ardından kullanmak istediğiniz yeni temayı bu ortamda yüklersiniz. Böylece tema değişikliğinin oluşturabileceği sorunları önceden inceleyebilir ve gerekli düzenlemeleri canlı sitenizi riske atmadan gerçekleştirebilirsiniz.
+                            </p>
+                            <p>
+                                Birçok hosting (barındırma) sağlayıcısı kullanıcılarına test ortamı oluşturma imkânı sunar. Ancak bu özelliği her hosting paketinde bulamayabilirsiniz. Türkiye'de hizmet veren hosting sağlayıcılarında da bu özelliğe her zaman erişmek mümkün olmayabilir. Bu nedenle bazı durumlarda mevcut hosting ortamınız içerisinde alternatif bir test ortamı oluşturmanız gerekebilir.
+                            </p>
+                            <p>
+                                WP Staging eklentisini kullanarak WordPress yönetim paneliniz üzerinden bir test ortamı oluşturabilirsiniz.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/changewordpresstheme/افزونه-WP-Staging.webp" alt="ارور Duplicate field FAQPage در سرچ کنسول گوگل" loading="lazy" decoding="async" />
+                            <p>
+                                WordPress tema değiştirme işlemi dikkat gerektirdiğinden test ortamı oluşturmadan yeni temayı doğrudan canlı sitenize yüklemenizi önermiyorum. Test ortamında yeni temayı deneyebilir, sitenizin hangi bölümlerinde sorun oluştuğunu inceleyebilir ve bunları zaman kaybetmeden düzeltebilirsiniz. Bütün sorunları giderdikten sonra yeni sitenizi canlı ortama aktarmaya hazırlanabilirsiniz.
+                            </p>
+                            <p>
+                                Siteniz içerisinde ayrı bir test ortamı oluşturmak istemiyorsanız Localhost (yerel sunucu) seçeneğini de değerlendirebilirsiniz. Ancak bu yöntemi çok fazla önermiyorum. Çünkü hosting ortamı ile Localhost arasında site taşımak oldukça zor ve zaman alıcı olabilir. Ayrıca oluşturduğunuz bağlantılar doğru şekilde yapılandırılmayabilir. Bu nedenle yerel test ortamı, ihtiyaçlarınızı her zaman beklediğiniz şekilde karşılamayabilir.
+                            </p>
+                            <h3 class="split-text">WordPress Temasını Yükleme</h3>
+                            <p>
+                                Bu aşamada WordPress sitenizin test ortamının tamamen hazır olduğunu varsayıyoruz. Artık yeni temayı seçebilir ve tema değiştirme işleminin sonraki adımına geçebilirsiniz.
+                            </p>
+                            <p>
+                                Temayı tamamen etkinleştirmeden ve Etkinleştir seçeneğine tıklamadan önce canlı önizleme özelliğinden yararlanabilirsiniz. Bu özellik sayesinde yeni temanın sitenizde nasıl görüneceğini inceleyebilir ve desteklenen özelleştirmeleri gerçekleştirerek tasarımın ihtiyaçlarınıza uygun olup olmadığını değerlendirebilirsiniz.
+                            </p>
+                            <p>
+                                Bunun için WordPress yönetim panelindeki tema seçenekleri arasından kullanmak istediğiniz temayı bulun. Temanın yanında yer alan Canlı Önizleme seçeneğine tıklayarak önizleme ekranını açabilirsiniz.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/changewordpresstheme/اجرای-پیش-نمایش-زنده-قالب-وردپرس.webp" alt="ارور Duplicate field FAQPage در سرچ کنسول گوگل" loading="lazy" decoding="async" />
+                            <p>
+                                Artık web sitenizin yeni temayla nasıl görüneceğini inceleyebilirsiniz. Tasarımın beklediğiniz gibi olup olmadığını ve herhangi bir sorun yaşanıp yaşanmadığını kontrol edin. Canlı önizlemede bazı bölümler düzgün görüntülenmese bile hemen endişelenmenize gerek yoktur. Temayı etkinleştirdikten sonra bu sorunları ayrıca inceleyebilir ve gerekli düzeltmeleri yapabilirsiniz.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="all-in-one-seo">
+                            <h2 class="split-text">Yeni WordPress Temasını Etkinleştirme</h2>
+                            <p>
+                                Canlı önizleme aşamasında yeni temanın sitenizde nasıl görüneceğini öğrendiğinize göre artık tema değişikliğini gerçekleştirebilirsiniz. Bunun için WordPress yönetim panelinde yeni temanın yanında bulunan Etkinleştir seçeneğine tıklayın. Böylece yeni WordPress temanız etkinleştirilmiş olacaktır.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/changewordpresstheme/فعال-کردن-قالب-آسترا-وردپرس.webp" alt="ارور Duplicate field FAQPage در سرچ کنسول گوگل" loading="lazy" decoding="async" />
+                            <p>
+                                WordPress'te yeni bir temanın etkinleştirilmesi biraz zaman alabilir. İşlem tamamlandıktan sonra web sitenizi dikkatlice inceleyin. Tema değişikliğinin ardından ortaya çıkan sorunları tespit edin ve bunları gidermek için gerekli düzenlemeleri yapın.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="rank-math-seo">
+                            <h2 class="split-text">Mevcut Hataları İnceleme ve Tüm Sorunları Giderme</h2>
+                            <p>
+                                Tema değişikliğinden sonra karşılaşacağınız sorunlar büyük ölçüde eski ve yeni temanızın özelliklerine bağlıdır. Bu aşamada acele etmeden sitenizin bütün bölümlerini ayrıntılı biçimde incelemelisiniz. WordPress test ortamı, canlı sitenizi etkilemeden hataları tespit edip düzeltebilmeniz için en uygun yerdir. Kişisel deneyimime göre bu aşama çoğu zaman bütün işlemler içerisinde en fazla zaman alan bölümdür. Bununla birlikte sitenizde ciddi bir sorun bulunmayabilir ve gerekli düzeltmeleri oldukça kısa sürede tamamlayabilirsiniz.
+                            </p>
+                            <p>
+                                Hataları daha hızlı tespit edebilmek için sitenizin belirli bileşenlerini diğerlerinden daha dikkatli incelemenizi öneririm. Aşağıdaki kontrol noktaları, tema değişikliğinden sonra sorun yaşama ihtimalinizi değerlendirmenize yardımcı olacaktır.
+                            </p>
+                            <p>
+                                Öncelikle eski temanızın özel özelliklerini ve kısa kodlarını kontrol edin. Yeni temanın bu özellikleri destekleyip desteklemediğini inceleyin. Eski temaya bağlı kısa kodlar yeni temada çalışmıyorsa ilgili içerikler veya tasarım bileşenleri beklediğiniz şekilde görüntülenmeyebilir.
+                            </p>
+                            <p>
+                                Ardından Header (üst bilgi), Footer (alt bilgi) ve Sidebar (kenar çubuğu) alanlarını kontrol edin. Bu üç bileşen yeni temada farklı görünebilir veya sayfa üzerindeki yerleşimleri değişebilir. Bu nedenle her birini ayrı ayrı inceleyerek tasarımın doğru görüntülendiğinden emin olun.
+                            </p>
+                            <p>
+                                Web sitenizin farklı sayfalarında özel olarak yapılandırdığınız tasarım öğelerini de kontrol etmelisiniz. Özellikle sayfa bazında gerçekleştirdiğiniz özelleştirmelerin yeni temayla uyumlu olup olmadığını değerlendirin.
+                            </p>
+                            <p>
+                                Bir diğer önemli kontrol noktası Favicon, yani site simgesidir. Tema değişikliğinden sonra web sitenizin simgesinin doğru görüntülenip görüntülenmediğini kontrol etmeyi unutmayın.
+                            </p>
+                            <p>
+                                Web sitenizdeki içeriklerin yeni temayla uyumluluğunu da incelemelisiniz. Normal koşullarda tema değişikliği mevcut içeriklerinizi doğrudan etkilemez. Ancak bazı sayfalar yeni temayla uyumsuz olabilir. Bu nedenle herhangi bir sorun bulunmadığından emin olmak için sitenizdeki bütün sayfaları kontrol edin.
+                            </p>
+                            <p>
+                                Tüm sayfaları ve görsel bileşenleri inceledikten sonra sitenizin işlevsel özelliklerini değerlendirme aşamasına geçebilirsiniz. Önceki temanız WordPress çekirdeğine veya sitenizin mevcut yapısına bazı özel işlevler eklemiş olabilir. Bu işlevlere hâlâ ihtiyaç duyuyorsanız gerekli özellikleri eklentiler yardımıyla yeniden sağlayabilirsiniz. Dolayısıyla eski temanın sunduğu bütün işlevlerin yeni temada otomatik olarak korunacağını varsaymamalısınız.
+                            </p>
+                            <p>
+                                Son olarak Schema Markup, yani yapılandırılmış veri işaretlemelerini dikkatlice kontrol edin. Sayfalarınıza manuel olarak veya eklentiler aracılığıyla eklediğiniz bütün yapılandırılmış verileri incelemelisiniz. Bazı WordPress temaları Schema Markup oluşturma özelliğini otomatik olarak sunar. Önceden manuel olarak eklediğiniz yapılandırılmış veriler ile yeni temanın otomatik olarak oluşturduğu işaretlemeler çakışabilir. Böyle bir durumda Google Search Console üzerinde Duplicate field FAQPage gibi yinelenen alanlarla ilişkili hatalarla karşılaşabilirsiniz. Bu hatayı gördüğünüzde öncelikle yinelenen işaretlemenin hangi kaynaklardan üretildiğini belirlemeli ve gerekli düzenlemeyi yapmalısınız.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="seopress">
+                            <h2 class="split-text">Yeni Siteyi Test Ortamından Canlı Ortama Aktarma</h2>
+                            <p>
+                                Yukarıdaki bütün aşamaları tamamladıysanız ve yeni temayla hazırladığınız sitenin sorunsuz çalıştığından eminseniz artık canlı ortama geçebilirsiniz. Bunun için test ortamındaki sitenizi ana web sitenize aktarmanız gerekir. Hosting sağlayıcınızın sunduğu staging hizmetini kullanıyorsanız bu işlem yalnızca birkaç tıklamayla gerçekleştirilebilir. Ancak WP Staging gibi bir eklentiden veya Localhost ortamından yararlandıysanız aktarım süreci biraz daha karmaşık olabilir. Bu durumda yedek dosyalarını kullanarak sitenizi canlı ortama taşıyabilirsiniz.
+                            </p>
+                            <p>
+                                Aktarım tamamlandıktan sonra web sitenizin bütün bölümlerini yeniden kontrol etmeniz gerektiğini unutmayın. Test ortamında sorunsuz çalışan bileşenlerin canlı ortama geçişten sonra da doğru şekilde çalıştığından emin olun. Böylece tema değiştirme işlemini tamamlamış olursunuz.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="wp-meta-seo">
+                            <h2 class="split-text">Sonuç</h2>
+                            <p>
+                                WordPress teması, bir web sitesinin hem tasarımında hem de işlevselliğinde önemli bir yere sahiptir. Temanızın güncel bir tasarıma sahip olması kadar kısa kodlar, Breadcrumbs (ekmek kırıntısı navigasyonu) ve benzeri özellikleri desteklemesi de önemlidir. Bu nedenle yeni bir tema seçerken yalnızca görsel görünümüne odaklanmamalı, web sitenizin ihtiyaç duyduğu özellikleri de göz önünde bulundurmalısınız.
+                            </p>
+                            <p>
+                                Web sitenizin tasarımını zaman zaman güncellemeniz gerekebilir. Tasarım konusunda danışmanlığa ihtiyaç duyduğunuzda benimle iletişime geçebilirsiniz. WordPress tema değiştirme işlemini yeterince dikkatli gerçekleştirmezseniz sitenizde ciddi sorunlarla karşılaşabilir, hatta mevcut site yapınızı kaybedebilirsiniz. Ancak bu makalede anlattığım adımları takip ederek gerekli kontrolleri yaparsanız tema değişikliği sürecini çok daha kontrollü ve stressiz bir şekilde tamamlayabilirsiniz.
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">اگر این مطلب به کارتان آمد</span>
+                        <h2 class="section-title split-title">بیشتر بخوانید</h2>
+                        <p class="section-desc">انتخاب افزونه فقط یک بخش از سئو است. در این نوشته‌ها سراغ موضوعات دیگری رفته‌ایم که کمک می‌کنند سایتتان بهتر دیده و بررسی شود.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="tr-change-wordpress-theme"></comments-section>
+        </main>
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script src="/assets/src/components/blurup.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/blog/changewordpresstheme/" />
+        <meta property="og:locale" content="fa_IR" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/whatisrobottxt/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/whatisrobottxt/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/blog/changewordpresstheme/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/changewordpresstheme/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/changewordpresstheme/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/changewordpresstheme/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/changewordpresstheme/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/changewordpresstheme/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/changewordpresstheme/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/changewordpresstheme/" />
+
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+    <body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+
+<main class="has-footer-gap">
+
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">آموزش تغییر قالب وردپرس</span>
+                            <span class="h1_sub reveal-up">در این مطلب آموزشی، شما را با مراحل دقیق و اصولی تغییر قالب وردپرس آشنا می کنیم تا رتبه سئو سایتتان حفظ و حتی ارتقا یابد.</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+            <section class="article-meta-section">
+                <div class="container-1300">
+                    <div class="article-meta-bar reveal-up">
+                        <div class="meta-author-group">
+                            <div class="author-avatar-wrap">
+                                <img src="/assets/images/favicon.svg" alt="آرمین سیلا‌طانی" data-blurup="true" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="author-details">
+                                <span class="eyebrow">نویسنده</span>
+                                <strong class="author-name">آرمین سیلا‌طانی</strong>
+                            </div>
+                        </div>
+
+                        <div class="meta-telemetry-grid">
+                            <div class="telemetry-item">
+                                <span class="eyebrow">تاریخ انتشار</span>
+                                <time datetime="YYYY-MM-DD">تاریخ انتشار</time>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">زمان مطالعه</span>
+                                <span>X دقیقه</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">دسته‌بندی</span>
+                                <span>دستهٔ جدید</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="change-wordpress-theme"
+                             data-category-ids="3">
+
+                        <div class="prose-section reveal-up" id="introduction">
+                            <p>
+                                تغییر قالب وردپرس به صورت معمول تنها چند دقیقه زمان را از شما خواهد گرفت (اما اگر مسیر را بدانید و طبیعتاً زمان زیادی برای انتخاب قالب نگذارید). منتها اگر سایت شما فعال باشد و رتبه‌ای هم در نتایج گوگل داشته باشید ریسک کردن کمی می‌تواند گران تمام شود به همین دلیل باید تمامی جوانب را از پیش سنجید و سپس برای آموزش تغییر قالب وردپرس قدم برداشت. چرا که قالب وردپرس در تمامی بخش‌های سایت ریشه می‌دهد و پتانسیل نابود شدن یک سایت در هنگام تغییر قالب وردپرس بسیار بالاست.
+                            </p>
+                            <p>
+                                آموزش تغییر قالب وردپرس پیچیدگی‌های خاص خود را دارد که اگر در این تغییر بزرگ مشکلی به وجود بیاید طبیعتاً زمان زیادی را برای این اشتباه باید خرج کنید. هر چند با دنبال کردن چند عمل ساده می‌توانید این کار را بدون ریسک انجام دهید و از نتیجه کار لذت ببرید.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="what-is-seo-plugin">
+                            <h2 class="split-text">مراحل تغییر قالب وردپرس بدون افت رتبه سئو</h2>
+                            <p>
+                                برای تغییر قالب وردپرس بدون افت رتبه سئو مراحل زیر را یک به یک دنبال کنید.
+                            </p>
+                            <p>
+                                راه اندازی محیط آزمایشی سایت وردپرسی
+                            </p>
+                            <p>
+                                نصب قالب وردپرس جدید و مشاهده پیش نمایش آن
+                            </p>
+                            <p>
+                                فعال کردن قالب جدید
+                            </p>
+                            <p>
+                                بررسی خطاهای موجود و رفع تمامی آن‌ها
+                            </p>
+                            <p>
+                                انتقال سایت جدید از محیط آزمایشی به محیط اصلی
+                            </p>
+                            <p>
+                                در ادامه این مطلب تمامی مراحل بالا را آموزش می‌دهیم و نکاتی که برای آموزش تغییر قالب وردپرس بدون افت رتبه در خدمات سئو سایت نیاز است را با هم بررسی می‌کنیم.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="why-seo-plugin">
+                            <h2 class="split-text">خطرات تغییر قالب وردپرس</h2>
+                            <p>
+                                قبل از شروع این بخش بهتر است با بهترین قالب‌های وردپرس آشنا شوید. چرا که مهم است قالبی که انتخاب کرده‌اید برای سایت شرکتی مناسب است یا طراحی سایت فروشگاهی.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/changewordpresstheme/بهترین-قالب_های-وردپرس.webp" alt="ارور Duplicate field FAQPage در سرچ کنسول گوگل" loading="lazy" decoding="async" />
+                            
+                            <p>
+                                حتی قبل از نصب هر کدام از قالب‌هایی که می‌خواهید برروی سایتتان پیاده کنید، می‌توانید متوجه تغییرات ظاهری که توسط نصب قالب وردپرس در سایتتان ایجاد خواهد شد شوید. جدا از تغییرات ظاهری که ممکن است کم یا زیاد باشد سایتتان بعد از تغییر قالب وردپرس تغییر چندانی از لحاظ امکانات و عملکرد فنی نخواهد داشت، هر چند که در بیشتر مواقع سایت مقداری به هم ریختگی را تجربه خواهد کرد که خود این عامل ممکن است شما را کمی سر در گم کند.
+                            </p>
+                            <p>
+                                در بهترین سناریو ممکن است تنها تعدادی از المان‌های ساییتان دچار بهم ریختگی شود که درست کردن آن‌ها زیاد کار سختی نخواهد بود. اما اگر قالب قبلی سایتتان را بسیار تغییر داده باشید و آن را شخصی سازی کرده باشید ممکن است این تغییر قالب وردپرس زمان زیادی را از شما بگیرد. بعد از تغییر قالب وردپرس ممکن است با مشکلات زیر روبرو شوید:
+                            </p>
+                            <p>
+                                تاثیر در عملکرد هسته‌ای سایت
+                            </p>
+                            <p>
+                                غیر فعال شدن کدهای کوتاه (به انگلیسی: Shortcodes)
+                            </p>
+                            <p>
+                                پاک شدن تمامی امکانات اختصاصی قالب قبلی
+                            </p>
+                            <p>
+                                تداخل در اسکیما مارک آپ‌ها (به انگلیسی: Schema Markups)
+                            </p>
+                            <p>
+                                به طور کلی هرچه قالب وردپرسی که از آن استفاده می‌کنید پیشرفته‌تر و شخصی سازی شده‌تر باشد، راه دشوارتری برای آموزش تغییر قالب وردپرس خواهید داشت، اگر از صفحه سازهایی مانند المنتور (به انگلیسی: Elementor) استفاده می‌کند باید خودتان را برای یک چالش بزرگ آماده کنید.
+                            </p>
+                            <p>
+                                به همین دلیل است که همیشه توصیه می‌کنم از قالب‌های پیچیده استفاده نکنید و ابتدا نیازهایتان را بدانید و سپس بسته به همه نیازهایتان یک قالب مناسب را انتخاب کنید.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="best-plugins">
+                            <h2 class="split-text">آموزش صحیح تغییر قالب سایت وردپرس در ۵ مرحله</h2>
+                            <p>
+                                از آنجا که با توجه به همه خطرات و ریسک‌هایی که متوجه سایتتان بعد از آموزش تغییر قالب وردپرس وجود دارد، قبل از شروع حتماً یک نسخه پشتیبان از سایتتان تهیه کنید. چرا که اگر به مشکلی بر خوردید که نتوانستید آن را رفع کنید دست کم تمامی پل‌ها را پشت سرتان خراب نکرده باشید و بتوانید به شرایط اولیه برگردید.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="yoast-seo">
+                            <h2 class="split-text">راه اندازی محیط آزمایشی سایت وردپرسی</h2>
+                            <p>
+                                محیط آزمایشی سایت وردپرسی دقیقاً برای شما کار یک آزمایشگاه را انجام می‌دهد. بعد از اینکه سایت اصلی را در محیط آزمایشی وردپرس کپی کردید ابتدا قالبی که می‌خواهید را در این محیط نصب می‌کنید و سپس تمامی مشکلاتی که قرار است برایتان پیش بیاید را به دقت ارزیابی می‌کنید و بدون ترس و هیچ گونه ریسکی کارهای آموزش تغییر قالب وردپرس را انجام می‌دهید تا مشکلات ناخواسته سورپرایزتان نکنند.
+                            </p>
+                            <p>
+                                اغلب سرویس‌های هاستینگ (به انگلیسی: Hosting) این محیط آزمایشی را در اختیار کاربرانشان قرار می‌دهند. اما این امکان را در هاستینگ‌هایی که در ایران کار می‌کنند ممکن است به ندرت پیدا کنید. بنابراین باید با راه اندازی یک محیط آزمایشی درون محیط اصلی سایتتان این کار را انجام دهید.
+                            </p>
+                            <p>
+                                توسط افزونه WP Staging می‌توانید این محیط آزمایشی را درون داشبورد وردپرستان ایجاد کنید.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/changewordpresstheme/افزونه-WP-Staging.webp" alt="ارور Duplicate field FAQPage در سرچ کنسول گوگل" loading="lazy" decoding="async" />
+                            <p>
+                                از آنجا که آموزش تغییر قالب وردپرس بسیار کار حساسی است به هیچ عنوان توصیه نمی‌شود که بدون نصب محیط آزمایشی قالب را روی سایت اصلی نصب کنید. در محیط آزمایشی می‌توانید برای تغییر قالب وردپرس اقدام کنید و ببینید سایتتان بعد از این تغییر با چه مشکلاتی مواجه خواهد شد و با حوصله برای رفع آن‌ها اقدام کنید، بعد از رفع تمامی مشکلات می‌توانید برای انتقال سایت جدیدتان آماده شوید.
+                            </p>
+                            <p>
+                                اگر نمی‌خواهید یک محیط آزمایشی درون سایتتان ایجاد کنید می‌توانید از لوکال هاست (به انگلیسی: Local Host) استفاده کنید. هرچند این مورد را توصیه نمی‌کنم چرا که انتقال سایت بین هاستینگ و لوکال هاست بسیار دشوار و زمان‌بر است و در اغلب مواقع لینک‌هایی که ساخته‌اید به درستی سِت نمی‌شوند، بنابراین محیط آزمایش ممکن است به درستی نیازتان را رفع نکند.
+                            </p>
+                            <h3 class="split-text">نصب قالب وردپرس</h3>
+                            <p>
+                                در این مرحله محیط آزمایشی سایت وردپرس باید کاملاً آماده باشد. حال زمان آن رسیده است تا برای آموزش تغییر قالب وردپرس آماده شوید و قالبی که قصد استفاده از آن را دارید انتخاب کنید.
+                            </p>
+                            <p>
+                                قبل از اینکه تغییر قالب وردپرس را به طور کامل انجام دهید و بر روی دکمه “فعال نمایید” کلیک کنید، می‌توانید یک پیش نمایش زنده از قالب جدیدتان داشته باشید و حتی آن را شخصی سازی کنید تا ببینید سایتتان با این آموزش تغییر قالب وردپرس چگونه خواهد شد.
+                            </p>
+                            <p>
+                                برای این کار کافی است بر روی دکمه‌ای که دقیقاً کنار “فعال نمایید” است با عنوان “پیش نمایش زنده” کلیک کنید.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/changewordpresstheme/اجرای-پیش-نمایش-زنده-قالب-وردپرس.webp" alt="ارور Duplicate field FAQPage در سرچ کنسول گوگل" loading="lazy" decoding="async" />
+                            <p>
+                                حال می‌توانید ببینید ظاهر سایتتان با این قالب جدید چگونه خواهد بود، آیا مشکلی وجود دارد یا بدون هیچ مشکلی در حال اجرای سایتتان است. حتی اگر در پیش نمایش زنده سایت به درستی اجرا نشد جای هیچ نگرانی نیست چرا که بعد از فعال کردن قالب جدید می‌توانید یک به یک این مشکلات را رفع کنید.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="all-in-one-seo">
+                            <h2 class="split-text">فعال کردن قالب جدید</h2>
+                            <p>
+                                حال که می‌دانید با تغییر قالب وردپرس سایتتان چگونه می‌شود، بهتر است برای این تغییر آماده شوید. با کلیک بر روی دکمه “فعال نمایید” تغییر قالب را شروع می‌کنیم.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/changewordpresstheme/فعال-کردن-قالب-آسترا-وردپرس.webp" alt="ارور Duplicate field FAQPage در سرچ کنسول گوگل" loading="lazy" decoding="async" />
+                            <p>
+                                فعال شدن یک قالب جدید در وردپرس ممکن است کمی زمان ببرد، بعد از فعال شدن قالب سایتتان را بررسی کنید و مشکلاتی که بعد از آموزش تغییر قالب وردپرس با آن مواجه شده‌اید را پیدا و برای رفعشان اقدام کنید.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="rank-math-seo">
+                            <h2 class="split-text">بررسی خطاهای موجود و رفع تمامی آن‌ها</h2>
+                            <p>
+                                این که با چه مشکلاتی مواجه شده‌اید به قالب قدیم و جدیدتان بستگی دارد. اما در این مرحله باید بسیار با حوصله عمل کنید و جز به جز سایتتان را بررسی کنید. تا وقتی در محیط آزمایشی وردپرس هستید بهترین زمان برای انجام این کار خواهد بود. طبق تجربه شخصی این مرحله بیشترین زمان را از شما خواهد گرفت، هر چند که ممکن است سایتتان مشکل جدی نداشته باشد و خیلی سریع بتوانید همه آن‌ها را رفع کنید.
+                            </p>
+                            <p>
+                                برای اینکه سریع‌تر بتوانید این مرحله را سپری کنید این موارد را با دقت بیشتری بررسی کنید:
+                            </p>
+                            <p>
+                                قابلیت‌های اختصاصی قالب قدیم و کدهای کوتاه
+                            </p>
+                            <p>
+                                هدر (به انگلیسی: Header)، فوتر (به انگلیسی: Footer) و ساید بار (به انگلسی: Side Bar)
+                            </p>
+                            <p>
+                                المان‌هایی که در صفحات مختلف شخصی سازی کرده‌اید
+                            </p>
+                            <p>
+                                فَویکان (به انگلیسی: Favicon)
+                            </p>
+                            <p>
+                                محتوای سایتتان به طور معمول دچار اختلال نخواهد شد مگر اینکه یک صفحه‌ای به طور کل نتواند با قالب جدید سازگار شود. بنابراین تمامی صفحاتتان را بررسی کنید تا جایی که مطمئن شوید مشکلی وجود ندارد.
+                            </p>
+                            <p>
+                                بعد از بررسی تمامی صفحات سایت نوبت به بررسی عملکرد سایت می‌رسد. هر قالبی ممکن است عملکرد اختصاصی خود را به هسته وردپرس اضافه کرده باشد. اگر عملکردهای قالب قبلی برایتان اهمیت دارد می‌توانید توسط افزونه‌ها آن‌ها را اضافه کنید، بنابراین نگران نباشید.
+                            </p>
+                            <p>
+                                اگر اسکیما مارک آپ‌هایی به صفحاتتان اضافه کردید (چه به صورت دستی و چه از طریق افزونه) تمامی آن‌ها را باید بررسی کنید، در بعضی از مواقع پوسته‌ها خود قابلیت اضافه کردن اسکیما به صورت اتوماتیک را دارند، اگر از قبل اسکیما را به صورت دستی وارد کرده باشید و قالب جدیدتان هم قابلیت افزودن اسکیما داشته باشد در سرچ کنسول گوگل با خطا روبرو می‌شوید و باید برای رفع ارور Duplicate field FAQPage اقدام کنید.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="seopress">
+                            <h2 class="split-text">انتقال سایت جدید از محیط آزمایشی به محیط اصلی</h2>
+                            <p>
+                                وقتی تمام مراحل بالا را انجام دادید و مطمئن شدید که با آموزش تغییر قالب وردپرس، سایتتان بدون مشکل در حال ارائه سرویس است. وقت آن رسیده تا با انتقال از محیط آزمایشی به محیط اصلی کار را تمام کنید. اگر سرویس محیط آزمایشی را از هاستتان گرفته باشید کار به راحتی چند کلیک است، اما اگر از افزونه برای ساخت این محیط استفاده کرده باشید یا اینکه از لوکال هاست کمک گرفته باشید کار کمی پیچیده‌تر خواهد شد. اما جای نگرانی ندارد. چرا که با انتقال فایل بک آپ به سادگی می‌توانید سایتتان را منتقل کنید.
+                            </p>
+                            <p>
+                                تنها نکته‌ای که باید به آن توجه کنید این است که حتماً دوباره تمامی موارد را بررسی کنید تا در این انتقال مشکلی وجود نداشته باشد.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="wp-meta-seo">
+                            <h2 class="split-text">جمع بندی</h2>
+                            <p>
+                                طراحی سایت قالب یک سایت وردپرسی یکی از مهم‌ترین بخش‌های سایت در نظر گرفته می‌شود. بسیار مهم است که طراحی آن بروز باشد و امکاناتی نظیر کدهای کوتاه، برِد کِرامپ‌ها (به انگلیسی: Breadcrumps) و … را داشته باشد.
+                            </p>
+                            <p>
+                                نیاز است که هر از گاهی طراحی سایتتان را بروزرسانی کنید و هر زمان هم نیاز به مشاوره طراحی سایت داشتید می‌توانید با من تماس بگیرید و اگر نیاز باشد برای آموزش تغییر قالب وردپرس سایت اقداماتی انجام دهید. اگر دقت کافی نداشته باشید ممکن است یک فاجعه رخ دهد و سایتتان را از دست بدهید. اما با خواندن این مطلب و توجه به نکاتی که به آن‌ها اشاره شد می‌توانید این کار را بدون استرس پیش ببرید.
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">اگر این مطلب به کارتان آمد</span>
+                        <h2 class="section-title split-title">بیشتر بخوانید</h2>
+                        <p class="section-desc">انتخاب افزونه فقط یک بخش از سئو است. در این نوشته‌ها سراغ موضوعات دیگری رفته‌ایم که کمک می‌کنند سایتتان بهتر دیده و بررسی شود.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="change-wordpress-theme"></comments-section>
+        </main>
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script src="/assets/src/components/blurup.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>

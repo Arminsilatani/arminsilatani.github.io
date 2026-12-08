@@ -1,3 +1,4 @@
+
 /* :::::::::::::::::::::::::: I18N CORE :::::::::::::::::::::::::: */
 
 const SUPPORTED_LANGS = ["fa", "en", "ar", "tr", "de", "it"];
@@ -11,6 +12,7 @@ function detectLang() {
     let path = window.location.pathname;
 
     const localRepoName = "/arminsilatani.github.io";
+
     if (path.startsWith(localRepoName)) {
         path = path.slice(localRepoName.length);
     }
@@ -24,10 +26,12 @@ function detectLang() {
     return DEFAULT_LANG;
 }
 
+
 function getPagePath() {
     let path = window.location.pathname;
 
     const localRepoName = "/arminsilatani.github.io";
+
     if (path.startsWith(localRepoName)) {
         path = path.slice(localRepoName.length);
     }
@@ -46,8 +50,14 @@ function getPagePath() {
     return path;
 }
 
+
 function getLangUrl(langCode) {
-    if (langCode === "fa") return "/";
+    if (!SUPPORTED_LANGS.includes(langCode)) {
+        langCode = DEFAULT_LANG;
+    }
+
+    if (langCode === DEFAULT_LANG) return "/";
+
     return "/" + langCode + "/";
 }
 
@@ -57,20 +67,20 @@ function getLangUrl(langCode) {
 const TRANSLATIONS = {
 
     /* ------------------------------ FA ------------------------------ */
+
     fa: {
         code: "fa",
         dir: "rtl",
         name: "فارسی",
         langDisplay: "| فارسی",
 
-        /* slug دسته‌بندی ← نام فارسی */
         categories: {
             seo: "سئو",
-            programming: "برنامه‌نویسی",
-            wordpress: "وردپرس",
-            content: "تولید محتوا",
-            marketing: "بازاریابی",
-            design: "طراحی",
+            "web-design": "طراحی سایت",
+            ecommerce: "فروشگاه اینترنتی",
+            "google-ads": "گوگل ادز",
+            graphic: "گرافیک",
+            "ui-ux": "UI/UX",
         },
 
         menu: {
@@ -120,6 +130,7 @@ const TRANSLATIONS = {
             noCategory: "بدون دسته",
             noPublishedPosts: "هنوز مطلبی منتشر نشده",
             sliderPage: "صفحه {page}",
+
             related: {
                 incomplete: "اطلاعات مقاله ناقص است.",
                 empty: "هنوز مطلب مرتبطی منتشر نشده است.",
@@ -187,7 +198,9 @@ const TRANSLATIONS = {
         },
     },
 
+
     /* ------------------------------ EN ------------------------------ */
+
     en: {
         code: "en",
         dir: "ltr",
@@ -196,11 +209,11 @@ const TRANSLATIONS = {
 
         categories: {
             seo: "SEO",
-            programming: "Programming",
-            wordpress: "WordPress",
-            content: "Content Creation",
-            marketing: "Marketing",
-            design: "Design",
+            "web-design": "Web Design",
+            ecommerce: "E-commerce",
+            "google-ads": "Google Ads",
+            graphic: "Graphic Design",
+            "ui-ux": "UI/UX",
         },
 
         menu: {
@@ -250,6 +263,7 @@ const TRANSLATIONS = {
             noCategory: "Uncategorized",
             noPublishedPosts: "No posts have been published yet",
             sliderPage: "Page {page}",
+
             related: {
                 incomplete: "Article information is incomplete.",
                 empty: "No related posts have been published yet.",
@@ -317,7 +331,9 @@ const TRANSLATIONS = {
         },
     },
 
+
     /* ------------------------------ AR ------------------------------ */
+
     ar: {
         code: "ar",
         dir: "rtl",
@@ -326,11 +342,11 @@ const TRANSLATIONS = {
 
         categories: {
             seo: "تحسين محركات البحث",
-            programming: "البرمجة",
-            wordpress: "ووردبريس",
-            content: "إنتاج المحتوى",
-            marketing: "التسويق",
-            design: "التصميم",
+            "web-design": "تصميم المواقع",
+            ecommerce: "التجارة الإلكترونية",
+            "google-ads": "إعلانات جوجل",
+            graphic: "التصميم الجرافيكي",
+            "ui-ux": "UI/UX",
         },
 
         menu: {
@@ -380,6 +396,7 @@ const TRANSLATIONS = {
             noCategory: "بدون تصنيف",
             noPublishedPosts: "لم يتم نشر أي مقالات بعد",
             sliderPage: "الصفحة {page}",
+
             related: {
                 incomplete: "معلومات المقال غير مكتملة.",
                 empty: "لم يتم نشر أي مقالات ذات صلة بعد.",
@@ -447,7 +464,9 @@ const TRANSLATIONS = {
         },
     },
 
+
     /* ------------------------------ TR ------------------------------ */
+
     tr: {
         code: "tr",
         dir: "ltr",
@@ -456,11 +475,11 @@ const TRANSLATIONS = {
 
         categories: {
             seo: "SEO",
-            programming: "Programlama",
-            wordpress: "WordPress",
-            content: "İçerik Üretimi",
-            marketing: "Pazarlama",
-            design: "Tasarım",
+            "web-design": "Web Tasarımı",
+            ecommerce: "E-Ticaret",
+            "google-ads": "Google Ads",
+            graphic: "Grafik Tasarım",
+            "ui-ux": "UI/UX",
         },
 
         menu: {
@@ -510,6 +529,7 @@ const TRANSLATIONS = {
             noCategory: "Kategorisiz",
             noPublishedPosts: "Henüz bir yazı yayımlanmadı",
             sliderPage: "{page}. sayfa",
+
             related: {
                 incomplete: "Makale bilgileri eksik.",
                 empty: "Henüz ilgili bir yazı yayımlanmadı.",
@@ -577,7 +597,9 @@ const TRANSLATIONS = {
         },
     },
 
+
     /* ------------------------------ DE ------------------------------ */
+
     de: {
         code: "de",
         dir: "ltr",
@@ -586,11 +608,11 @@ const TRANSLATIONS = {
 
         categories: {
             seo: "SEO",
-            programming: "Programmierung",
-            wordpress: "WordPress",
-            content: "Content-Erstellung",
-            marketing: "Marketing",
-            design: "Design",
+            "web-design": "Webdesign",
+            ecommerce: "E-Commerce",
+            "google-ads": "Google Ads",
+            graphic: "Grafikdesign",
+            "ui-ux": "UI/UX",
         },
 
         menu: {
@@ -640,6 +662,7 @@ const TRANSLATIONS = {
             noCategory: "Ohne Kategorie",
             noPublishedPosts: "Es wurden noch keine Beiträge veröffentlicht",
             sliderPage: "Seite {page}",
+
             related: {
                 incomplete: "Die Artikelinformationen sind unvollständig.",
                 empty: "Es wurden noch keine verwandten Beiträge veröffentlicht.",
@@ -707,7 +730,9 @@ const TRANSLATIONS = {
         },
     },
 
+
     /* ------------------------------ IT ------------------------------ */
+
     it: {
         code: "it",
         dir: "ltr",
@@ -716,11 +741,11 @@ const TRANSLATIONS = {
 
         categories: {
             seo: "SEO",
-            programming: "Programmazione",
-            wordpress: "WordPress",
-            content: "Creazione di contenuti",
-            marketing: "Marketing",
-            design: "Design",
+            "web-design": "Web Design",
+            ecommerce: "E-commerce",
+            "google-ads": "Google Ads",
+            graphic: "Graphic Design",
+            "ui-ux": "UI/UX",
         },
 
         menu: {
@@ -770,6 +795,7 @@ const TRANSLATIONS = {
             noCategory: "Senza categoria",
             noPublishedPosts: "Non è ancora stato pubblicato alcun articolo",
             sliderPage: "Pagina {page}",
+
             related: {
                 incomplete: "Le informazioni sull’articolo sono incomplete.",
                 empty: "Non sono ancora stati pubblicati articoli correlati.",
@@ -842,30 +868,38 @@ const TRANSLATIONS = {
 /* :::::::::::::::::::::::::: NUMBER FORMATTING :::::::::::::::::::::::::: */
 
 const NUMBER_LOCALES = {
-    fa: "fa-IR",   // ۰۱۲۳...
-    ar: "ar-EG",   // ٠١٢٣...
-    tr: "tr-TR",   // 0123...
-    en: "en-US",   // 0123...
-    de: "de-DE",   // 0123...
-    it: "it-IT",   // 0123...
+    fa: "fa-IR",
+    ar: "ar-EG",
+    tr: "tr-TR",
+    en: "en-US",
+    de: "de-DE",
+    it: "it-IT",
 };
+
 
 /**
  * عدد را با ارقام محلی زبان فعلی برمی‌گرداند.
+ *
  * @param {number|string} value
  * @param {{minDigits?: number, useGrouping?: boolean}} options
  */
+
 function formatNumber(value, options = {}) {
     const lang = detectLang();
     const locale = NUMBER_LOCALES[lang] || "en-US";
+
     const num = typeof value === "number" ? value : Number(value);
-    if (!Number.isFinite(num)) return String(value);
+
+    if (!Number.isFinite(num)) {
+        return String(value);
+    }
 
     return new Intl.NumberFormat(locale, {
         minimumIntegerDigits: options.minDigits || 1,
         useGrouping: options.useGrouping ?? false,
     }).format(num);
 }
+
 
 /* :::::::::::::::::::::::::: MENU :::::::::::::::::::::::::: */
 
@@ -882,33 +916,57 @@ const MENU_PATHS = {
 /* :::::::::::::::::::::::::: TRANSLATE FUNCTION :::::::::::::::::::::::::: */
 
 function t(path, vars = {}) {
+    if (typeof path !== "string" || !path) {
+        return "";
+    }
+
     const lang = detectLang();
     const dict = TRANSLATIONS[lang] || TRANSLATIONS[DEFAULT_LANG];
 
-    let str = path.split(".").reduce((acc, key) => acc?.[key], dict) ?? path;
+    let str = path
+        .split(".")
+        .reduce((acc, key) => acc?.[key], dict);
 
-    if (typeof str === "string") {
-        str = str.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+    if (typeof str !== "string") {
+        str = path;
     }
-    return str;
+
+    return str.replace(/\{(\w+)\}/g, (_, key) => {
+        return vars[key] ?? "";
+    });
 }
 
 
-/* :::::::::::::::::::::::::: CATEGORY LABEL (slug → localized name) :::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: CATEGORY LABEL :::::::::::::::::::::::::: */
 
 /**
- * نام دسته‌بندی را بر اساس slug و زبان فعلی برمی‌گرداند.
- * اگر ترجمه‌ای برای آن slug وجود نداشت، به fallback (نام فارسی دیتابیس) برمی‌گردد.
+ * دریافت نام ترجمه‌شده دسته‌بندی بر اساس slug واقعی دیتابیس.
  *
- * @param {string} slug     - categories.slug در دیتابیس
- * @param {string} fallback - categories.name اصلی (معمولاً فارسی)
+ * @param {string} slug
+ * @param {string} fallback
  * @returns {string}
  */
-function getCategoryLabel(slug, fallback) {
-    if (!slug) return fallback || "";
+
+function getCategoryLabel(slug, fallback = "") {
+
+    if (typeof slug !== "string" || !slug.trim()) {
+        return fallback || "";
+    }
+
+    const normalizedSlug = slug.trim().toLowerCase();
+
     const lang = detectLang();
+
     const dict = TRANSLATIONS[lang] || TRANSLATIONS[DEFAULT_LANG];
-    return dict.categories?.[slug] || fallback || "";
+
+    const translatedCategory = dict.categories?.[normalizedSlug];
+
+    if (translatedCategory) {
+        return translatedCategory;
+    }
+
+    // در صورت نبود ترجمه، نام اصلی دسته‌بندی نمایش داده می‌شود.
+    return fallback || normalizedSlug;
 }
 
 
@@ -917,10 +975,11 @@ function getCategoryLabel(slug, fallback) {
 function getMenuItems() {
     const lang = detectLang();
     const baseUrl = getLangUrl(lang);
+
     const dict = TRANSLATIONS[lang] || TRANSLATIONS[DEFAULT_LANG];
 
     return Object.keys(MENU_PATHS).map((key) => ({
-        key: key,
+        key,
         label: dict.menu[key],
         href: baseUrl + MENU_PATHS[key],
     }));
@@ -931,6 +990,7 @@ function getMenuItems() {
 
 function applyDocumentLang() {
     const lang = detectLang();
+
     const dict = TRANSLATIONS[lang] || TRANSLATIONS[DEFAULT_LANG];
 
     document.documentElement.setAttribute("dir", dict.dir);
