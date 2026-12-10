@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+    <head>
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/it/blog/what-is-seo-pillar-page/" />
+        <meta property="og:locale" content="it_IT" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/whatisseopillarpage/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/whatisseopillarpage/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/it/blog/what-is-seo-pillar-page/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/what-is-seo-pillar-page/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/what-is-seo-pillar-page/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/what-is-seo-pillar-page/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/what-is-seo-pillar-page/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/what-is-seo-pillar-page/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/what-is-seo-pillar-page/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/what-is-seo-pillar-page/" />
+
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+    <body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+
+<main class="has-footer-gap">
+
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">SEO pillar sayfası</span>
+                            <span class="h1_sub reveal-up">Konu kümeleriyle SEO içeriklerinizi daha düzenli yapılandırın</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+            <section class="article-meta-section">
+                <div class="container-1300">
+                    <div class="article-meta-bar reveal-up">
+                        <div class="meta-author-group">
+                            <div class="author-avatar-wrap">
+                                <img src="/assets/images/favicon.svg" alt="آرمین سیلا‌طانی" data-blurup="true" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="author-details">
+                                <span class="eyebrow">نویسنده</span>
+                                <strong class="author-name">آرمین سیلا‌طانی</strong>
+                            </div>
+                        </div>
+
+                        <div class="meta-telemetry-grid">
+                            <div class="telemetry-item">
+                                <span class="eyebrow">تاریخ انتشار</span>
+                                <time datetime="YYYY-MM-DD">تاریخ انتشار</time>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">زمان مطالعه</span>
+                                <span>X دقیقه</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">دسته‌بندی</span>
+                                <span>دستهٔ جدید</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="what-is-seo-pillar-page"
+                             data-category-id="1">
+
+                        <div class="prose-section reveal-up" id="introduction">
+                            <p>
+                                SEO sürekli değişen bir alan ve <strong>SEO pillar sayfası</strong>, web sitenizin içeriklerini daha tutarlı bir yapıda organize etmenize yardımcı olan önemli bir yaklaşımdır. Tam Google'da üst sıralara çıkmaya başladığınızı ve SEO konusunda yeterli deneyim kazandığınızı düşündüğünüz sırada Google algoritmalarını güncelleyebilir ve daha önce kullandığınız bazı stratejiler etkisini kaybedebilir. Bu nedenle SEO alanında deneyim kazandıkça rekabet gücünüzü korumak için bilgilerinizi sürekli güncellemeniz gerektiğini daha iyi anlarsınız. Google'da uzun süre üst sıralarda kalmak kolay değildir. Ancak pillar sayfalarına dayalı bir strateji, içeriklerinizi daha düzenli yapılandırmanıza ve rekabetle daha sistematik biçimde mücadele etmenize yardımcı olabilir.
+                            </p>
+                            <p>
+                                Arama motoru kullanıcılarının davranışları önemli ölçüde değişti ve arama sonuçları da bu değişime paralel olarak gelişti. Günümüzde hâlâ birçok kişi uzun kuyruklu anahtar kelimeleri trafik çekmenin temel stratejilerinden biri olarak görüyor. Bu anahtar kelimeler değerini korusa da SERP'te (Search Engine Results Page – Arama Motoru Sonuç Sayfası) daha iyi sıralamalar elde etmek için SEO stratejinizi pillar sayfaları ve Topic Cluster modeliyle güncellemeniz gerekiyor.
+                            </p>
+                            <p>
+                                Bu makalede Topic Cluster ve SEO pillar sayfası kavramlarını ayrıntılı biçimde ele alacak, içerik organizasyonuna yönelik bu modeli açıklayacak ve SEO stratejinizi bu yaklaşıma nasıl uyarlayabileceğinizi inceleyeceğiz.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="what-is-seo-plugin">
+                            <h2 class="split-text">Topic Cluster Nedir?</h2>
+                            <p>
+                                Daha önce de belirttiğimiz gibi kullanıcılar artık geçmişteki gibi arama yapmıyor. Bu nedenle içerik üretenlerin de rekabet güçlerini kaybetmemek için kullanıcı alışkanlıklarındaki bu değişime uyum sağlamaları gerekiyor.
+                            </p>
+                            <p>
+                                Birden fazla kelimeden oluşan arama sorgularının artması da bu değişimin önemli göstergelerinden biridir.
+                            </p>
+                            <p>
+                                Akşam yemeği için Asya mutfağı sunan bir restoran aradığınızı düşünün. Yalnızca «restoran» şeklinde arama yapmak mı, yoksa «Yakınımda Asya restoranı nerede bulabilirim?» gibi daha spesifik bir sorgu oluşturmak mı size daha yararlı sonuçlar sunar?
+                            </p>
+                            <p>
+                                Günümüzde Google'da yapılan aramalardaki anahtar kelimelerin %64'ünden fazlasının dört kelimeden uzun olduğu ve bu oranın sürekli arttığı belirtilmektedir. Kullanıcılar, arama motorlarında daha spesifik sorular sormanın daha doğru yanıtlar bulmalarına yardımcı olabileceğini fark etmiş durumda.
+                            </p>
+                            <p>
+                                Bunun olası nedenlerinden biri Google Assistant ve Siri gibi sesli asistanların yaygınlaşmasıdır. Kaynakta aktarılan verilere göre aramaların %20'si bu sesli asistanlar aracılığıyla gerçekleştirilmektedir. Bu teknolojilerin giderek yaygınlaşmasıyla sesli aramaların sayısı da artabilir.
+                            </p>
+                            <p>
+                                Bununla birlikte İran gibi bazı ülkelerde sesli asistanlar henüz yerel dille tam uyumlu değildir ve bu nedenle aynı ölçüde geniş bir kullanıcı kitlesine ulaşamamıştır. İnsanların daha uzun arama sorguları oluşturmasının bir diğer nedeni ise internette yayımlanan içeriklerin çok büyük miktarlara ulaşmasıdır. Başka bir ifadeyle, ihtiyaçlarınızı ne kadar ayrıntılı tanımlarsanız o kadar alakalı sonuçlarla karşılaşabilirsiniz.
+                            </p>
+                            <p>
+                                Arama motorları da her yıl kullanıcı davranışlarına bağlı olarak kendilerini güncelliyor. Buradaki amaç, daha alakalı sonuçları daha görünür konumlarda sunmak ve insanların aradıkları yanıtları daha hızlı bulmalarına yardımcı olmaktır.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="why-seo-plugin">
+                            <h2 class="split-text">Arama Yapan Kullanıcılar İçin Daha Alakalı Sonuçlar</h2>
+                            <p>
+                                Arama motorlarının algoritmaları, kullanıcılara mümkün olan en kısa sürede en uygun yanıtları sunmak amacıyla sürekli güncelleniyor. Doğal olmayan link building uygulamaları kullanan sayfaların sıralama kayıpları veya yaptırımlarla karşılaşabilmesi, bu gelişim sürecine örnek olarak gösterilebilir. Bu nedenle anahtar kelime araştırma ve seçim stratejilerinin de değişmesi gerekiyor. Genel arama sorguları her zaman yeterli olmayabilir. Bunun yerine daha eksiksiz ve anlaşılır bir soru oluşturmak, daha alakalı sonuçlara ulaşmanıza yardımcı olabilir. Google'ın temel amacı, kullanıcıların sorularına yanıt bulmalarını sağlamaktır. Farklı içerik ve makaleleri keşfetmek ise bilgi ihtiyacının karşılanmasından sonraki aşamadır.
+                            </p>
+                            <p>
+                                İçerik stratejisi, birbiriyle ilişkili farklı konuları kapsamalıdır. Asya restoranı örneğimize dönersek Google, aramanıza uygun bir Asya restoranı bulamadığında Japon, Çin veya Hint restoranlarıyla ilgili sonuçlar sunabilir. Bu nedenle bir konuyu farklı açılardan ele alan ve birbiriyle yakından ilişkili arama ihtiyaçlarını karşılayan içerikler geliştirmek önemlidir.
+                            </p>
+                            <h3 class="split-text">Topic Cluster ile PageRank'i Geliştirmek</h3>
+                            <p>
+                                SEO çalışmalarına yatırım yapan birçok blog ve web sitesi, SERP'te görünürlük kazanmak için tek tek anahtar kelimelere gereğinden fazla odaklanıyor. Bunun sonucunda düzensiz bir site mimarisi ortaya çıkabiliyor. Kullanıcı, iyi sıralama alan bir sayfa üzerinden siteye ulaştığında dahili bağlantılar aracılığıyla sunulan diğer hizmet ve ürünleri kolayca keşfedemiyorsa bunun nedenlerinden biri sayfaların tutarlı biçimde organize edilmemiş olmasıdır.
+                            </p>
+                            <p>
+                                Düzensiz bir web sitesi mimarisi aşağıdaki görselle temsil edilebilir:
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/whatisseopillarpage/ساختمان-سایت-آرمین-سیلاطانی.webp" alt="Birbiriyle yeterince ilişkilendirilmemiş sayfalardan oluşan dağınık web sitesi mimarisi" loading="lazy" decoding="async" />
+                            <p>
+                                Organik arama sonuçlarında başarılı olmak için arama motorlarının gelişimine uyum sağlamak gerekir. Yalnızca tek tek anahtar kelimelere dayanan parçalı içerik üretimi, tutarlı bir editoryal strateji oluşturmak için artık yeterli değildir. Bu nedenle SEO pillar sayfalarına ve Topic Cluster modeliyle organize edilen içeriklere yönelmek önemlidir.
+                            </p>
+                            <p>
+                                İlk olarak görünürlük kazanmak istediğiniz bir veya birkaç ana konu belirleyin. Ardından bu konularla ilişkili anahtar kelimeleri araştırın ve her konunun farklı yönlerini ele alan ayrı içerikler oluşturun. Son olarak bu sayfaları alakalı dahili bağlantılar aracılığıyla birbirine bağlayın. SEO pillar sayfası ve Topic Cluster modeline dayalı strateji ile geleneksel içerik organizasyonu arasındaki farkı aşağıdaki diyagramda daha iyi görebilirsiniz.
+                            </p>
+<img src="/assets/images/arminsilatani/blog/whatisseopillarpage/استراتژی-درست-در-سئو-پیلار-پیج-و-محتوا-تاپیک-کلاستر.webp" alt="SEO pillar sayfası ve Topic Cluster modeline dayalı doğru içerik organizasyonu" loading="lazy" decoding="async" />                            <p>
+                                Yukarıdaki diyagramda görüldüğü gibi SEO pillar sayfaları ve Topic Cluster modeline dayalı bir stratejide içerikler daha düzenli ve tutarlı biçimde birbirine bağlanır. Bu yapı, kullanıcıların site içerisinde gezinmesini ve farklı sayfaları keşfetmesini kolaylaştırabilir. Ayrıca ele alınan ana konular ile bunlara bağlı içerikler arasındaki ilişkiyi daha anlaşılır hâle getirir. Bu stratejinin üç temel bileşeni şunlardır:
+                            </p>
+                            <p>
+                                Ana içerik (Pillar Content).
+                                Küme içeriği (Cluster Content).
+                                Bağlantılar (Hyperlinks).
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/whatisseopillarpage/محتوا-پیلار-محتوا-کلاستر-هایپرلینک_ها.webp" alt="Pillar Content, Cluster Content ve Hyperlinks arasındaki ilişkiyi gösteren içerik kümesi diyagramı" loading="lazy" decoding="async" />
+                            <p>
+                                Sonraki bölümlerde SEO pillar sayfalarını ve bu sayfaların içerik organizasyonundaki rolünü daha ayrıntılı inceleyerek web sitenizin ana konularını bu model üzerinden nasıl yapılandırabileceğinizi açıklayacağız.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="best-plugins">
+                            <h2 class="split-text">SEO Pillar Sayfası</h2>
+                            <p>
+                                <strong>SEO pillar sayfası</strong>, bir web sitesindeki ana konuyu tanıtan ve bu konuyla ilişkili küme içeriklerini organize eden merkezi bir sayfadır. İlgili konuları genel hatlarıyla ele alır; daha ayrıntılı bilgi sunmak için belirli alt konulara ayrılmış diğer sayfalara bağlantılar verir.
+                            </p>
+                            <p>
+                                Pillar Page stratejisi tek bir ana konu etrafında planlanmalıdır. Küme içerikleri ise bu ana konunun belirli yönlerini ayrıntılı biçimde ele alır. İlgili anahtar kelimeleri kullanarak kullanıcıların ihtiyaç duyduğu daha kapsamlı bilgileri sunar.
+                            </p>
+                            <p>
+                                Bir SEO pillar sayfası, farklı boyutlarını ele alması gerektiği için genellikle standart bir blog yazısından daha kapsamlı olmalıdır. Ancak bu, konuyla ilgili bütün bilgilerin ve mevcut tüm ayrıntıların aynı sayfada bulunması gerektiği anlamına gelmez. Spesifik konulara yönelik derinlemesine açıklamalar, ilgili küme sayfalarında sunulmalıdır.
+                            </p>
+                            <p>
+                                Özetle <strong>Pillar Page</strong>, ana konuyu tanıtan ve organize eden merkezi içeriktir. <strong>Cluster Content</strong> ise bu konunun belirli yönlerini geliştirerek ilgili bilgileri ayrıntılı biçimde ele alan destekleyici içeriklerdir.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="yoast-seo">
+                            <h2 class="split-text">SEO Pillar Sayfalarına Dayalı Bir SEO Stratejisi Nasıl Oluşturulur?</h2>
+                            <p>
+                                Pillar Page stratejisi oluşturmanın ilk adımı, tek tek anahtar kelimeleri araştırmaya ve seçmeye daha az zaman ayırıp görünürlük kazanmak istediğiniz ana konuya odaklanmaktır. Ardından bir beyin fırtınası çalışması yaparak bu ana konuyla ilişkili anahtar kelimeleri ve editoryal stratejinizde yer vermek istediğiniz alt konuları belirleyebilirsiniz.
+                            </p>
+                            <p>
+                                Örneğin görünürlük kazanmak istediğiniz ana konunun «profesyonel SEO hizmetleri» olduğunu düşünelim. Beyin fırtınası yaparak «profesyonel SEO eğitimi» ve «WordPress için profesyonel SEO hizmetleri» gibi birçok ilişkili konu belirleyebilirsiniz. Bu konuların her biri için blog yazıları hazırlayabilir ve ilgili içerikleri dahili bağlantılar aracılığıyla birbirine bağlayabilirsiniz. Ana pillar sayfasında ise bu konuların tamamına değinmeli, her biri hakkında kısa bir açıklama sunmalı ve daha ayrıntılı bilgi için ilgili blog yazılarına bağlantı vermelisiniz.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="all-in-one-seo">
+                            <h2 class="split-text">Sonuç</h2>
+                            <p>
+                                SEO sürekli gelişiyor. Arama motorlarındaki ve kullanıcı davranışlarındaki değişimlere uyum sağlamak için stratejilerinizi güncellemezseniz elde ettiğiniz sonuçların bir bölümünü kaybetme riskiyle karşılaşabilirsiniz. SEO pillar sayfaları ve Topic Cluster modeli, ana konuları ilgili detay içerikleriyle ilişkilendirerek daha tutarlı bir içerik organizasyonu oluşturmanıza yardımcı olabilecek bir yaklaşımdır. Bu makalede SEO pillar sayfalarına ve Topic Cluster modeline dayalı stratejinin farklı yönlerini ele alarak bu yaklaşımı web sitenizde nasıl uygulayabileceğinizi açıklamaya çalıştım.
+                            </p>
+                            <p>
+                                Bu konu hakkındaki görüşlerinizi veya makaleyi okurken aklınıza gelen soruları yorumlar bölümünde benimle paylaşabilirsiniz.
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">Bu makale işinize yaradıysa</span>
+                        <h2 class="section-title split-title">Okumaya Devam Edin</h2>
+                        <p class="section-desc">SEO eklentilerinin seçimi, SEO çalışmalarının yalnızca bir bölümünü oluşturur. Web sitenizin görünürlüğünü geliştirmenize ve performansını daha iyi analiz etmenize yardımcı olabilecek diğer konuları da bu makalelerde inceleyebilirsiniz.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="it-what-is-seo-pillar-page"></comments-section>
+        </main>
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script src="/assets/src/components/blurup.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>
