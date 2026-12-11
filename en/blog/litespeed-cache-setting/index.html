@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/en/blog/litespeed-cache-setting/" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/litespeedcachesetting/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/litespeedcachesetting/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/en/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/litespeed-cache-setting/" />
+
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+    <body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+
+<main class="has-footer-gap">
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">LiteSpeed Cache Settings: A Complete Configuration Guide</span>
+                            <span class="h1_sub reveal-up">Website speed and the LiteSpeed Cache plugin settings are among the most important tasks any SEO professional performs for their site.</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+            <section class="article-meta-section">
+                <div class="container-1300">
+                    <div class="article-meta-bar reveal-up">
+                        <div class="meta-author-group">
+                            <div class="author-avatar-wrap">
+                                <img src="/assets/images/favicon.svg" alt="آرمین سیلا‌طانی" data-blurup="true" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="author-details">
+                                <span class="eyebrow">نویسنده</span>
+                                <strong class="author-name">آرمین سیلا‌طانی</strong>
+                            </div>
+                        </div>
+
+                        <div class="meta-telemetry-grid">
+                            <div class="telemetry-item">
+                                <span class="eyebrow">تاریخ انتشار</span>
+                                <time datetime="YYYY-MM-DD">تاریخ انتشار</time>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">زمان مطالعه</span>
+                                <span>X دقیقه</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">دسته‌بندی</span>
+                                <span>دستهٔ جدید</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="litespeed-cache-setting"
+                             data-category-ids="1,3">
+
+                        <div class="prose-section reveal-up" id="introduction">
+                            <p>
+                                Website speed and the LiteSpeed Cache plugin settings are among the most important tasks any SEO professional performs for their site. You surely know that the lower your site speed, the higher the likelihood of an increased bounce rate, and as a result, with a drop in SERP rankings, less traffic will enter your site.
+                            </p>
+                            <p>
+                                By choosing the right tool and the right settings, your site's performance will improve significantly. That is why in this article we want to address the LiteSpeed Cache plugin settings to increase site speed and improve your site's SEO results.
+                            </p>
+                            <p>
+                                Before publishing this article, we ran the LiteSpeed Cache plugin on 3 different sites and examined its various settings to find the best LiteSpeed Cache plugin settings for increasing site speed.
+                            </p>
+                            <p>
+                                Before starting with the LiteSpeed Cache plugin settings, it is better to learn a little more about this plugin.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="what-is-seo-plugin">
+                            <h2 class="split-text">What Is LiteSpeed?</h2>
+                            <p>
+                                LiteSpeed is a powerful web server for increasing site efficiency and speed that, with its special architecture, has the power to manage more traffic on the site with far less processing, which itself leads to increased site speed. This speed-increasing plugin can also work with several hosting panels, including DirectAdmin, WHM, and Plesk.
+                            </p>
+                            <p>
+                                Types of LiteSpeed web servers
+                            </p>
+                            <p>
+                                LiteSpeed Enterprise: This version is suitable for shared hosts that host multiple sites. This version, by recognizing the htaccess file, configures the server in such a way that it does not need to be restarted.
+                            </p>
+                            <p>
+                                OpenLiteSpeed: The open-source version has all the features of the previous version, with the difference that it reloads the server every time the htaccess file changes. For this reason, this version is only used in specific cases.
+                            </p>
+                            <p>
+                                The LiteSpeed Cache plugin is a product of LiteSpeed Technologies that is responsible for optimizing dynamic content on site pages. This plugin has advanced site cache optimization and management capabilities. LiteSpeed has offered various plugins for different platforms, including WordPress.
+                            </p>
+                            <p>
+                                The LiteSpeed Cache plugin in WordPress stores a copy of your site's pages so that users use those pages when they enter your site, as a result of which fewer requests go to the server and your site's loading speed increases.
+                            </p>
+                            <p>
+                                You should know that this capability only works on servers supported by LiteSpeed itself, but the plugin's other capabilities, including image optimization, CDN, and CSS and JS file optimization, are available on all web servers.
+                            </p>
+                            <p>
+                                Before continuing, it is better to take a look at site speed before and after installing and configuring the LiteSpeed Cache plugin and see the differences.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/سرعت-سایت-قبل-از-نصب-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                After installing this plugin and applying the LiteSpeed Cache plugin settings on both desktop and mobile versions, we see a far faster site.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/سرعت-سایت-بعد-از-نصب-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                        </div>
+
+                        <div class="prose-section reveal-up" id="why-seo-plugin">
+                            <h2 class="split-text">Increasing Site Speed with the LiteSpeed Cache Plugin</h2>
+                            <p>
+                                Although you can run the LiteSpeed Cache plugin on any site and any server, you should know that this plugin's performance can differ depending on your server.
+                            </p>
+                            <p>
+                                For this reason, to examine this plugin's performance, we tested it on three different web servers: Apache servers, Nginx servers, and LiteSpeed's own servers. And as expected, the best performance this plugin had was with its own servers, namely LiteSpeed.
+                            </p>
+                            <h3 class="split-text">How to Install the LiteSpeed Cache Plugin</h3>
+                            <p>
+                                Fortunately, you can easily find this plugin in the WordPress add-plugin section and proceed to install it.
+                            </p>
+                            <p>
+                                To do this, follow the steps below.
+                            </p>
+                            <p>
+                                Enter the WordPress dashboard and from the right panel click on Plugins and then Add New Plugin.
+                                In the plugin search section, enter the phrase LiteSpeed Cache and search.
+                                Then install and activate this plugin.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/آموزش-نصب-افزونه-لیت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                After installation, it is time for the LiteSpeed Cache plugin settings, which I will explain fully below.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="best-plugins">
+                            <h2 class="split-text">How to Configure the LiteSpeed Cache Plugin</h2>
+                            <p>
+                                To make this article as good as possible, I ran the LiteSpeed Cache plugin settings on three different sites: a simple blog, a store design services site, and various site design services, all of which used shared hosting.
+                            </p>
+                            <p>
+                                Note: After changing the LiteSpeed Cache plugin settings, when you want to evaluate your site speed in tools such as GTmetrix, do not settle for checking site speed once, because these changes may not be applied to your site at that moment. Before checking site speed, be sure to clear your site cache once and then proceed to check.
+                            </p>
+                            <p>
+                                In the LiteSpeed Cache plugin settings tutorial, we examined all sections in detail so that, depending on whatever conditions you have, you can experience the best performance for your site.
+                            </p>
+                            <h3 class="split-text">Initial LiteSpeed Cache Plugin Settings</h3>
+                            <p>
+                                Before you enter the LiteSpeed Cache plugin settings steps, it is better to observe the results of these settings.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/عملکردن-لایت-اسپید-کش-در-سرور-های-انجین-ایکس.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/عملکردن-لایت-اسپید-کش-در-سرور-های-آپاچی.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/عملکردن-لایت-اسپید-کش-در-سرور-های-لایت-اسپید.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                In the chart above, you can see that after installing and applying the LiteSpeed Cache plugin settings, we were able to improve site performance. For this reason, you need to be familiar with all the important sections of this plugin, and then, to have the best LiteSpeed Cache plugin settings, follow this article to the end. In the first step of the LiteSpeed Cache plugin settings, we examine the General section.
+                            </p>
+                            <p>
+                                The first thing you see in this section is Auto Upgrade, and as its name suggests, if you turn it on, the plugin will automatically update itself from then on. (Because automatic updates may conflict with other plugins and temporarily make the site unavailable, I recommend that you never use this feature in any plugin.)
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/تنظیمات-عمومی-ارتقا-خودکار-افزونه-لایت-اسپیدکش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                In the next section, there is a box where you enter the domain key. If you want to use the QUIC.cloud CDN service, simply click on the Request Domain Key button.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-کلید-دامنه-تنظیمات-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                If you do not want to use CDN, skip this section in the LiteSpeed Cache plugin settings. Continuing the General section, we reach Guest Mode.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-حالت-مهمان-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                Guest Mode in the LiteSpeed Cache plugin settings is designed for users who come to your site for the first time. When you turn on Guest Mode, the server does not spend time receiving information from the user and instead shows them a default page. This factor causes the page to load faster.
+                            </p>
+                            <p>
+                                When users need your site's cached pages, the server uses Ajax to provide the needed pages to the user. To enable Guest Mode, you can simply turn it on.
+                            </p>
+                            <p>
+                                To optimize Guest Mode, use Guest Optimization.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-بهینه-سازی-مهمان-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                When you turn on Guest Optimization in the LiteSpeed Cache plugin settings, in addition to showing the cached page to the user, the server will also optimize the page and images even if you have turned off this capability.
+                            </p>
+                            <p>
+                                In the next section, we reach Server IP, where you must enter your site's IP so that search engine crawlers take the original version of the site from your server.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-SERVER-IP-افزونه-لایت-اسپید.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                To know your site's IP address, you can ask the company that provides your hosting services.
+                            </p>
+                            <p>
+                                And in the last part of the General section in the LiteSpeed Cache plugin settings, we reach Notifications. By turning on this option, you can learn about the plugin's latest information.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-آگاه-سازی-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                Before leaving this section and going to the next, do not forget to save your changes.
+                            </p>
+                            <h3 class="split-text">Cache Control Settings</h3>
+                            <p>
+                                The Cache Control settings section in the LiteSpeed Cache plugin settings includes items related to LiteSpeed web servers and QUIC.cloud. You can apply various settings in this section to see an increase in your site speed.
+                            </p>
+                        </div>
+                        <div class="prose-section reveal-up" id="yoast-seo">
+                            <h2 class="split-text">Enabling Cache</h2>
+                            <p>
+                                Always keep the cache enabling capability turned on so that site caching is done automatically. However, turning off this part will not affect your site's loading, and only your site's cached pages will be cleared. I recommend leaving this part on the default setting so that your site speed increases.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-فعالسازی-کش-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Cache Logged-in Users</h3>
+                            <p>
+                                Cache Logged-in Users, as its name suggests, is used for users who have logged into your site. Turning on this capability limits your server resources. Therefore, it is recommended to turn off Cache Logged-in Users unless your site has a membership system and many users are members of it.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-کاربران-وارد-شده-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Cache Commenters</h3>
+                            <p>
+                                The result of changes in this section is related to your site's comments settings. If both Cache Commenters and the cache management system are on, users cannot see their comments immediately. Therefore, if you want users to be able to see the comments they have posted at that same time, it is better to turn off Cache Commenters.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-نظر-دهندگان-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Cache REST API</h3>
+                            <p>
+                                This capability is used for managing the REST API in WordPress. The REST API in WordPress is for web applications that are powered by WordPress, or for themes, plugins, and the block editor. It is better to set Cache REST API to on.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-REST-API-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Cache Login Page</h3>
+                            <p>
+                                Cache Login Page, as its name suggests, is used for managing the cache of site login pages. It is better to leave Cache Login Page on so that your site's loading speed increases.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-صفحه-ورود-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Cache favicon.ico</h3>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-favico.ico-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                Cache favicon.ico section of the LiteSpeed Cache plugin
+                            </p>
+                            <h3 class="split-text">Cache PHP Resources</h3>
+                            <p>
+                                By turning on Cache PHP Resources, static elements including CSS and JS located in your site's theme are placed in the cache folder, which increases your site speed.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-منابع-PHP-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Cache Mobile</h3>
+                            <p>
+                                By turning on Cache Mobile in the LiteSpeed Cache plugin settings, you will have two different contents for mobile and desktop cache. The recommendation is that if you do not use AMP, keep this capability off.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-موبایل-افزونه-لاسیت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Mobile User Agents List</h3>
+                            <p>
+                                The Mobile User Agents list is only available when you have turned on Cache Mobile.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-لیست-نماینگان-تلفن-همراه-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Cache Private Links</h3>
+                            <p>
+                                The behavior of Cache Private Links is very similar to Cache Login Page. The only difference is that if you are in a situation where you want to cache some of your pages that are not related to the user separately, use this section. I recommend leaving this section empty.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-لینک_های-خصوصی-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Force Cache URIs</h3>
+                            <p>
+                                The system caches all the paths you enter in it, even if you have used non-cacheable settings. If you have not made your site non-cacheable in general, you will not need to use this capability in the LiteSpeed Cache plugin settings either. Therefore, leave it empty and go to the next section.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-اجباری-URIها-افزونه-لایت-اسپید-کش-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Force Public Cache URIs</h3>
+                            <p>
+                                In the Force Public Cache URIs settings, you can cache specific pages regardless of their settings.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-اجبار-به-کش-عمومی-URIها-در-تنظیمات-لایت-اسپید-کش-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Drop Query Strings</h3>
+                            <p>
+                                By adding any query string that does not need to be cached, you can increase your site's loading speed. By default, there are some strings in its settings, and if needed, you can add or remove some.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-رشته-drop-query-در-افزونه-لایت-اسپید-کش-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                In general, the LiteSpeed Cache plugin settings for increasing site speed are responsive by default for all sites, but it is better to customize them according to your needs for better efficiency.
+                            </p>
+                            <p>
+                                After finishing the Cache section, it is better to take a general look at the other tabs of this section in the LiteSpeed Cache plugin settings as well.
+                            </p>
+                            <h3 class="split-text">TTL</h3>
+                            <p>
+                                Through this function in the LiteSpeed Cache plugin settings, you can manage the duration that content stays in your site's cache memory. The default mode is generally fine and you can trust it, but if needed, you can decrease or increase its value.
+                            </p>
+                            <h3 class="split-text">Purge</h3>
+                            <p>
+                                Through the Purge function, you can clear specific content from your site's cache memory. I recommend keeping "Purge All On Upgrade" on so that the old cache memory is cleared during updates. Also, if your host resources allow, you can increase your site's efficiency by turning on Serve Stale.
+                            </p>
+                            <h3 class="split-text">Excludes</h3>
+                            <p>
+                                This section of the LiteSpeed Cache plugin settings is for removing content you want to exclude from cache settings. There are various fields inside this section that you can fill in, but if you do not need them, it is better to leave them empty.
+                            </p>
+                            <h3 class="split-text">ESI Settings</h3>
+                            <p>
+                                With ESI settings, you can divide your site into several sections for the plugin. For example, cache one part of the site publicly or privately. When you enable it, the plugin manages your site's cache system according to your settings.
+                            </p>
+                            <h3 class="split-text">Object Cache Settings</h3>
+                            <p>
+                                By turning on Object Cache in the LiteSpeed Cache plugin settings, the server performs much faster during reloads.
+                            </p>
+                            <h3 class="split-text">Browser Cache Settings</h3>
+                            <p>
+                                By turning on Browser Cache, the plugin caches dynamic content in the user's browser; therefore, since the number of requests from the user decreases, you will see an increase in site speed.
+                            </p>
+                            <h3 class="split-text">Advanced Settings</h3>
+                            <p>
+                                The LiteSpeed Cache plugin settings in this section are intended for more professional users. For example, you can manage HTTP and HTTPS behavior so that they do not conflict with cookies.
+                            </p>
+                        </div>
+                        <div class="prose-section reveal-up" id="all-in-one-seo">
+                            <h2 class="split-text">Image Optimization</h2>
+                            <p>
+                                The LiteSpeed Cache plugin provides its users with tools for optimizing site images and pages. If you are looking for a site with high loading speed, be sure to carefully review these LiteSpeed Cache plugin settings, because they are a very valuable factor for your site's SEO.
+                            </p>
+                            <p>
+                                In this section, we address all the items in the image optimization section of the LiteSpeed plugin and examine all its features in detail.
+                            </p>
+                            <p>
+                                Whenever a user enters your site, all images and other site resources are loaded by the browser before they are displayed. For this reason, if your images are not optimized or their size is larger than needed, a lot of time will be spent downloading them.
+                            </p>
+                            <p>
+                                Fortunately, in the LiteSpeed Cache plugin settings, you can optimize all your images by optimizing them in batches or manually selecting them.
+                            </p>
+                            <p>
+                                Note that if you use image optimization in the LiteSpeed Cache plugin settings, delete the other plugins you have installed for this purpose, because host resources will be occupied and you may receive errors from the server.
+                            </p>
+                            <p>
+                                When you enter the image optimization section, the first part you encounter is the Image Optimization Summary. This section examines various metrics such as image size reduction and the total number of images on the site.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-بهینه-سازی-تصاویر-خلاصه-بهینه-سازی-تصاویر-افزونه-لایت-اسپید-کش-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                In this section of the LiteSpeed plugin settings, the following capabilities can also be mentioned.
+                            </p>
+                            <h3 class="split-text">Collect Image Data</h3>
+                            <p>
+                                After uploading a new image, the Send Optimization Request option becomes available to you. With this button, you can send images to the LiteSpeed cloud server.
+                            </p>
+                            <p>
+                                Note that this option will only be available to you when you have configured QUIC.cloud settings.
+                            </p>
+                            <h3 class="split-text">Pull Images</h3>
+                            <p>
+                                Returns the images optimized in LiteSpeed's cloud space to your site.
+                            </p>
+                            <h3 class="split-text">Clear Incomplete Data</h3>
+                            <p>
+                                Removes all incomplete image optimization processes so that image optimization does not encounter problems again.
+                            </p>
+                            <h3 class="split-text">Calculate Backup Disk Space</h3>
+                            <p>
+                                Checks the amount of available space for backup.
+                            </p>
+                            <h3 class="split-text">Delete All Backups of Original Images</h3>
+                            <p>
+                                Through this option in the LiteSpeed Cache plugin settings, all backup images will be deleted. If you need more storage space, you can use this capability. It is recommended to always save a backup file on your computer before deleting, because this action in the LiteSpeed Cache plugin settings is irreversible.
+                            </p>
+                            <h3 class="split-text">Rescan Thumbnails</h3>
+                            <p>
+                                If the new images you have uploaded to the site are not recognized by the plugin for any reason, you can use the Rescan Thumbnails capability to prepare your new images for optimization.
+                            </p>
+                            <h3 class="split-text">Optimization Tools</h3>
+                            <p>
+                                Through this capability in the LiteSpeed Cache plugin settings, you can confirm which images are shown to the user: using original files or using optimized files.
+                            </p>
+                            <h3 class="split-text">Destroy All Optimization Data</h3>
+                            <p>
+                                Through this option, you can delete all data and return the LiteSpeed Cache plugin settings related to image optimization to their default state.
+                            </p>
+                            <p>
+                                Now it is time to go to the tab next to the Image Optimization Summary and continue the WordPress cache plugin settings for increasing site speed in the image optimization settings section. There are several different functions in this section, which we will examine below.
+                            </p>
+                            <h3 class="split-text">Automatic Cron Request</h3>
+                            <p>
+                                This capability automatically transfers all optimization commands to the system via Cron. It is better to keep this section on.
+                            </p>
+                            <h3 class="split-text">Auto Pull Cron</h3>
+                            <p>
+                                The Auto Pull Cron function in the LiteSpeed Cache plugin settings depends on the previous option. It is better to turn this option on as well. You should know that after uploading each image, if this option is on, you must click on the Pull Image button.
+                            </p>
+                            <h3 class="split-text">Optimize Original Images</h3>
+                            <p>
+                                If you want to use the image optimization settings in the plugin, you must turn this option on. After turning on this capability, the plugin optimizes all JPG and PNG images and saves a backup copy of them. Turn off this capability only in cases where you do not want to leave image optimization to the plugin.
+                            </p>
+                            <h3 class="split-text">Remove Original Backups</h3>
+                            <p>
+                                As the name of this capability suggests, all original backup files are deleted. But know that after deleting the original files, you will no longer be able to restore them. It is better to turn this section off.
+                            </p>
+                            <h3 class="split-text">Lossless Optimization</h3>
+                            <p>
+                                If you do not want your images' quality to be reduced during optimization, be sure to turn on this option in the LiteSpeed Cache plugin settings.
+                            </p>
+                            <h3 class="split-text">Preserve EXIF/XMP Data</h3>
+                            <p>
+                                This capability is on by default, but because if left on, the size of optimized images increases, it is better to turn it off.
+                            </p>
+                            <h3 class="split-text">WebP Image Replacement</h3>
+                            <p>
+                                By replacing images with WebP, your site will experience at least a 30% speed increase. Obviously, you should keep this capability on unless the images you upload are WebP.
+                            </p>
+                            <h3 class="split-text">WebP Replacement Attributes</h3>
+                            <p>
+                                Manage the format of images you want to convert to WebP in this section. Simply put each format on one line and leave the rest to the plugin.
+                            </p>
+                            <h3 class="split-text">WebP for Extra srcset</h3>
+                            <p>
+                                By turning on this section in the LiteSpeed Cache plugin settings, all images that are outside the plugin's defined range for converting images to WebP will also be converted to WebP.
+                            </p>
+                            <h3 class="split-text">WordPress Image Quality Control</h3>
+                            <p>
+                                The default quality is always acceptable. But if you want to increase or decrease it, you can use this section.
+                            </p>
+                            <h3 class="split-text">Page Optimization</h3>
+                            <p>
+                                After you have completed the LiteSpeed Cache plugin settings for image optimization, it is time for the page optimization settings by this plugin. With the settings you make in this section, you can improve your site speed significantly.
+                            </p>
+                            <p>
+                                When you enter the page optimization section, the plugin offers many suggestions for increasing site speed and optimizing pages, including HTML, CSS, and JS file optimization.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-بهینه-سازی-برگه-افزونه-لایت-اسپید-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                Below we will examine all the tabs available in this section one by one.
+                            </p>
+                            <h3 class="split-text">CSS Settings</h3>
+                            <p>
+                                CSS Minify: By turning on CSS Minify, all extra elements in the CSS code are removed, such as spaces and other items. It is better to turn this option on.
+                            </p>
+                            <p>
+                                CSS Combine: By turning on this capability in the LiteSpeed Cache plugin settings, all CSS commands are merged together to increase your site's loading speed. The recommendation is that, due to the heavy use of site resources, it is better to turn this off.
+                            </p>
+                            <p>
+                                Generate UCSS: The Generate UCSS capability is directly related to the previous item. So if you have turned off the previous option, keep this option off as well.
+                            </p>
+                            <p>
+                                UCSS Inline: The UCSS Inline capability in the LiteSpeed Cache plugin settings reduces the loading of additional CSS files. This capability is related to CSS Combine. If you want to turn on this capability, you must also turn on the asynchronous CSS loading capability that we will discuss below. However, the recommendation is to keep it off.
+                            </p>
+                            <p>
+                                CSS Combine External and Inline: Turn this on only when you have also turned on CSS Combine; otherwise, it is better to leave it off.
+                            </p>
+                            <p>
+                                Asynchronous CSS Loading: By turning on this capability, CSS and HTML files are loaded simultaneously. It is better to turn this option off.
+                            </p>
+                            <p>
+                                CCSS Per URL: CCSS Per URL in the LiteSpeed Cache plugin settings processes CSS files separately in each post type. It is better to turn this off and let CSS files be processed separately for each page.
+                            </p>
+                            <p>
+                                Inline CSS Async Lib: By turning on this option, prevent the loading and processing of asynchronous CSS. It is better to keep this option on.
+                            </p>
+                            <p>
+                                Font Display Optimization: This item in the LiteSpeed Cache plugin settings is used in situations where users first see the default font when entering the site and then your selected font is loaded. Due to the high possibility of conflict, it is better to leave this option on the default setting.
+                            </p>
+                            <h3 class="split-text">JS Settings</h3>
+                            <p>
+                                JS Minify: This option removes unnecessary scripts by optimizing JS files. It is better to turn this option on.
+                            </p>
+                            <p>
+                                JS Combine: By turning on this option in the LiteSpeed Cache plugin settings, all JS files are combined and turned into a single file. It is better not to turn this option on.
+                            </p>
+                            <p>
+                                JS Combine External and Inline: This capability works exactly like CSS Combine External and Inline. Turn it on only when you have also turned on the previous option.
+                            </p>
+                            <p>
+                                Delayed JS Loading: Before you want to change the LiteSpeed Cache plugin settings in this section, you need to test all conditions once, because it may behave differently on each site. If you select "Deferred," the plugin loads JS files after HTML files. But by selecting the "Delayed" option, the plugin waits to load JS files after user activity.
+                            </p>
+                            <h3 class="split-text">HTML Settings</h3>
+                            <p>
+                                HTML Minify: By turning on HTML Minify in the LiteSpeed Cache plugin settings, unnecessary files in HTML code are removed. It is better to turn this option on.
+                            </p>
+                            <p>
+                                DNS Prefetch: If you use DNS, you have surely noticed that when you want to enter a site, you have to wait a little longer for the site to be fetched. By entering links in this section, this process is reduced significantly.
+                            </p>
+                            <p>
+                                DNS Prefetch Control: If you have entered links in the previous section, by turning on this option, the plugin automatically applies this behavior to all links, including all post types, CSS files, JavaScript, and images. It is better to turn this option on.
+                            </p>
+                            <p>
+                                HTML Lazy Load Selector: By entering each item on one line, you can customize lazy loading in the class or ID of HTML files.
+                            </p>
+                            <p>
+                                Remove Query Strings: Because turning on this option does not make a particular change in the LiteSpeed Cache plugin settings or site speed, it is better to turn it off.
+                            </p>
+                            <p>
+                                Asynchronous Google Fonts Loading: By turning on this option, Google Fonts are loaded. Since all these fonts exist by default in most browsers, it is better not to harm your site's loading speed by turning it off.
+                            </p>
+                            <p>
+                                Remove Google Fonts: If you use fonts other than Google Fonts, be sure to turn on this option.
+                            </p>
+                            <p>
+                                Remove WordPress Emoji: By turning on this option in the LiteSpeed Cache plugin settings, all WordPress emojis are removed and only the default items remain. If you do not use emojis, turn this option on.
+                            </p>
+                            <p>
+                                Remove Noscript Tags: If you think some of your site's users use old browsers, turn on this option; otherwise, leave it off.
+                            </p>
+                            <h3 class="split-text">Media Settings</h3>
+                            <p>
+                                Preload Featured Image: By turning on this option, the featured image will be loaded before anything else.
+                            </p>
+                            <p>
+                                Image Lazy Loading: Image lazy loading is one of the most important tasks in SEO and SEO service pricing. By turning on image lazy loading, images are loaded only when they need to be seen, and this factor is very influential on your site speed.
+                            </p>
+                            <p>
+                                Basic Image Placeholder: When you select image lazy loading in the LiteSpeed Cache plugin settings, a default image is shown to the user until the image loads. You can customize this image through this section.
+                            </p>
+                            <p>
+                                Responsive Placeholder: By turning on this capability, image dimensions are synchronized with the user's image dimensions. Therefore, it is important to be sure to turn on the Responsive Placeholder.
+                            </p>
+                            <p>
+                                Responsive Placeholder SVG: In this section, the plugin automatically converts the image you want to use for lazy loading into SVG.
+                            </p>
+                            <p>
+                                Responsive Placeholder Color: The default color for lazy loading in the plugin will be suitable for most users, but if you want, you can change it from this section.
+                            </p>
+                            <p>
+                                LQIP Cloud Generator: By turning on this option in the LiteSpeed Cache plugin settings, image lazy loading works in such a way that images are initially blurry and without quality, and then when the user sees them, their quality is corrected.
+                            </p>
+                            <p>
+                                LQIP Quality: LQIP Quality is completely related to the previous item. With numbers between 1 and 20, you can increase or decrease image quality. The larger the number, the better the quality, and of course, the lower the site's loading speed.
+                            </p>
+                            <p>
+                                LQIP Minimum Dimension: LQIP only displays images that match the dimensions you have entered. Larger or smaller images will not be loaded.
+                            </p>
+                            <p>
+                                Generate LQIP In Background: By turning on this option, LQIP images are loaded in the background. Turning it off increases site speed.
+                            </p>
+                            <p>
+                                Iframe Lazy Loading: For iframe or frame lazy loading, it is better to turn on this option in the LiteSpeed Cache plugin settings.
+                            </p>
+                            <p>
+                                Add Missing Sizes: Help the LiteSpeed plugin by entering image lengths and widths so that images are automatically optimized for those dimensions.
+                            </p>
+                            <p>
+                                Media Excludes: This section of the LiteSpeed Cache plugin settings is used for images you do not want to be loaded with lazy loading, such as a logo and other important images that can affect user experience. Because it is important that some images are loaded before other elements.
+                            </p>
+                            <h3 class="split-text">Localization</h3>
+                            <p>
+                                Gravatar Cache: By turning on this capability in the LiteSpeed Cache plugin settings, you allow the system to store Gravatar images in the user's system so that these images are not loaded every time.
+                            </p>
+                            <p>
+                                Gravatar Cache Cron: If you have turned on the previous item, you must also turn this item on.
+                            </p>
+                            <p>
+                                Gravatar Cache TTL: For this item, it is better not to change it and to trust the default setting.
+                            </p>
+                            <h3 class="split-text">Tuning</h3>
+                            <p>
+                                If you want to hide an element of your site from the plugin's view, you must enter them in this section. Each element includes a specific link, a CSS file, or anything else.
+                            </p>
+                            <p>
+                                Normally, you do not need to worry about anything in this section, but if after the LiteSpeed Cache plugin settings, a part of your site does not load well, you can enter it here so that it does not encounter a problem with normal loading.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/تراز-تنظیمات-در-افزونه-لایت-اسپید-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                After changing the LiteSpeed Cache plugin settings, do not forget to save the changes.
+                            </p>
+                            <h3 class="split-text">Database</h3>
+                            <p>
+                                In the LiteSpeed Cache plugin settings, there is a section called Database. With the functions in this section, you can optimize the WordPress database to increase your site speed.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بهینه-سازی-پایگاه-داده-کش-اسپید-لایت-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                Working with this section is very simple. Just click on any part of the database you want to optimize so that the plugin does it for you, or simply click on Clean All and receive a clean and fast database.
+                            </p>
+                            <p>
+                                To optimize the database, you can also customize the LiteSpeed Cache plugin settings. Go to the adjacent tab, namely Database Optimization Settings, and review the settings.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/تنظیمات-افزونه-لایت-اسپید-کش-تنظیمات-بهینه-سازی-پایگاه-داده-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Crawler</h3>
+                            <p>
+                                In the LiteSpeed Cache plugin settings, there is a section called Crawler that, with the crawl capability, identifies expired pages and replaces them with new pages.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/خزنده-کش-لایت-اسپید-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                This option is disabled by default in most hosting environments, and you need to contact your hosting service to enable it. Keep in mind that if your host resources are limited, enabling the LiteSpeed cache crawler may cause problems for your site.
+                            </p>
+                            <h3 class="split-text">Toolbox</h3>
+                            <p>
+                                In the LiteSpeed Cache plugin settings, the Toolbox also gives users a series of additional capabilities, including more settings for site cache, editing the htaccess file, and many other features.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/جعبه-ابزار-کش-لایت-اسپید-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Conclusion</h3>
+                            <p>
+                                Caching site pages is one of the most important tasks that every site owner must do to improve their site's performance. If you follow the LiteSpeed Cache plugin settings correctly and according to what is stated in this article, you will see an increase in your site speed.
+                            </p>
+                            <p>
+                                If your hosting service is LiteSpeed, the best cache plugin is undoubtedly the LiteSpeed Cache plugin, which makes you need no other plugin.
+                            </p>
+                            <p>
+                                In this article, we covered all the settings you need to increase your site speed and examined them one by one. And finally, if you have any questions or opinions, share them with us in the comments section.
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">If You Found This Article Helpful</span>
+                        <h2 class="section-title split-title">Read More</h2>
+                        <p class="section-desc">Choosing a plugin is only one part of SEO. In these articles, we have gone to other topics that help your site be seen and evaluated better.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="litespeed-cache-setting"></comments-section>
+        </main>
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script src="/assets/src/components/blurup.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>

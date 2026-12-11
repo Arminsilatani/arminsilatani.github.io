@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/ar/blog/litespeed-cache-setting/" />
+        <meta property="og:locale" content="ar_AR" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/litespeedcachesetting/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/litespeedcachesetting/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/ar/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/litespeed-cache-setting/" />
+
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+    <body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+
+<main class="has-footer-gap">
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">إعدادات إضافة LiteSpeed Cache</span>
+                            <span class="h1_sub reveal-up">دليل شامل لضبط إعدادات إضافة LiteSpeed Cache خطوة بخطوة لتحسين سرعة موقع ووردبريس</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+            <section class="article-meta-section">
+                <div class="container-1300">
+                    <div class="article-meta-bar reveal-up">
+                        <div class="meta-author-group">
+                            <div class="author-avatar-wrap">
+                                <img src="/assets/images/favicon.svg" alt="آرمین سیلا‌طانی" data-blurup="true" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="author-details">
+                                <span class="eyebrow">نویسنده</span>
+                                <strong class="author-name">آرمین سیلا‌طانی</strong>
+                            </div>
+                        </div>
+
+                        <div class="meta-telemetry-grid">
+                            <div class="telemetry-item">
+                                <span class="eyebrow">تاریخ انتشار</span>
+                                <time datetime="YYYY-MM-DD">تاریخ انتشار</time>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">زمان مطالعه</span>
+                                <span>X دقیقه</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">دسته‌بندی</span>
+                                <span>دستهٔ جدید</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="litespeed-cache-setting"
+                             data-category-ids="1,3">
+
+                        <div class="prose-section reveal-up" id="introduction">
+                            <p>
+                                تُعد سرعة موقع ووردبريس، من خلال <strong>إعدادات إضافة LiteSpeed Cache</strong>، أهم عامل يقوم به أي متخصص SEO لموقعه. ومن المؤكد أنك تعلم أنه كلما انخفضت سرعة الموقع، زاد احتمال ارتفاع معدل الارتداد (Bounce Rate)، وبالتالي مع تراجع الترتيب في نتائج محركات البحث (SERP) ستصل كمية أقل من الزيارات إلى موقعك.
+                            </p>
+                            <p>
+                                من خلال اختيار الأداة المناسبة والإعدادات الصحيحة، سيتحسن أداء موقعك بشكل ملحوظ. ولهذا السبب سنتناول في هذا المقال إعدادات إضافة LiteSpeed Cache لتحسين سرعة الموقع، وبالتالي تحسين نتائج SEO لموقعك.
+                            </p>
+                            <p>
+                                قبل نشر هذا المقال، قمنا بتشغيل إضافة LiteSpeed Cache على 3 مواقع مختلفة، ودرسنا إعداداتها المتنوعة للعثور على أفضل إعدادات إضافة LiteSpeed Cache لتحسين سرعة الموقع.
+                            </p>
+                            <p>
+                                قبل البدء في شرح إعدادات إضافة LiteSpeed Cache، من الأفضل أن نتعرف أكثر على هذه الإضافة.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="what-is-seo-plugin">
+                            <h2 class="split-text">ما هو LiteSpeed Cache؟</h2>
+                            <p>
+                                LiteSpeed هو خادم ويب (Web Server) قوي لزيادة كفاءة وسرعة الموقع، وبفضل بنيته الخاصة لديه القدرة على إدارة عدد أكبر من الزيارات بمعالجة أقل بكثير، وهو ما يؤدي في حد ذاته إلى زيادة سرعة الموقع. كما يمكن لهذه الإضافة العاملة على تسريع الموقع أن تعمل مع عدة لوحات استضافة (Panel Host) من بينها DirectAdmin وWHM وPlesk.
+                            </p>
+                            <p>
+                                أنواع خوادم الويب LiteSpeed
+                            </p>
+                            <p>
+                                LiteSpeed Enterprise: هذه النسخة مناسبة للاستضافات المشتركة التي تستضيف عدة مواقع. تقوم هذه النسخة من خلال اكتشاف ملف htaccess بضبط الخادم بحيث لا يحتاج إلى إعادة تشغيل.
+                            </p>
+                            <p>
+                                OpenLiteSpeed: النسخة مفتوحة المصدر (Open Source) تمتلك جميع إمكانيات النسخة السابقة، باستثناء أنها تعيد تحميل الخادم في كل مرة يتغير فيها ملف htaccess. ولهذا السبب فإن هذه النسخة تُستخدم فقط في حالات خاصة.
+                            </p>
+                            <p>
+                                إضافة LiteSpeed Cache هي منتج من شركة LiteSpeed Technologies، وتتولى مهمة تحسين المحتوى الديناميكي (Dynamic) في صفحات الموقع. وتمتلك هذه الإضافة قدرات متقدمة لتحسين وإدارة التخزين المؤقت للموقع. وقد قدمت LiteSpeed إضافات متنوعة لمنصات مختلفة من بينها ووردبريس (WordPress).
+                            </p>
+                            <p>
+                                تقوم إضافة LiteSpeed Cache في ووردبريس بحفظ نسخة من صفحات موقعك حتى يستخدمها الزوار عند الدخول إلى موقعك، ونتيجة لذلك تذهب طلبات أقل إلى الخادم وتزداد سرعة تحميل موقعك.
+                            </p>
+                            <p>
+                                يجب أن تعلم أن هذه الميزة تعمل فقط على الخوادم المدعومة من LiteSpeed نفسها، أما الميزات الأخرى لهذه الإضافة، بما في ذلك تحسين الصور وCDN وتحسين ملفات CSS وJS، فهي متاحة على جميع خوادم الويب.
+                            </p>
+                            <p>
+                                قبل المتابعة، من الأفضل أن نلقي نظرة على سرعة الموقع قبل وبعد تثبيت إعدادات إضافة LiteSpeed Cache ونرى الفروق.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/سرعت-سایت-قبل-از-نصب-افزونه-لایت-اسپید-کش.webp"
+        alt="سرعة الموقع قبل تثبيت إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                بعد تثبيت هذه الإضافة وتطبيق إعدادات إضافة LiteSpeed Cache على نسختي سطح المكتب والجوال، نلاحظ موقعاً أسرع بكثير.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/سرعت-سایت-بعد-از-نصب-افزونه-لایت-اسپید-کش.webp"
+        alt="سرعة الموقع بعد تثبيت إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                        </div>
+
+                        <div class="prose-section reveal-up" id="why-seo-plugin">
+                            <h2 class="split-text">تحسين سرعة الموقع باستخدام إضافة LiteSpeed Cache</h2>
+                            <p>
+                                رغم أنه يمكنك تشغيل إضافة LiteSpeed Cache على أي موقع وأي خادم، يجب أن تعلم أن أداء هذه الإضافة قد يختلف باختلاف خادمك.
+                            </p>
+                            <p>
+                                ولهذا السبب قمنا بدراسة أداء هذه الإضافة على ثلاثة خوادم ويب مختلفة: خوادم Apache وخوادم Nginx وخوادم LiteSpeed نفسها. وكما كان متوقعاً، كان أفضل أداء لهذه الإضافة مع خوادمها الخاصة، أي LiteSpeed.
+                            </p>
+                            <h3 class="split-text">تعليم تثبيت إضافة LiteSpeed Cache</h3>
+                            <p>
+                                لحسن الحظ، يمكنك بسهولة العثور على هذه الإضافة في قسم إضافة إضافات ووردبريس والبدء في تثبيتها.
+                            </p>
+                            <p>
+                                للقيام بذلك، اتبع الخطوات التالية.
+                            </p>
+                            <p>
+                                ادخل إلى لوحة تحكم ووردبريس، ومن القائمة الجانبية انقر على "إضافات" ثم "أضف جديد". في قسم البحث عن الإضافة أدخل عبارة LiteSpeed Cache وابحث. ثم قم بتثبيت هذه الإضافة وتفعيلها.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/آموزش-نصب-افزونه-لیت-اسپید-کش.webp"
+        alt="تعليم تثبيت إضافة LiteSpeed Cache في ووردبريس"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                بعد التثبيت، يحين دور إعدادات إضافة LiteSpeed Cache، وهو ما سنشرحه لك بالكامل في ما يلي.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="best-plugins">
+                            <h2 class="split-text">تعليم إعدادات إضافة LiteSpeed Cache</h2>
+                            <p>
+                                لكي يكون هذا المقال على أفضل وجه، قمت بتطبيق إعدادات إضافة LiteSpeed Cache على ثلاثة مواقع مختلفة، وهي على الترتيب: مدونة بسيطة، وموقع خدمات تصميم مواقع متاجر إلكترونية، وموقع تصميم مواقع متنوعة، وجميعها كانت تستخدم استضافة مشتركة (Host).
+                            </p>
+                            <p>
+                                ملاحظة: بعد تغيير إعدادات إضافة LiteSpeed Cache، عندما تريد تقييم سرعة موقعك بأدوات مثل GTmetrix، لا تكتفِ بفحص سرعة الموقع مرة واحدة، لأن هذه التغييرات قد لا تكون قد طُبقت على موقعك في تلك اللحظة. قبل فحص سرعة الموقع، احرص على مسح التخزين المؤقت لموقعك مرة واحدة، ثم قم بالفحص.
+                            </p>
+                            <p>
+                                في تعليم إعدادات إضافة LiteSpeed Cache، درسنا جميع الأقسام جزءاً بجزء حتى تتمكن، بحسب كل ظرف لديك، من تجربة أفضل أداء لموقعك.
+                            </p>
+                            <h3 class="split-text">الإعدادات الأولية لإضافة LiteSpeed Cache</h3>
+                            <p>
+                                قبل أن تدخل في مراحل إعدادات إضافة LiteSpeed Cache، من الأفضل أن نلاحظ نتائج هذه الإعدادات.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/عملکردن-لایت-اسپید-کش-در-سرور-های-انجین-ایکس.webp"
+        alt="أداء إضافة LiteSpeed Cache على خوادم Nginx"
+        loading="lazy"
+        decoding="async"
+    />
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/عملکردن-لایت-اسپید-کش-در-سرور-های-آپاچی.webp"
+        alt="أداء إضافة LiteSpeed Cache على خوادم Apache"
+        loading="lazy"
+        decoding="async"
+    />
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/عملکردن-لایت-اسپید-کش-در-سرور-های-لایت-اسپید.webp"
+        alt="أداء إضافة LiteSpeed Cache على خوادم LiteSpeed"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                في الرسم البياني أعلاه تلاحظ أنه بعد تثبيت إعدادات إضافة LiteSpeed Cache وتطبيقها تمكنا من تحسين أداء الموقع. ولهذا تحتاج إلى التعرف على جميع الأقسام المهمة لهذه الإضافة، ثم لمتابعة هذا المقال حتى النهاية للحصول على أفضل إعدادات إضافة LiteSpeed Cache. في الخطوة الأولى من إعدادات إضافة LiteSpeed Cache، ندرس القسم العام.
+                            </p>
+                            <p>
+                                أول شيء تراه في هذا القسم هو التحديث التلقائي، وكما يوحي اسمه، إذا فعّلته فمن الآن فصاعداً ستقوم الإضافة بتحديث نفسها تلقائياً. (نظراً لأن التحديث التلقائي قد يتعارض مع إضافات أخرى أثناء التحديث ويخرج الموقع مؤقتاً عن الخدمة، أوصي بعدم استخدام هذه الميزة في أي إضافة على الإطلاق.)
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/تنظیمات-عمومی-ارتقا-خودکار-افزونه-لایت-اسپیدکش.webp"
+        alt="إعداد التحديث التلقائي في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                في القسم التالي يوجد مربع لإدخال مفتاح النطاق. إذا كنت ترغب في استخدام خدمة CDN من QUIC.cloud، فانقر ببساطة على زر طلب مفتاح النطاق.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-کلید-دامنه-تنظیمات-افزونه-لایت-اسپید-کش.webp"
+        alt="مفتاح النطاق في القسم العام لإعدادات إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                إذا كنت لا تريد استخدام CDN، فتجاوز هذا القسم من إعدادات إضافة LiteSpeed Cache. وبمتابعة القسم العام نصل إلى وضع الضيف.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-حالت-مهمان-افزونه-لایت-اسپید-کش.webp"
+        alt="وضع الضيف في القسم العام لإضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                وضع الضيف في إعدادات إضافة LiteSpeed Cache مصمم للزوار الذين يدخلون موقعك لأول مرة. عندما تفعّل وضع الضيف، لا يضيع الخادم وقتاً في استلام المعلومات من المستخدم، بل يعرض له صفحة افتراضية. وهذا العامل نفسه يجعل تحميل الصفحة أسرع.
+                            </p>
+                            <p>
+                                عندما يحتاج المستخدمون إلى صفحات موقعك المخزنة مؤقتاً، يستعين الخادم بـ Ajax لتوفير الصفحات التي يحتاجها المستخدم. لتفعيل وضع الضيف يمكنك ببساطة تفعيله.
+                            </p>
+                            <p>
+                                لتحسين وضع الضيف، استعن بتحسين الضيف.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-بهینه-سازی-مهمان-افزونه-لایت-اسپید-کش.webp"
+        alt="تحسين الضيف في القسم العام لإضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                عندما تفعّل تحسين الضيف في إعدادات إضافة LiteSpeed Cache، فإن الخادم، بالإضافة إلى عرض الصفحة المخزنة مؤقتاً للمستخدم، سيحسّن الصفحة والصور أيضاً حتى لو كنت قد أوقفت هذه الميزة.
+                            </p>
+                            <p>
+                                في القسم التالي نصل إلى Server IP، حيث يجب عليك إدخال عنوان IP لموقعك حتى تأخذ زواحف محركات البحث النسخة الأصلية لموقعك من خادمك.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-SERVER-IP-افزونه-لایت-اسپید.webp"
+        alt="عنوان IP للخادم في القسم العام لإضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                لمعرفة عنوان IP لموقعك، يمكنك الاستعانة بالشركة التي تقدم لك خدمات الاستضافة.
+                            </p>
+                            <p>
+                                وفي الجزء الأخير من القسم العام في إعدادات إضافة LiteSpeed Cache نصل إلى الإشعارات، وبتفعيل هذا الخيار يمكنك معرفة آخر معلومات الإضافة.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-آگاه-سازی-افزونه-لایت-اسپید-کش.webp"
+        alt="الإشعارات في القسم العام لإضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                قبل مغادرة هذا القسم والانتقال إلى القسم التالي، لا تنسَ حفظ تغييراتك.
+                            </p>
+                            <h3 class="split-text">إعدادات التحكم في التخزين المؤقت</h3>
+                            <p>
+                                يتضمن قسم إعدادات التحكم في التخزين المؤقت في إعدادات إضافة LiteSpeed Cache العناصر المتعلقة بخوادم LiteSpeed وQUIC.cloud. يمكنك تطبيق إعدادات مختلفة في هذا القسم لتلاحظ زيادة في سرعة موقعك.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="yoast-seo">
+                            <h2 class="split-text">تفعيل التخزين المؤقت</h2>
+                            <p>
+                                اجعل ميزة تفعيل التخزين المؤقت في وضع التشغيل دائماً حتى يتم التخزين المؤقت لموقعك تلقائياً. ورغم أن إيقاف هذا القسم لن يؤثر على تحميل موقعك، فإنه سيؤدي فقط إلى مسح صفحات موقعك المخزنة مؤقتاً. أوصي بإبقاء هذا القسم على الوضع الافتراضي حتى تزداد سرعة موقعك.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-فعالسازی-کش-افزونه-لایت-اسپید-کش.webp"
+        alt="تفعيل التخزين المؤقت في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">تخزين المستخدمين المسجلين مؤقتاً</h3>
+                            <p>
+                                تخزين المستخدمين المسجلين مؤقتاً، كما هو واضح من اسمه، يُستخدم للمستخدمين الذين سجلوا الدخول إلى موقعك. بتفعيل هذه الميزة ت огранич موارد خادمك. لذلك يُنصح بتعطيل تخزين المستخدمين المسجلين مؤقتاً، إلا في الحالات التي يحتوي فيها موقعك على نظام عضوية ولديه عدد كبير من الأعضاء المسجلين.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-کاربران-وارد-شده-افزونه-لایت-اسپید-کش.webp"
+        alt="تخزين المستخدمين المسجلين مؤقتاً في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">تخزين المعلقين مؤقتاً</h3>
+                            <p>
+                                نتيجة إجراء التغييرات في هذا القسم تتعلق بإعدادات قسم التعليقات في موقعك. إذا كان كل من تخزين المعلقين مؤقتاً ونظام إدارة التخزين المؤقت مفعلاً، فلن يتمكن المستخدمون من رؤية تعليقاتهم فوراً. لذلك إذا كنت تريد أن يتمكن المستخدمون من رؤية التعليقات التي تركوها في الوقت نفسه، فمن الأفضل تعطيل تخزين المعلقين مؤقتاً.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-نظر-دهندگان-افزونه-لایت-اسپید-کش.webp"
+        alt="تخزين المعلقين مؤقتاً في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">تخزين REST API مؤقتاً</h3>
+                            <p>
+                                تُستخدم هذه الميزة لإدارة REST API في ووردبريس. وREST API في ووردبريس مخصص لتطبيقات الويب التي تستمد قوتها من ووردبريس، أو القوالب والإضافات ومحرر الكتل. من الأفضل إبقاء تخزين REST API مؤقتاً في وضع التشغيل.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-REST-API-افزونه-لایت-اسپید-کش.webp"
+        alt="تخزين REST API مؤقتاً في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">تخزين صفحة تسجيل الدخول مؤقتاً</h3>
+                            <p>
+                                تخزين صفحة تسجيل الدخول مؤقتاً، كما هو واضح من اسمه، يُستخدم لإدارة التخزين المؤقت لصفحات تسجيل الدخول إلى الموقع. من الأفضل إبقاء تخزين صفحة تسجيل الدخول مؤقتاً مفعلاً حتى تزداد سرعة تحميل موقعك.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-صفحه-ورود-افزونه-لایت-اسپید-کش.webp"
+        alt="تخزين صفحة تسجيل الدخول مؤقتاً في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">تخزين favicon.ico مؤقتاً</h3>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-favico.ico-افزونه-لایت-اسپید-کش.webp"
+        alt="تخزين favicon.ico مؤقتاً في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                قسم تخزين favicon.ico مؤقتاً في إضافة LiteSpeed Cache
+                            </p>
+                            <h3 class="split-text">تخزين موارد PHP مؤقتاً</h3>
+                            <p>
+                                بتفعيل تخزين موارد PHP مؤقتاً، يتم إدخال العناصر الثابتة، بما في ذلك CSS وJS الموجودة في قالب موقعك، إلى مجلد التخزين المؤقت، وهذا العامل يؤدي إلى زيادة سرعة موقعك.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-منابع-PHP-افزونه-لایت-اسپید-کش.webp"
+        alt="تخزين موارد PHP مؤقتاً في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">تخزين الجوال مؤقتاً</h3>
+                            <p>
+                                بتفعيل تخزين الجوال مؤقتاً في إعدادات إضافة LiteSpeed Cache، ستحصل على محتويين مختلفين للتخزين المؤقت للجوال وسطح المكتب. والتوصية هي أنه إذا كنت لا تستخدم AMP، فاترك هذه الميزة معطلة.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-موبایل-افزونه-لاسیت-اسپید-کش.webp"
+        alt="تخزين الجوال مؤقتاً في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">قائمة وكلاء الجوال</h3>
+                            <p>
+                                قائمة وكلاء الجوال متاحة فقط عندما تكون قد فعّلت تخزين الجوال مؤقتاً.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-لیست-نماینگان-تلفن-همراه-افزونه-لایت-اسپید-کش.webp"
+        alt="قائمة وكلاء الجوال في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">تخزين الروابط الخاصة مؤقتاً</h3>
+                            <p>
+                                أداء تخزين الروابط الخاصة مؤقتاً شبيه جداً بتخزين صفحة تسجيل الدخول مؤقتاً. والفارق الوحيد هو أنك إذا كنت في ظرف تريد فيه تخزين بعض صفحاتك التي لا تتعلق بالمستخدم بشكل منفصل، فاستخدم هذا القسم. أوصي بترك هذا القسم فارغاً.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-لینک_های-خصوصی-افزونه-لایت-اسپید-کش.webp"
+        alt="تخزين الروابط الخاصة مؤقتاً في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">التخزين الإجباري لعناوين URI</h3>
+                            <p>
+                                يقوم النظام بتخزين جميع المسارات التي تدخلها مؤقتاً حتى لو كنت قد استخدمت إعدادات غير قابلة للتخزين المؤقت. وإذا لم تجعل موقعك غير قابل للتخزين المؤقت بشكل عام، فلن تحتاج إلى استخدام هذه الميزة في إعدادات إضافة LiteSpeed Cache أيضاً. لذلك اتركها فارغة وانتقل إلى القسم التالي.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-اجباری-URIها-افزونه-لایت-اسپید-کش-1536x768.webp"
+        alt="التخزين الإجباري لعناوين URI في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">الإجبار على التخزين العام لعناوين URI</h3>
+                            <p>
+                                في إعدادات الإجبار على التخزين العام لعناوين URI، يمكنك تخزين صفحات معينة مؤقتاً بغض النظر عن إعداداتها.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-اجبار-به-کش-عمومی-URIها-در-تنظیمات-لایت-اسپید-کش-1536x768.webp"
+        alt="الإجبار على التخزين العام لعناوين URI في إعدادات LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">سلسلة Drop Query</h3>
+                            <p>
+                                بإضافة أي سلسلة استعلام (Query) لا تحتاج إلى تخزينها مؤقتاً، يمكنك زيادة سرعة تحميل موقعك. في الوضع الافتراضي توجد بعض السلاسل في إعداداته، وإذا احتجت يمكنك إضافة بعضها أو تقليلها.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-رشته-drop-query-در-افزونه-لایت-اسپید-کش-1536x768.webp"
+        alt="سلسلة Drop Query في قسم التخزين المؤقت لإضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                بشكل عام، إعدادات إضافة LiteSpeed Cache الافتراضية لتحسين سرعة الموقع مناسبة لجميع المواقع، لكن من الأفضل تخصيصها حسب احتياجاتك للحصول على أداء أفضل.
+                            </p>
+                            <p>
+                                بعد الانتهاء من قسم التخزين المؤقت، من الأفضل إلقاء نظرة عامة على علامات التبويب الأخرى في هذا القسم من إعدادات إضافة LiteSpeed Cache.
+                            </p>
+                            <h3 class="split-text">TTL</h3>
+                            <p>
+                                من خلال هذه الوظيفة في إعدادات إضافة LiteSpeed Cache، يمكنك إدارة المدة التي يبقى فيها المحتوى في ذاكرة التخزين المؤقت لموقعك. الوضع الافتراضي لا مشكلة فيه بشكل عام ويمكنك الوثوق به، لكن إذا لزم الأمر يمكنك زيادة قيمته أو تقليلها.
+                            </p>
+                            <h3 class="split-text">التنظيف</h3>
+                            <p>
+                                من خلال وظيفة التنظيف يمكنك مسح محتوى معين من ذاكرة التخزين المؤقت لموقعك. أوصي بإبقاء "مسح الكل عند الترقية" مفعلاً حتى يتم مسح ذاكرة التخزين المؤقت القديمة عند التحديث. أيضاً، إذا كانت موارد استضافتك تسمح، يمكنك زيادة كفاءة موقعك بتفعيل Serve Stale.
+                            </p>
+                            <h3 class="split-text">الاستثناءات</h3>
+                            <p>
+                                هذا القسم من إعدادات إضافة LiteSpeed Cache مخصص لحذف المحتويات التي تريد استبعادها من إعدادات التخزين المؤقت. توجد حقول مختلفة داخل هذا القسم يمكنك ملؤها، لكن إذا لم تكن بحاجة إليها فمن الأفضل تركها فارغة.
+                            </p>
+                            <h3 class="split-text">إعدادات ESI</h3>
+                            <p>
+                                باستخدام إعدادات ESI يمكنك تقسيم موقعك إلى عدة أجزاء للإضافة. مثلاً، أن يتم تخزين جزء من الموقع مؤقتاً بشكل عام أو خاص. عند تفعيله، تدير الإضافة نظام التخزين المؤقت لموقعك حسب إعداداتك.
+                            </p>
+                            <h3 class="split-text">إعدادات تخزين الكائنات (Object Cache)</h3>
+                            <p>
+                                بتفعيل تخزين الكائنات مؤقتاً في إعدادات إضافة LiteSpeed Cache، يعمل الخادم بشكل أسرع بكثير عند إعادة التحميل.
+                            </p>
+                            <h3 class="split-text">إعدادات تخزين المتصفح (Browser Cache)</h3>
+                            <p>
+                                بتفعيل تخزين المتصفح مؤقتاً، تقوم الإضافة بتخزين المحتوى الديناميكي في متصفح المستخدم. ولهذا، ولأن عدد الطلبات من جانب المستخدم ينخفض، ستلاحظ زيادة في سرعة موقعك.
+                            </p>
+                            <h3 class="split-text">الإعدادات المتقدمة</h3>
+                            <p>
+                                إعدادات إضافة LiteSpeed Cache في هذا القسم مخصصة للمستخدمين الأكثر احترافاً. على سبيل المثال، يمكنك إدارة أداء HTTP وHTTPS حتى لا يتعارضا مع ملفات تعريف الارتباط (Cookies).
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="all-in-one-seo">
+                            <h2 class="split-text">تحسين الصور</h2>
+                            <p>
+                                توفر إضافة LiteSpeed Cache أدوات لتحسين الصور وصفحات الموقع لمستخدميها. إذا كنت تبحث عن موقع بسرعة تحميل عالية، فاحرص على مراجعة إعدادات إضافة LiteSpeed Cache هذه بعناية، لأنها عامل قيم جداً لسيو موقعك.
+                            </p>
+                            <p>
+                                في هذا القسم نتناول جميع العناصر الموجودة في قسم تحسين الصور في إضافة LiteSpeed Cache ونستعرض كل إمكانياته جزءاً بجزء.
+                            </p>
+                            <p>
+                                كلما دخل مستخدم إلى موقعك، يتم تحميل جميع الصور والموارد الأخرى للموقع بواسطة المتصفح قبل عرضها. ولهذا، إذا لم تكن صورك محسّنة أو كانت أحجامها أكبر من اللازم، فسيُستغرق وقت طويل في تنزيلها.
+                            </p>
+                            <p>
+                                لحسن الحظ، في إعدادات إضافة LiteSpeed Cache يمكنك تحسين جميع صورك دفعة واحدة أو يدوياً.
+                            </p>
+                            <p>
+                                انتبه إلى أنه إذا كنت تستخدم تحسين الصور في إعدادات إضافة LiteSpeed Cache، فاحذف الإضافات الأخرى التي قمت بتثبيتها لهذا الغرض. لأن موارد الاستضافة ستنشغل وقد تتلقى خطأً من الخادم.
+                            </p>
+                            <p>
+                                عند دخولك إلى قسم تحسين الصور، أول قسم تصادفه هو ملخص تحسين الصور. يدرس هذا القسم معايير متنوعة مثل تقليل حجم الصورة وإجمالي عدد الصور داخل الموقع.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-بهینه-سازی-تصاویر-خلاصه-بهینه-سازی-تصاویر-افزونه-لایت-اسپید-کش-1536x768.webp"
+        alt="ملخص تحسين الصور في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                في هذا القسم من إضافة LiteSpeed Cache يمكن الإشارة إلى هذه الإمكانيات أيضاً.
+                            </p>
+                            <h3 class="split-text">جمع بيانات الصور</h3>
+                            <p>
+                                بعد تحميل صورة جديدة، يظهر لك طلب تحسين. بهذا الزر يمكنك إرسال الصور إلى سحابة LiteSpeed.
+                            </p>
+                            <p>
+                                انتبه إلى أن هذه الميزة متاحة لك فقط عندما تكون قد قمت بإعداد QUIC.cloud.
+                            </p>
+                            <h3 class="split-text">سحب الصور (Pull Images)</h3>
+                            <p>
+                                يعيد الصور التي تم تحسينها في سحابة LiteSpeed إلى موقعك.
+                            </p>
+                            <h3 class="split-text">مسح البيانات غير المكتملة</h3>
+                            <p>
+                                يحذف جميع عمليات تحسين الصور التي لم تكتمل، حتى لا تواجه مشكلة عند إعادة تحسين الصور مرة أخرى.
+                            </p>
+                            <h3 class="split-text">حساب مساحة النسخ الاحتياطي</h3>
+                            <p>
+                                يتحقق من مقدار المساحة المتاحة للنسخ الاحتياطي.
+                            </p>
+                            <h3 class="split-text">حذف جميع النسخ الاحتياطية من الصور الأصلية</h3>
+                            <p>
+                                بهذا الخيار في إعدادات إضافة LiteSpeed Cache سيتم حذف جميع الصور الاحتياطية. إذا كنت بحاجة إلى مساحة أكبر للتخزين يمكنك استخدام هذه الميزة. يُنصح قبل الحذف بحفظ الملف الاحتياطي على جهاز الكمبيوتر الخاص بك، لأن هذا الإجراء في إعدادات إضافة LiteSpeed Cache غير قابل للتراجع عنه.
+                            </p>
+                            <h3 class="split-text">إعادة مسح الصور المصغرة</h3>
+                            <p>
+                                إذا لم يتم اكتشاف الصور الجديدة التي رفعتها إلى الموقع لسبب ما بواسطة الإضافة، فيمكنك من خلال ميزة إعادة مسح الصور المصغرة تجهيز صورك الجديدة للتحسين.
+                            </p>
+                            <h3 class="split-text">أدوات التحسين</h3>
+                            <p>
+                                من خلال هذه الميزة في إعدادات إضافة LiteSpeed Cache يمكنك تأكيد الصور التي ستُعرض للمستخدم: استخدام الملفات الأصلية أو استخدام الملفات المحسنة.
+                            </p>
+                            <h3 class="split-text">إزالة جميع بيانات التحسين</h3>
+                            <p>
+                                بهذا الخيار يمكنك حذف جميع البيانات وإعادة إعدادات إضافة LiteSpeed Cache المتعلقة بتحسين الصور إلى الوضع الافتراضي.
+                            </p>
+                            <p>
+                                حان الوقت الآن للانتقال إلى علامة التبويب الجانبية لملخص تحسين الصور ومتابعة إعدادات إضافة LiteSpeed Cache لزيادة سرعة الموقع في قسم إعدادات تحسين الصور. في هذا القسم توجد عدة وظائف مختلفة سنتناولها في ما يلي.
+                            </p>
+                            <h3 class="split-text">طلب Cron التلقائي</h3>
+                            <p>
+                                تنقل هذه الميزة تلقائياً جميع أوامر التحسين إلى النظام عبر Cron. من الأفضل إبقاء هذا القسم مفعلاً.
+                            </p>
+                            <h3 class="split-text">سحب تلقائي Cron (Auto Pull Cron)</h3>
+                            <p>
+                                تعتمد وظيفة Auto Pull Cron في إعدادات إضافة LiteSpeed Cache على الخيار السابق، ومن الأفضل تفعيل هذا الخيار أيضاً. يجب أن تعلم أنه بعد تحميل كل صورة، إذا كان هذا الخيار مفعلاً، يجب النقر على زر Pull Image.
+                            </p>
+                            <h3 class="split-text">تحسين الصور الأصلية</h3>
+                            <p>
+                                إذا كنت تريد استخدام إعدادات تحسين الصور في الإضافة، فيجب عليك تفعيل هذا الخيار. بعد تفعيل هذه الميزة، تقوم الإضافة بتحسين جميع صور jpg وpng وتخزين نسخة احتياطية منها. عطّل هذه الميزة فقط في الحالات التي لا تريد فيها ترك تحسين الصور للإضافة.
+                            </p>
+                            <h3 class="split-text">حذف النسخة الاحتياطية الأصلية</h3>
+                            <p>
+                                كما هو واضح من اسم هذه الميزة، سيتم حذف جميع الملفات الاحتياطية الأصلية. لكن اعلم أنه بعد حذف الملفات الأصلية لن تتمكن من استعادتها. من الأفضل تعطيل هذا القسم.
+                            </p>
+                            <h3 class="split-text">تحسين بدون تقليل الجودة</h3>
+                            <p>
+                                إذا كنت لا تريد أن تنخفض جودة صورك أثناء التحسين، فاحرص على تفعيل هذا الخيار في إعدادات إضافة LiteSpeed Cache.
+                            </p>
+                            <h3 class="split-text">الاحتفاظ ببيانات EXIF/XMP</h3>
+                            <p>
+                                هذه الميزة مفعلة افتراضياً، لكن لأن تفعيلها يزيد حجم الصور المحسنة، فمن الأفضل تعطيلها.
+                            </p>
+                            <h3 class="split-text">استبدال الصور بـ WebP</h3>
+                            <p>
+                                باستبدال الصور بـ WebP، سيختبر موقعك زيادة في السرعة لا تقل عن 30%. بديهياً يجب أن تترك هذه الميزة مفعلة، إلا في الحالات التي تكون فيها الصور التي تحملها بصيغة WebP.
+                            </p>
+                            <h3 class="split-text">سمة WebP للاستبدال</h3>
+                            <p>
+                                أدر في هذا القسم صيغ الصور التي تريد تحويلها إلى WebP. ببساطة ضع كل صيغة في سطر واحد واترك الباقي للإضافة.
+                            </p>
+                            <h3 class="split-text">WebP لـ srcset الإضافي</h3>
+                            <p>
+                                بتفعيل هذا القسم في إعدادات إضافة LiteSpeed Cache، سيتم تحويل جميع الصور التي تقع خارج النطاق المحدد للإضافة لتحويل الصور إلى WebP إلى WebP أيضاً.
+                            </p>
+                            <h3 class="split-text">التحكم في جودة صور ووردبريس</h3>
+                            <p>
+                                الجودة الافتراضية مقبولة دائماً. لكن إذا كنت تريد زيادتها أو تقليلها، يمكنك استخدام هذا القسم.
+                            </p>
+                            <h3 class="split-text">تحسين الصفحة</h3>
+                            <p>
+                                بعد أن تنتهي من إعدادات إضافة LiteSpeed Cache لتحسين الصور، يحين دور إعدادات تحسين الصفحة بهذه الإضافة. بالإعدادات التي تجريها في هذا القسم يمكنك تحسين سرعة موقعك بشكل ملحوظ.
+                            </p>
+                            <p>
+                                عند دخولك إلى قسم تحسين الصفحة، تقدم الإضافة العديد من الاقتراحات لزيادة سرعة الموقع وتحسين الصفحات، بما في ذلك تحسين HTML وCSS وملفات JS.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-بهینه-سازی-برگه-افزونه-لایت-اسپید-1536x768.webp"
+        alt="قسم تحسين الصفحة في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                في ما يلي سنتناول جميع علامات التبويب الموجودة في هذا القسم واحدة تلو الأخرى.
+                            </p>
+                            <h3 class="split-text">إعدادات CSS</h3>
+                            <p>
+                                CSS Minify: بتفعيل CSS Minify يتم حذف جميع العناصر الإضافية الموجودة في أكواد CSS، مثل المسافات الفارغة وغيرها. من الأفضل تفعيل هذا الخيار.
+                            </p>
+                            <p>
+                                دمج CSS: بتفعيل هذه الميزة في إعدادات إضافة LiteSpeed Cache يتم دمج جميع أوامر CSS معاً لزيادة سرعة تحميل موقعك. التوصية هي أنه بسبب الاستخدام الكثيف لموارد الموقع، من الأفضل تعطيل هذا الخيار.
+                            </p>
+                            <p>
+                                Generate UCSS: ميزة Generate UCSS مرتبطة مباشرة بالخيار السابق. فإذا كنت قد عطلت الخيار السابق، فاترك هذا الخيار معطلاً أيضاً.
+                            </p>
+                            <p>
+                                UCSS Inline: ميزة UCSS Inline في إعدادات إضافة LiteSpeed Cache تقلل تحميل ملفات CSS الإضافية. هذه الميزة مرتبطة بدمج CSS. إذا كنت تريد تفعيل هذه الميزة، فيجب عليك تفعيل ميزة تحميل CSS غير المتزامن التي سنصل إليها في ما يلي أيضاً. لكن التوصية هي أن تبقيها معطلة.
+                            </p>
+                            <p>
+                                CSS Combine External and Inline: فعّل هذا الخيار فقط عندما تكون قد فعّلت دمج CSS أيضاً، وإلا فمن الأفضل أن يبقى معطلاً.
+                            </p>
+                            <p>
+                                تحميل CSS غير المتزامن: بتفعيل هذه الميزة يتم تحميل ملفات CSS وHTML في وقت واحد. من الأفضل تعطيل هذا الخيار.
+                            </p>
+                            <p>
+                                CCSS Per URL: يعالج CCSS Per URL في إعدادات إضافة LiteSpeed Cache ملفات CSS في كل نوع مقالة على حدة. من الأفضل أن تسمح، بتعطيل هذا الخيار، بمعالجة ملفات CSS لكل صفحة على حدة.
+                            </p>
+                            <p>
+                                Inline CSS Async Lib: بتفعيل هذا الخيار يمكنك منع تحميل ومعالجة ملفات CSS غير المتزامنة. من الأفضل إبقاء هذا الخيار مفعلاً.
+                            </p>
+                            <p>
+                                Font Display Optimization: يُستخدم هذا الخيار في إعدادات إضافة LiteSpeed Cache في الحالات التي يرى فيها المستخدمون عند الدخول إلى الموقع الخط الافتراضي أولاً ثم يتم تحميل خطك المختار. بسبب احتمال التداخل العالي، من الأفضل ترك هذا الخيار على الوضع الافتراضي.
+                            </p>
+                            <h3 class="split-text">إعدادات JS</h3>
+                            <p>
+                                JS Minify: يحذف هذا الخيار، بتحسين ملفات JS، السكريبتات (Scripts) غير الضرورية. من الأفضل تفعيل هذا الخيار.
+                            </p>
+                            <p>
+                                دمج JS: بتفعيل هذا الخيار في إعدادات إضافة LiteSpeed Cache يتم دمج جميع ملفات JS معاً وتحويلها إلى ملف واحد. من الأفضل عدم تفعيل هذا الخيار.
+                            </p>
+                            <p>
+                                JS Combine External and Inline: تعمل هذه الميزة تماماً مثل CSS Combine External and Inline. لا تفعّلها إلا عندما تكون قد فعّلت الخيار السابق أيضاً.
+                            </p>
+                            <p>
+                                تحميل JS المتأخر: قبل أن تريد تغيير إعدادات إضافة LiteSpeed Cache في هذا القسم، تحتاج إلى اختبار جميع الظروف مرة واحدة، لأن السلوك قد يختلف من موقع لآخر. إذا اخترت "مؤجل" (Deferred)، تقوم الإضافة بتحميل ملفات JS بعد ملفات HTML. لكن باختيار "متأخر" (Delayed)، تنتظر الإضافة لتحميل ملفات JS بعد نشاط المستخدم.
+                            </p>
+                            <h3 class="split-text">إعدادات HTML</h3>
+                            <p>
+                                HTML Minify: بتفعيل HTML Minify في إعدادات إضافة LiteSpeed Cache يتم حذف الملفات غير الضرورية في أكواد HTML. من الأفضل تفعيل هذا الخيار.
+                            </p>
+                            <p>
+                                الجلب المسبق لـ DNS: إذا كنت تستخدم DNS، فمن المؤكد أنك لاحظت أنه عندما تريد الدخول إلى الموقع يجب أن تنتظر قليلاً حتى يتم استدعاء الموقع. بإدخال الروابط في هذا القسم، تنخفض هذه العملية بشكل ملحوظ.
+                            </p>
+                            <p>
+                                DNS Prefetch Control: إذا كنت قد أدخلت روابط في القسم السابق، فبتفعيل هذا الخيار تطبق الإضافة هذا السلوك تلقائياً على جميع الروابط، بما في ذلك أنواع المقالات وملفات CSS وJavaScript والصور. من الأفضل تفعيل هذا الخيار.
+                            </p>
+                            <p>
+                                HTML Lazy Load Selector: بإدخال كل عنصر في سطر واحد، يمكنك تخصيص التحميل المتأخر في فئة أو معرف (ID) ملفات HTML.
+                            </p>
+                            <p>
+                                حذف سلاسل Query: لأن تفعيل هذا الخيار لا يحدث تغييراً خاصاً في إعدادات إضافة LiteSpeed Cache ولا في سرعة الموقع، فمن الأفضل تعطيله.
+                            </p>
+                            <p>
+                                التحميل غير المتزامن لخطوط Google: بتفعيل هذا الخيار يتم تحميل خطوط Google. نظراً لأن جميع هذه الخطوط موجودة افتراضياً في معظم المتصفحات، فمن الأفضل تعطيله لتجنب الإضرار بسرعة تحميل موقعك.
+                            </p>
+                            <p>
+                                حذف خطوط Google: إذا كنت تستخدم خطوطاً غير خطوط Google، فاحرص على تفعيل هذا الخيار.
+                            </p>
+                            <p>
+                                حذف Emoji ووردبريس: بتفعيل هذا الخيار في إعدادات إضافة LiteSpeed Cache يتم حذف جميع Emoji ووردبريس ويبقى فقط العناصر الافتراضية. إذا كنت لا تستخدم Emoji، ففعّل هذا الخيار.
+                            </p>
+                            <p>
+                                Remove Noscript Tags: إذا كنت تعتقد أن بعض زوار موقعك يستخدمون متصفحات قديمة، ففعّل هذا الخيار، وإلا فاتركه معطلاً.
+                            </p>
+                            <h3 class="split-text">إعدادات الوسائط</h3>
+                            <p>
+                                Preload Feature Image: بتفعيل هذا الخيار يتم تحميل الصورة البارزة قبل أي شيء آخر.
+                            </p>
+                            <p>
+                                التحميل المتأخر للصور: التحميل المتأخر للصور من أهم الأعمال في السيو وتسعير خدمات السيو. بتفعيل التحميل المتأخر للصور، يتم تحميلها فقط عندما تحتاج إلى الظهور، وهذا العامل مؤثر جداً في سرعة موقعك.
+                            </p>
+                            <p>
+                                Basic Image Placeholder: عندما تختار التحميل المتأخر للصور في إعدادات إضافة LiteSpeed Cache، يتم عرض صورة افتراضية للمستخدم حتى يتم تحميل الصورة. يمكنك تخصيص هذه الصورة من هذا القسم.
+                            </p>
+                            <p>
+                                الحاوية المتجاوبة: بتفعيل هذه الميزة تتم مزامنة أحجام الصور مع حجم شاشة المستخدم. لذلك من المهم تفعيل الحاوية المتجاوبة.
+                            </p>
+                            <p>
+                                Responsive Placeholder SVG: تحوّل الإضافة في هذا القسم تلقائياً الصورة التي تريد استخدامها للتحميل المتأخر إلى SVG.
+                            </p>
+                            <p>
+                                Responsive Placeholder Color: اللون الافتراضي للتحميل المتأخر في الإضافة مناسب لعموم المستخدمين، لكن إذا أردت يمكنك تغييره من هذا القسم.
+                            </p>
+                            <p>
+                                LQIP Cloud Generator: بتفعيل هذا الخيار في إعدادات إضافة LiteSpeed Cache، يعمل التحميل المتأخر للصور بحيث تكون الصور في البداية ضبابية وبدون جودة، ثم تتحسن جودتها عندما يراها المستخدم.
+                            </p>
+                            <p>
+                                LQIP Quality: يرتبط LQIP Quality تماماً بالخيار السابق، وبالأرقام التي يمكنك اختيارها بين 1 و20 تزداد جودة الصورة أو تنخفض. كلما زاد الرقم تحسنت الجودة، وبالطبع انخفضت سرعة تحميل الموقع.
+                            </p>
+                            <p>
+                                LQIP Minimum Dimension: لا يعرض LQIP إلا الصور التي تكون بهذا الحجم الذي أدخلته. الصور الأكبر أو الأصغر لن يتم تحميلها.
+                            </p>
+                            <p>
+                                Generate LQIP In Background: بتفعيل هذا الخيار يتم تحميل صور LQIP في الخلفية. تعطيله يزيد من سرعة الموقع.
+                            </p>
+                            <p>
+                                إطار iframe للتحميل المتأخر: بالنسبة لإطار التحميل المتأخر، من الأفضل تفعيل هذا الخيار في إعدادات إضافة LiteSpeed Cache.
+                            </p>
+                            <p>
+                                Add Missing Sizes: بمساعدة LiteSpeed، عن طريق إدخال طول وعرض الصور، تتم تحسين الصور تلقائياً لتلك الأحجام.
+                            </p>
+                            <p>
+                                Media Excludes: يُستخدم هذا القسم من إعدادات إضافة LiteSpeed Cache للصور التي لا تريد تحميلها بالتحميل المتأخر. صور مثل الشعار وغيرها من الصور المهمة التي يمكن أن تؤثر على تجربة المستخدم. لأنه من المهم تحميل بعض الصور قبل العناصر الأخرى.
+                            </p>
+                            <h3 class="split-text">التوطين</h3>
+                            <p>
+                                Gravatar Cache: بتفعيل هذه الميزة في إعدادات إضافة LiteSpeed Cache، تسمح للنظام بحفظ صور Gravatar في نظام المستخدم، حتى لا يتم تحميل هذه الصور في كل مرة.
+                            </p>
+                            <p>
+                                Gravatar Cache Cron: إذا كنت قد فعّلت الخيار السابق، فيجب عليك تفعيل هذا الخيار أيضاً.
+                            </p>
+                            <p>
+                                Gravatar Cache TTL: في هذه الحالة من الأفضل عدم التغيير والاعتماد على الوضع الافتراضي.
+                            </p>
+                            <h3 class="split-text">المحاذاة</h3>
+                            <p>
+                                إذا كنت تريد إخفاء عنصر من موقعك عن نظر الإضافة، فيجب عليك إدخاله في هذا القسم. كل عنصر يشمل رابطاً معيناً أو ملف CSS أو أي شيء آخر.
+                            </p>
+                            <p>
+                                في الحالة العادية لا داعي للقلق بشأن أي شيء في هذا القسم، لكن إذا لم يتم تحميل جزء من موقعك بشكل جيد بعد إعدادات إضافة LiteSpeed Cache، يمكنك إدخاله هنا حتى لا تحدث مشكلة في التحميل العادي.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/تراز-تنظیمات-در-افزونه-لایت-اسپید-1536x768.webp"
+        alt="قسم المحاذاة في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                بعد تغيير إعدادات إضافة LiteSpeed Cache، لا تنسَ حفظ التغييرات.
+                            </p>
+                            <h3 class="split-text">قاعدة البيانات</h3>
+                            <p>
+                                في إعدادات إضافة LiteSpeed Cache يوجد قسم باسم قاعدة البيانات. بوظائف هذا القسم يمكنك تحسين قاعدة بيانات ووردبريس لزيادة سرعة موقعك.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بهینه-سازی-پایگاه-داده-کش-اسپید-لایت-1536x768.webp"
+        alt="تحسين قاعدة البيانات في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                العمل مع هذا القسم بسيط جداً: فقط انقر على كل جزء من قاعدة البيانات تريد تحسينه لتقوم الإضافة بذلك، أو انقر بسهولة على "مسح الكل" واحصل على قاعدة بيانات نظيفة وسريعة.
+                            </p>
+                            <p>
+                                لتحسين قاعدة البيانات يمكنك أيضاً تخصيص إعدادات إضافة LiteSpeed Cache. اذهب إلى علامة التبويب الجانبية "إعدادات تحسين قاعدة البيانات" وراجع الإعدادات.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/تنظیمات-افزونه-لایت-اسپید-کش-تنظیمات-بهینه-سازی-پایگاه-داده-1536x768.webp"
+        alt="إعدادات تحسين قاعدة البيانات في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">الزاحف</h3>
+                            <p>
+                                في إعدادات إضافة LiteSpeed Cache يوجد قسم باسم الزاحف، والذي من خلال ميزة الزحف (Crawl) يحدد الصفحات المنتهية ويستبدلها بصفحات جديدة.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/خزنده-کش-لایت-اسپید-1536x768.webp"
+        alt="قسم الزاحف في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                هذا الخيار معطل افتراضياً في معظم الاستضافات، وتحتاج إلى الاتصال بخدمة الاستضافة لتفعيله. ضع في اعتبارك أنه إذا كانت موارد استضافتك محدودة، فقد يواجه موقعك مشكلة عند تفعيل زاحف LiteSpeed Cache.
+                            </p>
+                            <h3 class="split-text">صندوق الأدوات</h3>
+                            <p>
+                                في إعدادات إضافة LiteSpeed Cache، يوفر صندوق الأدوات أيضاً مجموعة من الإمكانيات الإضافية للمستخدمين، بما في ذلك إعدادات إضافية للتخزين المؤقت للموقع وحتى تحرير ملف htaccess والعديد من الإمكانيات الأخرى.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/جعبه-ابزار-کش-لایت-اسپید-1536x768.webp"
+        alt="صندوق الأدوات في إضافة LiteSpeed Cache"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">الخلاصة</h3>
+                            <p>
+                                التخزين المؤقت لصفحات الموقع من أهم الأعمال التي يجب على كل صاحب موقع القيام بها لتحسين أداء موقعه. إذا اتبعت إعدادات إضافة LiteSpeed Cache بشكل صحيح ووفقاً لما ورد في هذا المقال، فستلاحظ زيادة في سرعة موقعك.
+                            </p>
+                            <p>
+                                إذا كانت خدمة الاستضافة لديك هي LiteSpeed، فإن أفضل إضافة تخزين مؤقت هي بلا شك إضافة LiteSpeed Cache، التي تغنيك عن أي إضافة أخرى.
+                            </p>
+                            <p>
+                                في هذا المقال تناولنا جميع الإعدادات التي تحتاجها لزيادة سرعة موقعك واستعرضناها واحدة تلو الأخرى. وفي الختام، إذا كان لديك سؤال أو تعليق، فشاركنا به في قسم التعليقات.
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">إذا كان هذا المقال مفيداً لك</span>
+                        <h2 class="section-title split-title">اقرأ المزيد</h2>
+                        <p class="section-desc">اختيار الإضافة جزء واحد فقط من السيو. في هذه المقالات انتقلنا إلى موضوعات أخرى تساعد موقعك على أن يُرى ويُقيَّم بشكل أفضل.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="litespeed-cache-setting"></comments-section>
+        </main>
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script src="/assets/src/components/blurup.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>

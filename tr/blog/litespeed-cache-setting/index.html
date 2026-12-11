@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/tr/blog/litespeed-cache-setting/" />
+        <meta property="og:locale" content="tr_TR" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/litespeedcachesetting/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/litespeedcachesetting/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/tr/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/litespeed-cache-setting/" />
+
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+    <body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+
+<main class="has-footer-gap">
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">LiteSpeed Cache Eklentisi Ayarları</span>
+                            <span class="h1_sub reveal-up">WordPress site hızınızı LiteSpeed Cache eklentisi ayarları ile optimize etmek, her SEO uzmanının sitesi için yaptığı en önemli iştir.</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+            <section class="article-meta-section">
+                <div class="container-1300">
+                    <div class="article-meta-bar reveal-up">
+                        <div class="meta-author-group">
+                            <div class="author-avatar-wrap">
+                                <img src="/assets/images/favicon.svg" alt="آرمین سیلا‌طانی" data-blurup="true" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="author-details">
+                                <span class="eyebrow">نویسنده</span>
+                                <strong class="author-name">آرمین سیلا‌طانی</strong>
+                            </div>
+                        </div>
+
+                        <div class="meta-telemetry-grid">
+                            <div class="telemetry-item">
+                                <span class="eyebrow">تاریخ انتشار</span>
+                                <time datetime="YYYY-MM-DD">تاریخ انتشار</time>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">زمان مطالعه</span>
+                                <span>X دقیقه</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">دسته‌بندی</span>
+                                <span>دستهٔ جدید</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="litespeed-cache-setting"
+                             data-category-ids="1,3">
+
+                        <div class="prose-section reveal-up" id="introduction">
+                            <p>
+                                WordPress site hızınızı **LiteSpeed Cache eklentisi ayarları** ile optimize etmek, her SEO uzmanının sitesi için yaptığı en önemli iştir. Site hızı düştükçe hemen çıkma oranının (Bounce Rate) artma olasılığının yükseldiğini ve bunun sonucunda arama motoru sonuç sayfalarında (SERP) sıralama düşüşüyle sitenize daha az trafik geleceğini mutlaka biliyorsunuzdur.
+                            </p>
+                            <p>
+                                Doğru araç ve doğru ayarların seçilmesiyle sitenizin performansı önemli ölçüde iyileşecektir. Bu nedenle bu yazıda, site hızını artırmak için LiteSpeed Cache eklentisi ayarlarını ele alarak sitenizin SEO sonuçlarını iyileştirmeyi hedefliyoruz.
+                            </p>
+                            <p>
+                                Bu yazıyı yayımlamadan önce LiteSpeed Cache eklentisini 3 farklı sitede çalıştırdık ve farklı ayarlarını inceledik; böylece site hızını artırmak için en iyi LiteSpeed Cache eklentisi ayarlarını bulduk.
+                            </p>
+                            <p>
+                                LiteSpeed Cache ayarlarına başlamadan önce bu eklenti hakkında biraz daha bilgi edinmemiz iyi olur.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="what-is-seo-plugin">
+                            <h2 class="split-text">LiteSpeed Nedir?</h2>
+                            <p>
+                                LiteSpeed, site verimliliğini ve hızını artırmak için güçlü bir web sunucusudur; kendine özgü mimarisiyle daha fazla site trafiğini çok daha düşük işlem gücüyle yönetebilecek kapasiteye sahiptir ve bu da site hızını artırır. Ayrıca bu eklenti, DirectAdmin, WHM ve Plesk dahil olmak üzere birçok hosting paneliyle çalışabilir.
+                            </p>
+                            <p>
+                                LiteSpeed web sunucusu türleri
+                            </p>
+                            <p>
+                                LiteSpeed Enterprise: Bu sürüm, birden fazla siteyi barındıran paylaşımlı hostingler için uygundur. Bu sürüm, htaccess dosyasını tanıyarak sunucuyu yeniden başlatma gerektirmeyecek şekilde yapılandırır.
+                            </p>
+                            <p>
+                                OpenLiteSpeed: Açık kaynak sürümü, önceki sürümün tüm özelliklerine sahiptir; tek farkı, htaccess dosyasındaki her değişiklikte sunucuyu yeniden yüklemesidir. Bu nedenle bu sürüm yalnızca belirli durumlarda kullanılır.
+                            </p>
+                            <p>
+                                LiteSpeed Cache eklentisi, LiteSpeed Technologies şirketinin bir ürünüdür ve site sayfalarındaki dinamik içeriği optimize etme görevini üstlenir. Bu eklenti, gelişmiş optimizasyon ve site önbelleği yönetimi özelliklerine sahiptir. LiteSpeed, WordPress dahil olmak üzere farklı platformlar için çeşitli eklentiler sunmuştur.
+                            </p>
+                            <p>
+                                LiteSpeed Cache eklentisi WordPress'te sitenizin sayfalarının bir kopyasını saklar; böylece kullanıcılar sitenize girdiklerinde bu sayfaları kullanır ve sunucuya daha az istek gider, sitenizin yüklenme hızı artar.
+                            </p>
+                            <p>
+                                Bu özelliğin yalnızca LiteSpeed tarafından desteklenen sunucularda çalıştığını bilmelisiniz; ancak eklentinin görsel optimizasyonu, CDN ve CSS ile JS dosyalarının optimizasyonu gibi diğer özellikleri tüm web sunucularında kullanılabilir.
+                            </p>
+                            <p>
+                                Devam etmeden önce LiteSpeed Cache eklentisinin kurulumu ve ayarları öncesi ile sonrasındaki site hızına bir göz atıp farkları görmemiz iyi olur.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/سرعت-سایت-قبل-از-نصب-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                Bu eklentinin kurulumu ve LiteSpeed Cache eklentisi ayarlarının hem masaüstü hem de mobil sürümlerde uygulanmasının ardından çok daha hızlı bir siteyle karşılaşıyoruz.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/سرعت-سایت-بعد-از-نصب-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                        </div>
+
+                        <div class="prose-section reveal-up" id="why-seo-plugin">
+                            <h2 class="split-text">LiteSpeed Cache Eklentisi ile Site Hızını Artırma</h2>
+                            <p>
+                                LiteSpeed Cache eklentisini her site ve her sunucuda çalıştırabilirsiniz; ancak bu eklentinin performansının sunucunuza göre farklılık gösterebileceğini bilmelisiniz.
+                            </p>
+                            <p>
+                                Bu nedenle eklentinin performansını incelemek için onu üç farklı web sunucusunda test ettik: Apache sunucuları, Nginx sunucuları ve LiteSpeed'in kendi sunucuları. Beklendiği gibi eklentinin en iyi performansı kendi sunucularında, yani LiteSpeed'de gösterdi.
+                            </p>
+                            <h3 class="split-text">LiteSpeed Cache Eklentisi Kurulumu Nasıl Yapılır?</h3>
+                            <p>
+                                Neyse ki WordPress eklenti ekleme bölümünde bu eklentiyi kolayca bulup kurabilirsiniz.
+                            </p>
+                            <p>
+                                Bunun için aşağıdaki adımları izleyin.
+                            </p>
+                            <p>
+                                WordPress panosuna girin, sol panelden Eklentiler ve ardından Yeni Ekle'ye tıklayın. Eklenti arama bölümüne LiteSpeed Cache ifadesini yazıp arayın. Ardından bu eklentiyi kurun ve etkinleştirin.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/آموزش-نصب-افزونه-لیت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                Kurulumdan sonra LiteSpeed Cache eklentisi ayarlarına sıra gelir; bunu aşağıda tam olarak açıklayacağım.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="best-plugins">
+                            <h2 class="split-text">LiteSpeed Cache Eklentisi Ayarları Nasıl Yapılır?</h2>
+                            <p>
+                                Bu yazının daha iyi olması için LiteSpeed Cache eklentisi ayarlarını üç farklı sitede uyguladım: sırasıyla basit bir blog, e-ticaret site tasarımı hizmetleri ve her türlü site tasarımı sunan, tamamı paylaşımlı hosting kullanan siteler.
+                            </p>
+                            <p>
+                                Not: LiteSpeed Cache eklentisi ayarlarını değiştirdikten sonra sitenizin hızını GTmetrix gibi araçlarda değerlendirmek istediğinizde tek bir hız kontrolüyle yetinmeyin; çünkü bu değişiklikler o anda sitenize uygulanmamış olabilir. Site hızını kontrol etmeden önce mutlaka sitenizin önbelleğini bir kez temizleyin ve ardından kontrol edin.
+                            </p>
+                            <p>
+                                LiteSpeed Cache eklentisi ayarları eğitiminde tüm bölümleri ayrıntılı olarak inceledik; böylece hangi koşulda olursanız olun sitenizin en iyi performansını deneyimleyebilirsiniz.
+                            </p>
+                            <h3 class="split-text">LiteSpeed Cache Eklentisi Temel Ayarları</h3>
+                            <p>
+                                LiteSpeed Cache eklentisi ayarları adımlarına girmeden önce bu ayarların sonuçlarını görmemiz iyi olur.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/عملکردن-لایت-اسپید-کش-در-سرور-های-انجین-ایکس.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/عملکردن-لایت-اسپید-کش-در-سرور-های-آپاچی.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/عملکردن-لایت-اسپید-کش-در-سرور-های-لایت-اسپید.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                Yukarıdaki grafikte LiteSpeed Cache eklentisinin kurulumu ve ayarlarının uygulanmasının ardından site performansını iyileştirebildiğimizi görüyorsunuz. Bu nedenle eklentinin tüm önemli bölümlerini tanımanız ve en iyi LiteSpeed Cache eklentisi ayarlarına sahip olmak için bu yazıyı sonuna kadar takip etmeniz gerekir. İlk adımda LiteSpeed Cache eklentisi ayarlarının genel bölümünü inceliyoruz.
+                            </p>
+                            <p>
+                                Bu bölümde ilk gördüğünüz şey otomatik güncellemedir; adından da anlaşılacağı gibi bunu açarsanız eklenti bundan sonra kendini otomatik olarak günceller. (Otomatik güncelleme sırasında diğer eklentilerle çakışma oluşabileceği ve sitenin geçici olarak erişilemez hale gelebileceği için hiçbir eklentide bu özelliği kesinlikle kullanmamanızı öneririm.)
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/تنظیمات-عمومی-ارتقا-خودکار-افزونه-لایت-اسپیدکش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                Sonraki bölümde alan adı anahtarını girebileceğiniz bir kutu var. QUIC.cloud CDN hizmetini kullanmak istiyorsanız kolayca alan adı anahtarı talep et düğmesine tıklayın.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-کلید-دامنه-تنظیمات-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                CDN kullanmak istemiyorsanız LiteSpeed Cache eklentisi ayarlarındaki bu bölümü atlayın. Genel bölüme devam ederek misafir moduna geliyoruz.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-حالت-مهمان-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                Misafir modu, LiteSpeed Cache eklentisi ayarlarında sitenize ilk kez gelen kullanıcılar için tasarlanmıştır. Misafir modunu açtığınızda sunucu kullanıcıdan bilgi almak için zaman harcamaz ve bunun yerine ona varsayılan bir sayfa gösterir. Bu da sayfanın daha hızlı yüklenmesini sağlar.
+                            </p>
+                            <p>
+                                Kullanıcılar sitenizin önbelleğe alınmış sayfalarına ihtiyaç duyduğunda sunucu, ihtiyaç duyulan sayfaları kullanıcıya hazırlamak için Ajax'tan yardım alır. Misafir modunu etkinleştirmek için kolayca açabilirsiniz.
+                            </p>
+                            <p>
+                                Misafir modunu optimize etmek için misafir optimizasyonundan yardım alın.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-بهینه-سازی-مهمان-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                LiteSpeed Cache eklentisi ayarlarında misafir optimizasyonunu açtığınızda sunucu, kullanıcıya önbelleğe alınmış sayfayı göstermenin yanı sıra bu özelliği kapatmış olsanız bile sayfayı ve görselleri optimize eder.
+                            </p>
+                            <p>
+                                Sonraki bölümde Server IP'ye geliyoruz; burada site IP'nizi girmelisiniz ki arama motoru tarayıcıları sitenizin orijinal sürümünü sunucunuzdan alsın.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-SERVER-IP-افزونه-لایت-اسپید.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                Site IP adresinizi öğrenmek için hosting hizmetinizi sağlayan şirketten yardım alabilirsiniz.
+                            </p>
+                            <p>
+                                Ve LiteSpeed Cache eklentisi ayarlarındaki genel bölümün son kısmında bildirimlere geliyoruz; bu seçeneği açarak eklentiyle ilgili en son bilgilerden haberdar olabilirsiniz.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-آگاه-سازی-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                Bu bölümden çıkıp bir sonraki bölüme geçmeden önce değişikliklerinizi mutlaka kaydetmeyi unutmayın.
+                            </p>
+                            <h3 class="split-text">Önbellek Kontrol Ayarları</h3>
+                            <p>
+                                LiteSpeed Cache eklentisi ayarlarındaki önbellek kontrol bölümü, LiteSpeed web sunucuları ve QUIC.cloud ile ilgili maddeleri içerir. Site hızınızın artmasını görmek için bu bölümde çeşitli ayarlar uygulayabilirsiniz.
+                            </p>
+                        </div>
+                        <div class="prose-section reveal-up" id="yoast-seo">
+                            <h2 class="split-text">Önbelleğin Etkinleştirilmesi</h2>
+                            <p>
+                                Önbellek etkinleştirme özelliğini her zaman açık konumda tutun ki site önbelleği otomatik olarak yapılsın. Ancak bu bölümü kapatmak sitenizin yüklenmesini etkilemez, yalnızca sitenizin önbelleğe alınmış sayfaları temizlenir. Site hızınızın artması için bu bölümü varsayılan durumda bırakmanızı öneririm.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-فعالسازی-کش-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Giriş Yapmış Kullanıcıların Önbelleği</h3>
+                            <p>
+                                Giriş yapmış kullanıcıların önbelleği, adından da anlaşılacağı gibi sitenize giriş yapmış kullanıcılar için kullanılır. Bu özelliği açtığınızda sunucu kaynaklarınız sınırlanır. Bu nedenle, sitenizde üyelik sistemi varsa ve çok sayıda üye varsa bunun dışında, giriş yapmış kullanıcıların önbelleğini kapatmanız önerilir.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-کاربران-وارد-شده-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Yorum Yapanların Önbelleği</h3>
+                            <p>
+                                Bu bölümdeki değişikliklerin sonucu, sitenizin yorumlar bölümünün ayarlarıyla ilgilidir. Hem yorum yapanların önbelleği hem de önbellek yönetim sistemi açıksa kullanıcılar yorumlarını hemen göremez. Bu nedenle kullanıcıların bıraktıkları yorumları aynı anda görebilmelerini istiyorsanız yorum yapanların önbelleğini kapatmanız daha iyi olur.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-نظر-دهندگان-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">REST API Önbelleği</h3>
+                            <p>
+                                Bu özellik, WordPress'te REST API'yi yönetmek için kullanılır. WordPress'te REST API, WordPress'ten güç alan web uygulamaları veya temalar, eklentiler ve blok düzenleyici içindir. REST API önbelleğini açık konumda tutmanız daha iyidir.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-REST-API-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Giriş Sayfası Önbelleği</h3>
+                            <p>
+                                Giriş sayfası önbelleği, adından da anlaşılacağı gibi sitenin giriş sayfalarının önbelleğini yönetmek için kullanılır. Site hızınızın artması için giriş sayfası önbelleğini açık bırakmanız daha iyidir.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-صفحه-ورود-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">favicon.ico Önbelleği</h3>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-favico.ico-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                LiteSpeed Cache eklentisinin favicon.ico önbelleği bölümü
+                            </p>
+                            <h3 class="split-text">PHP Kaynakları Önbelleği</h3>
+                            <p>
+                                PHP kaynakları önbelleğini açtığınızda sitenizin temasında bulunan CSS ve JS dahil statik öğeleri önbellek klasörüne aktarır ve bu da site hızınızı artırır.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-منابع-PHP-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Mobil Önbelleği</h3>
+                            <p>
+                                LiteSpeed Cache eklentisi ayarlarında mobil önbelleği açarak mobil ve masaüstü önbelleği için iki farklı içeriğe sahip olabilirsiniz. AMP kullanmıyorsanız bu özelliği kapalı tutmanız önerilir.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-موبایل-افزونه-لاسیت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Mobil Temsilci Listesi</h3>
+                            <p>
+                                Mobil temsilci listesi yalnızca mobil önbelleği açtığınızda kullanılabilir.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-لیست-نماینگان-تلفن-همراه-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Özel Bağlantılar Önbelleği</h3>
+                            <p>
+                                Özel bağlantılar önbelleğinin işlevi giriş sayfası önbelleğine çok benzer. Tek fark, kullanıcıyla ilgili olmayan bazı sayfalarınızı ayrı olarak önbelleğe almak istediğiniz durumlarda bu bölümü kullanmanızdır. Bu bölümü boş bırakmanızı öneririm.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-لینک_های-خصوصی-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">URI'leri Önbelleğe Zorlama</h3>
+                            <p>
+                                Sistem, girdiğiniz tüm yolları önbelleğe alır; önbelleğe alınamaz ayarları kullanmış olsanız bile. Sitenizi genel olarak önbelleğe alınamaz hale getirmediyseniz LiteSpeed Cache eklentisi ayarlarında bu özelliği kullanmanıza gerek kalmaz. Bu nedenle boş bırakın ve sonraki bölüme geçin.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-اجباری-URIها-افزونه-لایت-اسپید-کش-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">URI'leri Genel Önbelleğe Zorlama</h3>
+                            <p>
+                                URI'leri genel önbelleğe zorlama ayarlarında, belirli sayfaları ayarlarına bakılmaksızın önbelleğe alabilirsiniz.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-اجبار-به-کش-عمومی-URIها-در-تنظیمات-لایت-اسپید-کش-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">Drop Query Dizesi</h3>
+                            <p>
+                                Önbelleğe alınmasına ihtiyaç duymadığınız her sorgu (Query) dizesini ekleyerek site hızınızı artırabilirsiniz. Varsayılan olarak ayarlarında birkaç dize bulunur; ihtiyaç duyarsanız bunlara birkaç tane ekleyebilir veya çıkarabilirsiniz.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-رشته-drop-query-در-افزونه-لایت-اسپید-کش-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                Genel olarak LiteSpeed Cache eklentisi ayarları, site hızını artırmak için varsayılan olarak tüm sitelere yeterlidir; ancak daha iyi verim için ihtiyacınıza göre özelleştirmeniz daha iyidir.
+                            </p>
+                            <p>
+                                Önbellek bölümü bittikten sonra LiteSpeed Cache eklentisi ayarlarındaki bu bölümün diğer sekmelerine de genel bir göz atmamız iyi olur.
+                            </p>
+                            <h3 class="split-text">TTL</h3>
+                            <p>
+                                LiteSpeed Cache eklentisi ayarlarındaki bu işlev aracılığıyla içeriğin site önbelleğinizde kalma süresini yönetebilirsiniz. Varsayılan durum genel olarak sorunsuzdur ve ona güvenebilirsiniz; ancak ihtiyaç duyarsanız değerini azaltabilir veya artırabilirsiniz.
+                            </p>
+                            <h3 class="split-text">Temizleme</h3>
+                            <p>
+                                Temizleme işlevi aracılığıyla belirli içerikleri site önbelleğinizden temizleyebilirsiniz. Güncelleme sırasında eski önbelleğin temizlenmesi için "Yükseltme sırasında tümünü temizle" seçeneğini açık tutmanızı öneririm. Ayrıca hosting kaynaklarınız izin veriyorsa Serve Stale seçeneğini açarak site verimliliğinizi de artırabilirsiniz.
+                            </p>
+                            <h3 class="split-text">İstisnalar</h3>
+                            <p>
+                                LiteSpeed Cache eklentisi ayarlarındaki bu bölüm, önbellek ayarlarından çıkarmak istediğiniz içerikleri kaldırmak içindir. Bu bölümde doldurabileceğiniz farklı alanlar vardır; ancak bunlara ihtiyacınız yoksa boş bırakmanız daha iyidir.
+                            </p>
+                            <h3 class="split-text">ESI Ayarları</h3>
+                            <p>
+                                ESI ayarlarıyla sitenizi eklenti için birkaç bölüme ayırabilirsiniz. Örneğin sitenin bir bölümünü genel veya özel olarak önbelleğe alabilirsiniz. Etkinleştirdiğinizde eklenti, ayarlarınıza göre site önbellek sisteminizi yönetir.
+                            </p>
+                            <h3 class="split-text">Object Önbellek Ayarları</h3>
+                            <p>
+                                LiteSpeed Cache eklentisi ayarlarında Object önbelleğini açtığınızda sunucu, yeniden yüklemeler sırasında çok daha hızlı çalışır.
+                            </p>
+                            <h3 class="split-text">Tarayıcı Önbelleği Ayarları</h3>
+                            <p>
+                                Tarayıcı önbelleğini açtığınızda eklenti dinamik içerikleri kullanıcının tarayıcısında önbelleğe alır; bu nedenle kullanıcı tarafından gelen istek sayısı azaldığı için site hızının arttığını görürsünüz.
+                            </p>
+                            <h3 class="split-text">Gelişmiş Ayarlar</h3>
+                            <p>
+                                LiteSpeed Cache eklentisi ayarlarındaki bu bölüm daha profesyonel kullanıcılar için tasarlanmıştır. Örneğin HTTP ve HTTPS performansını yöneterek çerezlerle (Cookies) çakışmamasını sağlayabilirsiniz.
+                            </p>
+                        </div>
+                        <div class="prose-section reveal-up" id="all-in-one-seo">
+                            <h2 class="split-text">Görsel Optimizasyonu</h2>
+                            <p>
+                                LiteSpeed Cache eklentisi, kullanıcılarına görselleri ve site sayfalarını optimize etmek için araçlar sunar. Yüksek yükleme hızına sahip bir site arıyorsanız LiteSpeed Cache eklentisi ayarlarındaki bu bölümü mutlaka dikkatle inceleyin; çünkü sitenizin SEO'su için çok değerli bir faktördür.
+                            </p>
+                            <p>
+                                Bu bölümde LiteSpeed eklentisinin görsel optimizasyonu bölümünde yer alan tüm maddeleri ele alıyor ve tüm olanaklarını ayrıntılı olarak inceliyoruz.
+                            </p>
+                            <p>
+                                Bir kullanıcı sitenize girdiğinde, sitedeki tüm görseller ve diğer kaynaklar gösterilmeden önce tarayıcı tarafından yüklenir. Bu nedenle görselleriniz optimize edilmemişse veya boyutları ihtiyaçtan büyükse bunların indirilmesi için çok zaman harcanır.
+                            </p>
+                            <p>
+                                Neyse ki LiteSpeed Cache eklentisi ayarlarında görselleri toplu olarak veya manuel seçerek optimize edebilirsiniz.
+                            </p>
+                            <p>
+                                Dikkat edin: LiteSpeed Cache eklentisi ayarlarında görsel optimizasyonu kullanıyorsanız bu iş için kurduğunuz diğer eklentileri kaldırın; çünkü hosting kaynakları tükenir ve sunucudan hata alabilirsiniz.
+                            </p>
+                            <p>
+                                Görsel optimizasyonu bölümüne girdiğinizde ilk karşılaştığınız bölüm görsel optimizasyonu özetidir. Bu bölüm, görsel boyutundaki azalma ve sitedeki toplam görsel sayısı gibi çeşitli ölçütleri inceler.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-بهینه-سازی-تصاویر-خلاصه-بهینه-سازی-تصاویر-افزونه-لایت-اسپید-کش-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                LiteSpeed eklentisi ayarlarının bu bölümünde aşağıdaki özelliklere de değinebiliriz.
+                            </p>
+                            <h3 class="split-text">Görsel Verilerinin Toplanması</h3>
+                            <p>
+                                Yeni bir görsel yüklendikten sonra size optimizasyon isteği gönderme seçeneği görünür. Bu düğme aracılığıyla görselleri LiteSpeed bulut sunucusuna gönderebilirsiniz.
+                            </p>
+                            <p>
+                                Dikkat edin: Bu olanak yalnızca QUIC.cloud ayarlarını yapmış olmanız durumunda kullanılabilir.
+                            </p>
+                            <h3 class="split-text">Pull Images</h3>
+                            <p>
+                                LiteSpeed bulut ortamında optimize edilmiş görselleri sitenize geri getirir.
+                            </p>
+                            <h3 class="split-text">Tamamlanmamış Verilerin Temizlenmesi</h3>
+                            <p>
+                                Yarım kalmış tüm görsel optimizasyonu süreçlerini siler; böylece görsel optimizasyonu tekrar sorun yaşadığında kullanılabilir.
+                            </p>
+                            <h3 class="split-text">Yedekleme Disk Alanının Hesaplanması</h3>
+                            <p>
+                                Yedekleme için kullanılabilir disk alanı miktarını kontrol eder.
+                            </p>
+                            <h3 class="split-text">Orijinal Görsellerin Tüm Yedeklerinin Silinmesi</h3>
+                            <p>
+                                LiteSpeed Cache eklentisi ayarlarındaki bu seçenekle alınmış tüm yedek görseller silinir. Depolama için daha fazla alana ihtiyaç duyuyorsanız bu özelliği kullanabilirsiniz. Silmeden önce yedek dosyayı mutlaka bilgisayarınıza kaydetmeniz önerilir; çünkü LiteSpeed Cache eklentisi ayarlarındaki bu işlem geri alınamaz.
+                            </p>
+                            <h3 class="split-text">Küçük Resimlerin Yeniden Taranması</h3>
+                            <p>
+                                Sitede yüklediğiniz yeni görseller herhangi bir nedenle eklenti tarafından algılanmadıysa küçük resimleri yeniden tarama özelliğiyle yeni görsellerinizi optimizasyona hazırlayabilirsiniz.
+                            </p>
+                            <h3 class="split-text">Optimizasyon Araçları</h3>
+                            <p>
+                                LiteSpeed Cache eklentisi ayarlarındaki bu özellikle kullanıcıya hangi görsellerin gösterileceğini onaylayabilirsiniz: orijinal dosyaların mı yoksa optimize edilmiş dosyaların mı kullanılacağını.
+                            </p>
+                            <h3 class="split-text">Tüm Optimizasyon Verilerinin Kaldırılması</h3>
+                            <p>
+                                Bu seçenekle tüm verileri silebilir ve LiteSpeed Cache eklentisi ayarlarını görsel optimizasyonuyla ilgili olarak varsayılan duruma döndürebilirsiniz.
+                            </p>
+                            <p>
+                                Şimdi görsel optimizasyonu özetinin yan sekmesine gidip WordPress önbellek eklentisi ayarlarını site hızını artırmak için görsel optimizasyonu ayarları bölümünde sürdürme zamanı geldi. Bu bölümde aşağıda inceleyeceğimiz birkaç farklı işlev vardır.
+                            </p>
+                            <h3 class="split-text">Otomatik Cron İsteği</h3>
+                            <p>
+                                Bu özellik, tüm optimizasyon komutlarını otomatik olarak Cron aracılığıyla sisteme iletir. Bu bölümü açık tutmanız daha iyidir.
+                            </p>
+                            <h3 class="split-text">Auto Pull Cron</h3>
+                            <p>
+                                LiteSpeed Cache eklentisi ayarlarındaki Auto Pull Cron işlevi önceki seçeneğe bağlıdır ve bu seçeneği de açmanız daha iyidir. Bilmelisiniz ki her görsel yüklendikten sonra bu seçenek açıksa Pull Image düğmesine tıklamanız gerekir.
+                            </p>
+                            <h3 class="split-text">Orijinal Görsellerin Optimize Edilmesi</h3>
+                            <p>
+                                Eklentideki görsel optimizasyonu ayarlarını kullanmak istiyorsanız bu seçeneği mutlaka açmalısınız. Bu özelliği açtıktan sonra eklenti tüm jpg ve png görsellerini optimize eder ve onların bir yedek kopyasını saklar. Yalnızca görsel optimizasyonunu eklentiye bırakmak istemediğiniz durumlarda bu özelliği kapatın.
+                            </p>
+                            <h3 class="split-text">Orijinal Yedeklerin Silinmesi</h3>
+                            <p>
+                                Adından da anlaşılacağı gibi tüm orijinal yedek dosyalar silinir. Ancak şunu bilin: orijinal dosyalar silindikten sonra onları artık geri getiremezsiniz. Bu bölümü kapalı tutmanız daha iyidir.
+                            </p>
+                            <h3 class="split-text">Kayıpsız Optimizasyon</h3>
+                            <p>
+                                Görsellerinizin kalitesinin optimizasyon sırasında düşmesini istemiyorsanız LiteSpeed Cache eklentisi ayarlarında bu seçeneği mutlaka açın.
+                            </p>
+                            <h3 class="split-text">EXIF/XMP Bilgilerinin Korunması</h3>
+                            <p>
+                                Bu özellik varsayılan olarak açıktır; ancak açık kalırsa optimize edilmiş görsellerin dosya boyutu artacağı için onu kapatmanız daha iyidir.
+                            </p>
+                            <h3 class="split-text">Görsellerin WebP Formatına Dönüştürülmesi</h3>
+                            <p>
+                                Görselleri WebP'ye dönüştürerek sitenizin en az %30 hız artışı deneyimleyeceğini söyleyebiliriz. Yüklediğiniz görseller WebP ise bunun dışında, bu özelliği açık tutmanız gerektiği açıktır.
+                            </p>
+                            <h3 class="split-text">Değiştirme İçin WebP Özniteliği</h3>
+                            <p>
+                                WebP'ye dönüştürmek istediğiniz görsel biçimlerini bu bölümde yönetin. Her biçimi bir satıra koyun ve gerisini eklentiye bırakın.
+                            </p>
+                            <h3 class="split-text">Ek srcset Görselleri İçin WebP</h3>
+                            <p>
+                                LiteSpeed Cache eklentisi ayarlarındaki bu bölümü açtığınızda eklentinin görselleri WebP'ye dönüştürmek için tanımladığı alanın dışında kalan tüm görseller de WebP'ye dönüştürülür.
+                            </p>
+                            <h3 class="split-text">WordPress Görsel Kalitesinin Kontrolü</h3>
+                            <p>
+                                Varsayılan kalite her zaman kabul edilebilir. Ancak artırmak veya azaltmak istiyorsanız bu bölümü kullanabilirsiniz.
+                            </p>
+                            <h3 class="split-text">Sayfa Optimizasyonu</h3>
+                            <p>
+                                LiteSpeed Cache eklentisi ayarlarında görselleri optimize etme işini tamamladıktan sonra sıra bu eklentiyle sayfa optimizasyonu ayarlarına gelir. Bu bölümde yapacağınız ayarlarla site hızınızı önemli ölçüde iyileştirebilirsiniz.
+                            </p>
+                            <p>
+                                Sayfa optimizasyonu bölümüne girdiğinizde eklenti, site hızını artırmak ve sayfaları optimize etmek için HTML, CSS ve JS dosyalarının optimizasyonunu içeren birçok öneri sunar.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-بهینه-سازی-برگه-افزونه-لایت-اسپید-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                Aşağıda bu bölümdeki tüm sekmeleri tek tek inceleyeceğiz.
+                            </p>
+                            <h3 class="split-text">CSS Ayarları</h3>
+                            <p>
+                                CSS Minify: CSS Minify'ı açtığınızda CSS kodlarında bulunan tüm gereksiz öğeler, örneğin boşluklar ve diğerleri kaldırılır. Bu seçeneği açmanız daha iyidir.
+                            </p>
+                            <p>
+                                CSS Combine: LiteSpeed Cache eklentisi ayarlarında bu özelliği açtığınızda tüm CSS komutları birleştirilir ve site yükleme hızınız artar. Site kaynaklarının yoğun kullanımı nedeniyle bu seçeneği kapatmanız önerilir.
+                            </p>
+                            <p>
+                                Generate UCSS: Generate UCSS özelliği doğrudan önceki seçenekle ilgilidir. Yani önceki seçeneği kapattıysanız bu seçeneği de kapalı tutun.
+                            </p>
+                            <p>
+                                UCSS Inline: LiteSpeed Cache eklentisi ayarlarındaki UCSS Inline özelliği ek CSS dosyalarının yüklenmesini azaltır. Bu özellik CSS Combine ile ilgilidir. Bu özelliği açmak istiyorsanız aşağıda ele alacağımız asenkron CSS yükleme özelliğini de açmalısınız. Ancak öneri, onu kapalı tutmanızdır.
+                            </p>
+                            <p>
+                                CSS Combine External and Inline: Bu seçeneği yalnızca CSS Combine'ı da açtıysanız açın; aksi halde kapalı kalması daha iyidir.
+                            </p>
+                            <p>
+                                Asenkron CSS Yüklemesi: Bu özelliği açtığınızda CSS ve HTML dosyaları aynı anda yüklenir. Bu seçeneği kapatmanız daha iyidir.
+                            </p>
+                            <p>
+                                CCSS Per URL: LiteSpeed Cache eklentisi ayarlarındaki CCSS Per URL, CSS dosyalarını her gönderi türünde ayrı ayrı işler; bu seçeneği kapatarak CSS dosyalarının her sayfa için ayrı ayrı işlenmesini sağlamanız daha iyidir.
+                            </p>
+                            <p>
+                                Inline CSS Async Lib: Bu seçeneği açarak asenkron CSS'lerin yüklenmesini ve işlenmesini önleyin. Bu seçeneği açık tutmanız daha iyidir.
+                            </p>
+                            <p>
+                                Font Display Optimization: LiteSpeed Cache eklentisi ayarlarındaki bu seçenek, kullanıcılar siteye girdiğinde önce varsayılan yazı tipini görüp ardından sizin seçtiğiniz yazı tipinin yüklenmesi durumunda kullanılır. Çakışma olasılığı yüksek olduğu için bu seçeneği varsayılan durumda bırakmanız daha iyidir.
+                            </p>
+                            <h3 class="split-text">JS Ayarları</h3>
+                            <p>
+                                JS Minify: Bu seçenek, JS dosyalarını optimize ederek gereksiz betikleri (Scripts) kaldırır. Bu seçeneği açmanız daha iyidir.
+                            </p>
+                            <p>
+                                JS Combine: LiteSpeed Cache eklentisi ayarlarında bu seçeneği açtığınızda tüm JS dosyaları birleşir ve tek bir dosyaya dönüşür. Bu seçeneği açmamanız daha iyidir.
+                            </p>
+                            <p>
+                                JS Combine External and Inline: Bu özellik tam olarak CSS Combine External and Inline ile aynı şekilde çalışır. Yalnızca önceki seçeneği de açtıysanız onu açın.
+                            </p>
+                            <p>
+                                JS'in Gecikmeli Yüklenmesi: LiteSpeed Cache eklentisi ayarlarındaki bu bölümde ayarları değiştirmeden önce tüm koşulları bir kez test etmeniz gerekir; çünkü her sitede farklı davranış gösterebilir. "Ertelenmiş" seçeneğini seçerseniz eklenti JS dosyalarını HTML dosyalarından sonra yükler. Ancak gecikmeli seçeneğini seçerseniz eklenti, JS dosyalarını kullanıcı etkinliğinden sonra yüklemek için bekler.
+                            </p>
+                            <h3 class="split-text">HTML Ayarları</h3>
+                            <p>
+                                HTML Minify: LiteSpeed Cache eklentisi ayarlarında HTML Minify'ı açtığınızda HTML kodlarındaki gereksiz dosyalar kaldırılır. Bu seçeneği açmanız daha iyidir.
+                            </p>
+                            <p>
+                                DNS Ön Yükleme: DNS kullanıyorsanız siteye girmek istediğinizde sitenin çağrılması için biraz daha beklemeniz gerektiğini mutlaka fark etmişsinizdir. Bağlantıları bu bölüme girerek bu süreç önemli ölçüde azalır.
+                            </p>
+                            <p>
+                                DNS Prefetch Control: Önceki bölümde bağlantılar girdiyseniz bu seçeneği açarak eklenti bu davranışı otomatik olarak tüm bağlantılara uygular: tüm gönderi türleri, CSS dosyaları, JavaScript ve görseller dahil. Bu seçeneği açmanız daha iyidir.
+                            </p>
+                            <p>
+                                HTML Lazy Load Selector
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">اگر این مطلب به کارتان آمد</span>
+                        <h2 class="section-title split-title">بیشتر بخوانید</h2>
+                        <p class="section-desc">انتخاب افزونه فقط یک بخش از سئو است. در این نوشته‌ها سراغ موضوعات دیگری رفته‌ایم که کمک می‌کنند سایتتان بهتر دیده و بررسی شود.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="litespeed-cache-setting"></comments-section>
+        </main>
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script src="/assets/src/components/blurup.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>

@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/blog/litespeed-cache-setting/" />
+        <meta property="og:locale" content="fa_IR" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/litespeedcachesetting/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/litespeedcachesetting/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/litespeed-cache-setting/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/litespeed-cache-setting/" />
+
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+    <body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+
+<main class="has-footer-gap">
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">تنظیمات افزونه لایت اسپید کش</span>
+                            <span class="h1_sub reveal-up">در این مطلب تنظیمات افزونه لایت اسپید کش را مو به مو بررسی کرده‌ایم تا با اعمال یک سری تغییرات در این افزونه سایتتان را به یک موشک تبدیل کنید.</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+            <section class="article-meta-section">
+                <div class="container-1300">
+                    <div class="article-meta-bar reveal-up">
+                        <div class="meta-author-group">
+                            <div class="author-avatar-wrap">
+                                <img src="/assets/images/favicon.svg" alt="آرمین سیلا‌طانی" data-blurup="true" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="author-details">
+                                <span class="eyebrow">نویسنده</span>
+                                <strong class="author-name">آرمین سیلا‌طانی</strong>
+                            </div>
+                        </div>
+
+                        <div class="meta-telemetry-grid">
+                            <div class="telemetry-item">
+                                <span class="eyebrow">تاریخ انتشار</span>
+                                <time datetime="YYYY-MM-DD">تاریخ انتشار</time>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">زمان مطالعه</span>
+                                <span>X دقیقه</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">دسته‌بندی</span>
+                                <span>دستهٔ جدید</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="litespeed-cache-setting"
+                             data-category-ids="1,3">
+
+                        <div class="prose-section reveal-up" id="introduction">
+                            <p>
+                                سرعت سایت وردپرس توسط تنظیمات افزونه لایت اسپید کش مهم‌ترین کاری است که هر سئو کاری برای سایتش انجام می‌دهد. حتماً می‌دانید که هرچه سرعت سایت پایین‌تر باشد احتمال افزایش نرخ بانس ریت (به انگلیسی: Bounce Rate) هم افزایش پیدا می‌کند و در نتیجه با افت رتبه در سِرپ (به انگلیسی: SERP) ترافیک کمتری وارد سایتتان خواهد شد.
+                            </p>
+                            <p>
+                                با انتخاب ابزار مناسب و تنظیمات مناسب عملکرد سایتتان بهبود قابل توجهی پیدا خواهد کرد. به همین دلیل در این مطلب می‌خواهیم با پرداختن به تنظیمات افزونه لایت اسپید کش برای افزایش سرعت سایت نتایج سئو سایتتان را بهبود دهیم.
+                            </p>
+                            <p>
+                                قبل از انتشار این مطلب افزونه LiteSpeed Cache را برروی ۳ سایت متفاوت اجرا کردیم و تنظیمات مختلف آن را مورد بررسی قرار دادیم تا بهترین تنظیمات افزونه لایت اسپید کش را برای افزایش سرعت سایت پیدا کنیم.
+                            </p>
+                            <p>
+                                قبل از شروع تنظیمات افزونه لایت اسپید کش بهتر است کمی راجع به این افزونه بیشتر بدانیم.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="what-is-seo-plugin">
+                            <h2 class="split-text">لایت اسپید چیست؟</h2>
+                            <p>
+                                لایت اسپید (به انگلیسی: LiteSpeed) یک وب سرور قدرتمند برای افزایش راندمان و سرعت سایت است که با معماری خاص خود این قدرت را دارد تا ترافیک بیشتری در سایت را با پردازش به مراتب کمتر مدیریت کند که همین عامل خود باعث افزایش سرعت سایت خواهد شد. همچنین این افزونه افزایش سرعت سایت با چندین پنل هاست (به انگلیسی: Panel Host) از جمله دایرکت ادمین (به انگلیسی: DirectAdmin)، WHM و پِلِسک (به انگلیسی: Plesk) می‌تواند کار کند.
+                            </p>
+                            <p>
+                                انواع وب سرور لایت اسپید
+                            </p>
+                            <p>
+                                LiteSpeed Enterprise: این نسخه مناسب هاست‌های اشتراکی است که چندین سایت را میزبانی می‌کنند. این نسخه با شناسایی فایل htaccess سرور را به گونه‌ای تنظیم می‌کند تا نیاز به راه‌اندازی‌های مجدد نداشته باشد.
+                            </p>
+                            <p>
+                                OpenLiteSpeed: نسخه منبع باز (به انگلیسی: Open Source) تمامی امکانات نسخه قبل را دارد با این تفاوت که با هر بار تغییر در فایل htaccess سرور را از نو بارگذاری می‌کند. به همین دلیل این نسخه فقط در مواردی خاص کاربرد خواهد داشت.
+                            </p>
+                            <p>
+                                افزونه لایت اسپید کش یک محصول از شرکت لایت اسپید تکنولوژی (به انگلیسی: LiteSpeed Technologies) است که وظیفه بهینه سازی محتوای داینامیک (به انگلیسی: Dynamic) را در صفحات سایت بر عهده دارد. این افزونه دارای قابلیت‌های پیشرفته بهینه سازی و مدیریت کش سایت دارد. لایت اسپید افزونه‌های متنوعی را برای پلتفرم‌های مختلف از جمله وردپرس (به انگلیسی: WordPress) ارائه داده است.
+                            </p>
+                            <p>
+                                افزونه لایت اسپید کش در وردپرس یک کپی از صفحات سایتتان را ذخیره می‌کند تا کاربران در زمان ورود به سایتتان از آن صفحات استفاده کنند که در نتیجه درخواست‌های کمتری به سمت سرور می‌رود و سرعت بارگذاری سایتتان افزایش می‌یابد.
+                            </p>
+                            <p>
+                                این نکته را باید بدانید که این قابلیت تنها در سرورهایی که توسط خود لایت اسپید پشتیبانی می‌شوند کاربرد دارد، اما دیگر قابلیت‌های این افزونه شامل بهینه سازی تصاویر، سی دی ان و بهینه سازی فایل‌های CSS و JS در تمامی وب سرورها قابل دسترس است.
+                            </p>
+                            <p>
+                                قبل از ادامه بهتر است نگاهی به سرعت سایت به قبل و بعد از نصب و تنظیمات افزونه لایت اسپید کش بیندازیم و تفاوت‌ها را ببینیم.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/سرعت-سایت-قبل-از-نصب-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                بعد از نصب این افزونه و اعمال تنظیمات افزونه لایت اسپید کش در هر دو نسخه دسکتاپ و موبایل شاهد یک سایت به مراتب سریع‌تر هستیم.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/سرعت-سایت-بعد-از-نصب-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                        </div>
+
+                        <div class="prose-section reveal-up" id="why-seo-plugin">
+                            <h2 class="split-text">افزایش سرعت سایت با افزونه لایت اسپید کش</h2>
+                            <p>
+                                هرچند که می‌توانید افزونه لایت اسپید کش را برروی هر سایت و هر سروری اجرا کنید، اما باید این مورد را بدانید که عملکرد این افزونه بسته به سرور شما می‌تواند متفاوت باشد.
+                            </p>
+                            <p>
+                                به همین دلیل برای بررسی عملکرد این افزونه آن را در سه وب سرور متفاوت بررسی کردیم. سرورهای آپاچی (به انگلیسی: Apache)، سرورهای اِنجین‌اِکس (به انگلیسی: Nginx) و سرورهای خود لایت اسپید. و همانطور که انتظار می‌رفت بهترین عملکری که این افزونه داشت با سرورهای خودش یعنی لایت اسپید بود.
+                            </p>
+                            <h3 class="split-text">آموزش نصب افزونه لایت اسپید کش</h3>
+                            <p>
+                                خوشبختانه می‌توانید به سادگی در بخش افزودن افزونه وردپرس این افزونه را پیدا و برای نصب آن اقدام کنید.
+                            </p>
+                            <p>
+                                برای این کار مطابق مراحل زیر اقدام کنید.
+                            </p>
+                            <p>
+                                وارد داشبورد وردپرس شده و از پنل سمت راست بر روی افزونه‌ها و سپس افزودن افزونه تازه کلیک کنید.
+                                در قسمتی جستوجوی افزونه عبارت LiteSpeed Cache را وارد و جستوجو کنید.
+                                سپس این افزونه را نصب و فعال کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/آموزش-نصب-افزونه-لیت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                بعد از نصب نوبت به تنظیمات افزونه لایت اسپید کش می‌رسد که در ادامه به صورت کامل آن را برایتان توضیح می‌دهم.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="best-plugins">
+                            <h2 class="split-text">آموزش تنظیمات افزونه لایت اسپید کش</h2>
+                            <p>
+                                برای هر چه بهتر بودن این مطلب تنظیمات افزونه لایت اسپید کش را بر روی سه سایت مختلف اجرا کردم، این سایت‌ها به ترتیب یک وبلاگ ساده، خدمات طراحی سایت فروشگاهی و یا انواع طراحی سایت که تماماً از هاست (به انگلیسی: Host) اشتراکی استفاده می‌کردند.
+                            </p>
+                            <p>
+                                نکته: بعد از تغییر تنظیمات افزونه لایت اسپید کش، زمانی که می‌خواهید سرعت سایتتان را در ابزارهایی مانند جی تی متریکس (به انگلیسی: GTmetricx) ارزیابی کنید به یک بار چک کردن سرعت سایت بسنده نکنید چرا که ممکن است در آن واحد این تغییرات برای سایتتان اعمال نشود. قبل از بررسی سرعت سایت حتماً یک بار کش سایتتان را خالی کنید و سپس برای بررسی اقدام کنید.
+                            </p>
+                            <p>
+                                در آموزش تنظیمات افزونه لایت اسپید کش تمامی بخش‌ها را جز به جز بررسی کردیم تا بسته به هر شرایطی که دارید بتوانید بهترین عملکرد سایتتان را تجربه کنید.
+                            </p>
+                            <h3 class="split-text">تنظیمات اولیه افزونه لایت اسپید کش</h3>
+                            <p>
+                                قبل از اینکه وارد مراحل تنظیمات افزونه لایت اسپید کش شوید بهتر است نتایج این تنظیمات را مشاهده کنیم.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/عملکردن-لایت-اسپید-کش-در-سرور-های-انجین-ایکس.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/عملکردن-لایت-اسپید-کش-در-سرور-های-آپاچی.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/عملکردن-لایت-اسپید-کش-در-سرور-های-لایت-اسپید.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                در نمودار بالا مشاهده می‌کنید که بعد از نصب و اعمال تنظیمات افزونه لایت اسپید کش توانستیم عملکرد سایت را بهبود دهیم. به همین دلیل نیاز است تا با تمامی قسمت‌های مهم این افزونه آشنا باشید و سپس برای اینکه بهترین تنظیمات افزونه لایت اسپید کش را داشته باشید این مطلب را تا انتها دنبال کنید. در اولین قدم از تنظیمات افزونه لایت اسپید کش بخش عمومی را بررسی می‌کنیم.
+                            </p>
+                            <p>
+                                اولین چیزی که در این قسمت می‌بینید ارتقا خودکار است و همانطور که از نامش پیداست اگر آن را روشن کنید از این پس افزونه خود به شکل خودکار خود را بروزرسانی می‌کند. (به دلیل اینکه ممکن است در زمان بروزرسانی خودکار تداخلی با دیگر افزونه‌ها ایجاد شود و سایت موقتاً از دسترس خارج شود توصیه می‌کنم به هیچ عنوان از این قابلیت در هیچ افزونه‌ای استفاده نکنید.)
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/تنظیمات-عمومی-ارتقا-خودکار-افزونه-لایت-اسپیدکش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                در قسمت بعدی باکسی وجود دارد تا کلید دامنه را در آن وارد کنید. اگر تمایل دارید تا از سرویس سی دی ان (به انگلیسی: CDN) کوییک کلاد (به انگلیسی: QUIC.cloud) استفاده کنید به سادگی برروی دکمه درخواست کلید دامنه کلیک کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-کلید-دامنه-تنظیمات-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                اگر نمی‌خواهید از CDN استفاده کنید از این بخش در تنظیمات افزونه لایت اسپید کش بگذرید. با ادامه بخش عمومی به قسمت حالت مهمان می‌رسیم.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-حالت-مهمان-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                حالت مهمان در تنظیمات افزونه لایت اسپید کش برای کاربرانی طراحی شده است که برای اولین بار به سایت شما می‌آیند. وقتی حالت مهمان را روشن می‌کنید سرور زمانی را برای دریافت اطلاعات از کاربر صرف نمی‌کند و در عوض یک صفحه پیش فرض را به آن‌ها نشان می‌دهد. همین عامل سبب می‌شود تا بارگذاری صفحه سریع‌تر انجام شود.
+                            </p>
+                            <p>
+                                زمانی که کاربران به صفحات کش شده سایتتان نیاز پیدا کنند، سرور از آژاکس (به انگلیسی: Ajax) کمک می‌گیرد تا صفحات مورد نیاز را برای کاربر مهیا کند. برای فعال کردن حالت مهمان به سادگی می‌توانید آن را روشن کنید.
+                            </p>
+                            <p>
+                                برای بهینه سازی حالت مهمان، از بهینه سازی مهمان کمک بگیرید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-بهینه-سازی-مهمان-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                زمانی که بهینه سازی مهمان را در تنظیمات افزونه لایت اسپید کش روشن می‌کنید سرور علاوه بر اینکه صفحه کش شده را برای کاربر نشان می‌دهد، صفحه و تصاویر را نیز بهینه خواهد کرد حتی اگر این قابلیت را خاموش کرده باشید.
+                            </p>
+                            <p>
+                                در قسمت بعدی می‌رسیم به Server IP، جایی که باید آی پی سایت خود را وارد کنید تا کرالرهای موتورهای جستوجو نسخه اصلی سایت را از سرورتان برداشت کنند.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-SERVER-IP-افزونه-لایت-اسپید.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                برای دانستن آدرس آی پی سایتتان می‌توانید از شرکتی که خدمات هاستینگتان را ارائه می‌دهد کمک بگیرید.
+                            </p>
+                            <p>
+                                و در آخرین قسمت از بخش عمومی در تنظیمات افزونه لایت اسپید کش می‌رسیم به آگاه سازی، با روشن کردن این گزینه می‌توانید از آخرین اطلاعات افزونه اطلاع پیدا کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-عمومی-آگاه-سازی-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                قبل از خارج شدن از این بخش و رفتن به بخش بعدی فراموش نکنید که حتماً تغییراتتان را ذخیره کنید.
+                            </p>
+                            <h3 class="split-text">تنظیمات کنترل کش</h3>
+                            <p>
+                                بخش تنظیمات کنترل کش در تنظیمات افزونه لایت اسپید کش شامل مواردی است که مربوط به وب سرورهای لایت اسپید و QUIC.cloud می‌شود. تنظیمات مختلفی را می‌توانید در این بخش اعمال کنید تا شاهد افزایش سرعت سایتتان شوید.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="yoast-seo">
+                            <h2 class="split-text">فعالسازی کش</h2>
+                            <p>
+                                قابلیت فعالسازی کش را همیشه در حالت روشن قرار دهید تا کش سایت به صورت اتوماتیک انجام شود. هرچند که با خاموش کردن این قسمت تاثیری بر بارگذاری سایتتان نخواهد گذاشت و تنها صفحات کش سایتتان پاکسازی خواهد شد. توصیه می‌کنم تا این قسمت را در حالت پیشفرض قرار دهید تا سرعت سایتتان افزایش پیدا کند.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-فعالسازی-کش-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">کش کاربران وارد شده</h3>
+                            <p>
+                                کش کاربران وارد شده همانطور که از نامش مشخص است برای کاربرانی که وارد سایتتان شده‌اند مورد استفاده قرار می‌گیرد. با روشن کردن این قابلیت منابع سرورتان محدود می‌شود. بنابراین پیشنهاد می‌شود تا کش کاربران وارد شده را خاموش کنید مگر در شرایطی که سایت شما سیستم عضویت دارد و کاربران زیادی عضو آن هستند.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-کاربران-وارد-شده-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">کش نظر دهندگان</h3>
+                            <p>
+                                نتیجه اعمال تغییرات در این قسمت به تنظیمات بخش دیدگا‌ه‌های سایتتان مربوط می‌شود. اگر هم کش نظر دهندگان و هم سیستم مدیریت کش روشن باشد، کاربران نمی‌توانند نظرات خود را بالافاصله مشاهده کنند. بنابراین اگر می‌خواهید کاربران نظراتی که گذاشته‌اند را در همان زمان بتوانند مشاهده کنند پس بهتر است کش نظر دهندگان را خاموش کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-نظر-دهندگان-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">کش REST API</h3>
+                            <p>
+                                این قابلیت برای مدیریت REST API در وردپرس به کار می‌رود. REST API در وردپرس برای اپلیکیشن‌های تحت وب که از وردپرس قدرت می‌گیرند و یا پوسته‌ها، افزونه‌ها و ویرایشگر بلوک است. کش REST API را بهتر است در حالت روشن قرار دهید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-REST-API-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">کش صفحه ورود</h3>
+                            <p>
+                                کش صفحه ورود همانطور که از نامش مشخص است برای مدیریت کش صفحات ورود به سایت استفاده می‌شود. بهتر است کش صفحه ورود را روشن بگذارید تا سرعت بارگذاری سایتتان افزایش یابد.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-صفحه-ورود-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">کش favicon.ico</h3>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-favico.ico-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                بخش کش کش favico.ico افزونه لایت اسپید کش
+                            </p>
+                            <h3 class="split-text">کش منابع PHP</h3>
+                            <p>
+                                با روشن کردن کش منابع PHP عناصر استاتیک شامل CSS و JS که در پوسته سایتتان قرار دارد را وارد پوشه کش می‌کند که این عامل باعث افزایش سرعت سایت شما می‌شود.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-منابع-PHP-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">کش موبایل</h3>
+                            <p>
+                                با روشن کردن کش موبایل در تنظیمات افزونه لایت اسپید کش دو محتوای مختلف برای کش موبایل و دسکتاپ داشته باشید. پیشنهاد این است که اگر از ای ام پی (به انگلیسی: AMP) استفاده نمی‌کنید این قابلیت را خاموش نگه دارید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-موبایل-افزونه-لاسیت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">لیست نمایندگان تلفن همراه</h3>
+                            <p>
+                                لیست نمایندگان تلفن همراه تنها زمانی در دسترس است که کش موبایل را روشن کرده باشید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-لیست-نماینگان-تلفن-همراه-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">کش لینک‌های خصوصی</h3>
+                            <p>
+                                عملکرد کش لینک‌های خصوصی بسیار شبیه به کش صفحه ورود می‌باشد. تنها تفاوت این است که اگر در شرایطی هستید که می‌خواهید بعضی از صفحاتتان که مربوط به کاربر نمی‌شود را به صورت جداگانه کش کنید از این قسمت استفاده کنید. توصیه می‌کنم که این قسمت را خالی رها کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-لینک_های-خصوصی-افزونه-لایت-اسپید-کش.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">کش اجباری URIها</h3>
+                            <p>
+                                سیستم تمامی مسیرهایی که در آن وارد می‌کنید را کش می‌کند حتی اگر از تنظیمات غیر قابل کش استفاده کرده باشید. اگر به صورت کلی سایتتان را غیر قابل کش نکرده باشید نیازی به استفاده از این قابلیت در تنظیمات افزونه لایت اسپید کش هم نخواهید داشت. بنابراین آن را خالی رها کنید و به قسمت بعدی بروید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-کش-اجباری-URIها-افزونه-لایت-اسپید-کش-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">اجبار به کش عمومی URIها</h3>
+                            <p>
+                                در تنظیمات اجبار به کش عمومی URIها می‌توانید صفحات خاص را بدون در نظر داشتن تنظیماتشان، کش کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-اجبار-به-کش-عمومی-URIها-در-تنظیمات-لایت-اسپید-کش-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">رشته Drop Query</h3>
+                            <p>
+                                با اضافه کردن هر رشته کوئری (به انگلیسی: Query) که به کش شدن آن نیاز ندارید می‌توانید سرعت بارگذاری سایتتان را افزایش دهید. در حالت پیشفرض تعدادی رشته در تنظیماتش وجود دارد که اگر نیاز داشته باشید می‌توانید تعدادی را به آن‌ها اضافه و یا کم کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-کش-رشته-drop-query-در-افزونه-لایت-اسپید-کش-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                به طور کلی تنظیمات افزونه لایت اسپید کش برای افزایش سرعت سایت به طور پیش فرض برای تمامی سایت‌ها پاسخگو است، اما بهتر است که برای بازدهی بهتر آن را بسته به نیازتان شخصی سازی کنید.
+                            </p>
+                            <p>
+                                بعد از تمام شدن بخش کش بهتر است یک نگاه کلی به دیگر تب‌های این بخش در تنظیمات افزونه لایت اسپید کش هم بیندازیم.
+                            </p>
+                            <h3 class="split-text">TTL</h3>
+                            <p>
+                                توسط این عملکرد در تنظیمات افزونه لایت اسپید کش می‌توانید مدت زمانی که محتوا در حافظه کش سایتتان می‌ماند را مدیریت کنید. حالت پیشفرض به طور عمومی هیچ مشکلی ندارد و می‌توانید به آن اعتماد کنید، اما در صورت نیاز می‌توانید مقدار آن را کم یا زیاد کنید.
+                            </p>
+                            <h3 class="split-text">پاکسازی</h3>
+                            <p>
+                                توسط عملکرد پاکسازی می‌توانید محتوای خاصی را از حافظه کش سایتتان پاکسازی کنید. توصیه می‌کنم تا “پاکسازی همه هنگام ارتقا” را روشن نگه دارید تا حافظه کش قدیمی در زمان بروزرسانی پاکسازی شود. همچنین اگر منابع هاستتان اجازه می‌دهد با روشن کردن Serve Stale راندمان سایتتان را هم می‌توانید افزایش دهید.
+                            </p>
+                            <h3 class="split-text">استثنائات</h3>
+                            <p>
+                                این قسمت از تنظیمات افزونه لایت اسپید کش برای حذف محتواهایی است که می‌خواهید از تنظیمات کش حذفش کنید. فیلدهای مختلفی داخل این قسمت هستند که می‌توانید آن‌ها را تکمیل کنید، ولی اگر نیازی به آن‌ها ندارید بهتر است آن‌ها را خالی رها کنید.
+                            </p>
+                            <h3 class="split-text">تنظیمات ESI</h3>
+                            <p>
+                                با تنظیمات ESI می‌توانید سایتتان را به چند بخش برای افزونه تبدیل کنید. مثلاً یک قسمت از سایت را به صورت عمومی کش کند یا خصوصی. زمانی که آن را فعال کنید افزونه بسته به تنظیمات شما سیستم کش سایتتان را مدیریت می‌کند.
+                            </p>
+                            <h3 class="split-text">تنظیمات کش Object</h3>
+                            <p>
+                                با روشن کردن کش Object در تنظیمات افزونه لایت اسپید کش سرور در زمان بارگذاری‌های مجدد بسیار سریع‌تر عمل می‌کند.
+                            </p>
+                            <h3 class="split-text">تنظیمات کش مرورگر</h3>
+                            <p>
+                                با روشن کردن کش مرورگر افزونه محتواهای داینامیک را در مرورگر کاربر کش می‌کند به همین دلیل چون تعداد درخواست‌ها از سمت کاربر کاهش پیدا می‌کند شاهد افزایش سرعت سایت خواهید بود.
+                            </p>
+                            <h3 class="split-text">تنظیمات پیشرفته</h3>
+                            <p>
+                                تنظیمات افزونه لایت اسپید کش در این قسمت برای کاربران حرفه‌ای‌تر در نظر گرفته شده است. به عنوان مثال می‌توانید عملکرد HTTP و HTTPS را مدیریت کنید تا با کوکی‌ها (به انگلیسی: Cookies) تداخل نداشته باشند.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="all-in-one-seo">
+                            <h2 class="split-text">بهینه سازی تصویر</h2>
+                            <p>
+                                افزونه لایت اسپید کش شامل ابزارهایی برای بهینه سازی تصاویر و صفحات سایت در اختیار کاربرانش قرار می‌دهد. اگر به دنبال یک سایت با سرعت بارگذاری بالا هستید حتماً این تنظیمات افزونه لایت اسپید کش را با دقت بررسی کنید چرا که برای سئو سایت شما یک فاکتور بسیار ارزشمند است.
+                            </p>
+                            <p>
+                                در این قسمت به تمامی مواردی که در بخش بهینه سازی تصویر افزونه لایت اسپید وجود دارد می‌پردازیم و تمامی امکانات آن را مو به مو بررسی می‌کنیم.
+                            </p>
+                            <p>
+                                هر زمان که کاربری وارد سایت شما می‌شود، تمامی تصاویر و دیگر منابع سایت قبل از اینکه نشان داده شوند توسط مرورگر بارگذاری می‌شوند. به همین دلیل اگر تصاویرتان بهینه سازی نشده باشند یا اندازه آن‌ها بزرگتر از حد نیاز باشد زمان زیادی برای دانلود آن‌ها صرف خواهد شد.
+                            </p>
+                            <p>
+                                خوشبختانه در تنظیمات افزونه لایت اسپید کش می‌توانید با بهینه سازی تصاویر به صورت دسته‌ای یا انتخاب دستی تمام تصاویرتان را بهینه سازی کنید.
+                            </p>
+                            <p>
+                                توجه داشته باشید که اگر از بهینه سازی تصویر در تنظیمات افزونه لایت اسپید کش استفاده می‌کنید افزونه‌های دیگری که برای این کار نصب کرده‌اید را حذف کنید. چرا که منابع هاست اشغال شده و از سمت سرور ممکن است خطا دریافت کنید.
+                            </p>
+                            <p>
+                                وقتی وارد بخش بهینه سازی تصاویر می‌شوید، اولین قسمتی که با آن برخورد می‌کنید خلاصه بهینه سازی تصاویر است. این قسمت معیارهای گوناگونی مانند کاهش اندازه تصویر و تعداد کل تصاویر داخل سایت را بررسی می‌کند.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-بهینه-سازی-تصاویر-خلاصه-بهینه-سازی-تصاویر-افزونه-لایت-اسپید-کش-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                در این بخش از تنظیمات افزونه لایت اسپید می‌توان به این قابلت‌ها نیز اشاره کرد.
+                            </p>
+                            <h3 class="split-text">جمع آوری داده‌های تصاویر</h3>
+                            <p>
+                                پس از بارگذاری تصویر جدید، ارسال درخواست بهینه سازی برایتان نمایان می‌شود. توسط این دکمه می‌‎توانید تصاویر را به سرور ابری لایت اسپید ارسال کنید.
+                            </p>
+                            <p>
+                                توجه داشته باشید که این امکان تنها زمانی برایتان در دسترس خواهد بود که تنظیمات QUIC.cload را انجام داده باشید.
+                            </p>
+                            <h3 class="split-text">Pull Images</h3>
+                            <p>
+                                تصاویری که در فضای ابری لایت اسپید بهینه سازی شده است را به سایتتان بر می‌گرداند.
+                            </p>
+                            <h3 class="split-text">پاک کردن داده‌های ناتمام</h3>
+                            <p>
+                                تمامی فرایند‌های بهینه سازی تصاویری که ناتمام مانده‌اند را حذف می‌کند تا زمانی که بهینه سازی تصاویر دوباره به مشکل بخورد.
+                            </p>
+                            <h3 class="split-text">محاسبه فضای دیسک پشتیبان گیری</h3>
+                            <p>
+                                مقدار فضای در دسترس برای پشتیان گیری را بررسی می‌کند.
+                            </p>
+                            <h3 class="split-text">حذف تمامی نسخه‌های پشتیبان از تصاویر اصلی</h3>
+                            <p>
+                                توسط این گزینه در تنظیمات افزونه لایت اسپید کش تمامی تصاویر پیشتیبان گرفته شده حذف خواهند شد. اگر به فضای بیشتری برای ذخیره سازی نیاز دارید می‌توانید از این قابلیت استفاده کنید. پیشنهاد می‌شود قبل از حذف حتماً فایل پشتیبان را بر روی کامپیوتر خود ذخیره کنید چرا که این عمل در تنظیمات افزونه لایت اسپید کش غیر قابل بازگشت است.
+                            </p>
+                            <h3 class="split-text">اسکن دوباره تصاویر بند انگشتی</h3>
+                            <p>
+                                اگر تصاویر جدیدی که در سایت آپلود کرده‌اید به هر دلیلی توسط افزونه شناسایی نشد می‌توانید توسط قابلیت اسکن دوباره تصاویر بند انگشتی تصاویر جدیدتان را برای بهینه سازی آماده کنید.
+                            </p>
+                            <h3 class="split-text">ابزارهای بهینه سازی</h3>
+                            <p>
+                                توسط این قابلیت در تنظیمات افزونه لایت اسپید کش می‌توانید تایید کنید که کدام تصاویر به کاربر نشان داده شود، استفاده از فایل‌های اصلی یا استفاده از فایل‌های بهینه شده.
+                            </p>
+                            <h3 class="split-text">از بین بردن همه داده‌های بهینه سازی</h3>
+                            <p>
+                                توسط این گزینه می‌توانید تمام داده‌ها را حذف و تنظیمات افزونه لایت اسپید کش مربوط به بهینه سازی تصاویر را به حالت پیشفرض بازگردانید.
+                            </p>
+                            <p>
+                                حال وقت آن رسیده است تا به تب کناری خلاصه بهینه سازی تصویر رفته و تنظیمات افزونه وردپرس کش برای افزایش سرعت سایت را در قسمت تنظیمات بهینه سازی تصویر ادامه دهیم. در این قسمت تعدادی عملکرد مختلف وجود دارد که در ادامه آن‌ها را بررسی می‌کنیم.
+                            </p>
+                            <h3 class="split-text">درخواست خودکار Cron</h3>
+                            <p>
+                                این قابلیت به صورت خودکار تمامی دستورات بهینه سازی را از طریق Cron به سیستم منتقل می‌کند. این قسمت را بهتر است روشن نگه دارید.
+                            </p>
+                            <h3 class="split-text">Auto Pull Cron</h3>
+                            <p>
+                                عملکرد Auto Pull Cron در تنظیمات افزونه لایت اسپید کش وابسته به گزینه قبلی است. که بهتر است این گزینه را هم روشن کنید. این نکته را باید بدانید که بعد از بارگذاری هر تصویر اگر این گزینه روشن باشد باید بر روی دکمه Pull Image کلیک کنید.
+                            </p>
+                            <h3 class="split-text">بهینه سازی تصاویر اصلی</h3>
+                            <p>
+                                اگر می‌خواهید از تنظیمات بهینه سازی تصاویر در افزونه استفاده کنید حتماً باید این گزینه را روشن کنید. بعد از روشن کردن این قابلیت افزونه تمام تصاویر jpg و png را بهینه می‌کند و یک نسخه پشتیبان از آن‌ها را ذخیره می‌کند. تنها در مواردی که نمی‌خواهید بهینه سازی تصاویر را به افزونه بسپارید این قابلیت را خاموش کنید.
+                            </p>
+                            <h3 class="split-text">حذف پشتیبان اصلی</h3>
+                            <p>
+                                همانطور که از نام این قابلیت مشخص است، تمامی فایل‌های پشتیبان اصلی حذف می‌شوند. اما این نکته را بدانید که پس از حذف فایل‌های اصلی دیگر قادر نخواهید بود تا آن‌ها را بازگردانی کنید. بهتر است این قسمت را خاموش کنید.
+                            </p>
+                            <h3 class="split-text">بهینه سازی بدون کاهش کیفیت</h3>
+                            <p>
+                                اگر نمی‌خواهید از کیفیت تصاویرتان در هنگام بهینه سازی کم شود حتماً این گزینه را در تنظیمات افزونه لایت اسپید کش روشن کنید.
+                            </p>
+                            <h3 class="split-text">نگه داشت اطلاعات EXIF/XMP</h3>
+                            <p>
+                                این قابلیت به صورت پیش فرض روشن است، اما به دلیل اینکه اگر روشن بماند حجم تصاویر بهینه سازی شده افزایش می‌یابد بهتر است آن را خاموش کنید.
+                            </p>
+                            <h3 class="split-text">تعویض تصاویر WebP</h3>
+                            <p>
+                                با تعویض تصاویر به WebP سایتتان حداقل ۳۰% افزایش سرعت را تجربه خواهد کرد. بدیهی است که باید این قابلیت را روشن نگه دارید مگر در مواقعی که تصاویری که بارگذاری می‌کنید WebP باشند.
+                            </p>
+                            <h3 class="split-text">مشخصه WebP برای جایگزینی</h3>
+                            <p>
+                                فرمت تصاویری که می‌خواهید به WebP تبدیل کنید را در این بخش مدیریت کنید. به سادگی هر فرمت را در یک خط بگذارید و باقی را به افزونه بسپارید.
+                            </p>
+                            <h3 class="split-text">WebP برای srcset اضافی</h3>
+                            <p>
+                                با روشن کردن این قسمت در تنظیمات افزونه لایت اسپید کش تمامی تصاویری که از محدوده تعریف شده افزونه برای تبدیل تصاویر به WebP خارج هستند هم تبدیل به WebP می‌شوند.
+                            </p>
+                            <h3 class="split-text">کنترل کیفیت تصویر وردپرس</h3>
+                            <p>
+                                کیفیت پیش فرض همیشه مورد قبول است. اما اگر می‌خواهد آن را افزایش یا کاهش دهید می‌توانید از این قسمت استفاده کنید.
+                            </p>
+                            <h3 class="split-text">بهینه سازی برگه</h3>
+                            <p>
+                                بعد از اینکه تنظیمات افزونه لایت اسپید کش برای بهینه سازی تصاویر را انجام دادید نوبت به تنظیمات بهینه سازی برگه توسط این افزونه می‌رسد. با تنظیماتی که در این بخش انجام می‌دهید می‌توانید سرعت سایتتان را به مراتب بهبود دهید.
+                            </p>
+                            <p>
+                                زمانی که وارد قسمت بهینه سازی برگه می‌شوید. افزونه پیشنهادات زیادی را برای افزایش سرعت سایت و بهینه سازی برگه‌ها پیشنهاد می‌دهد که شامل بهینه سازی HTML، CSS و فایل‌های JS است.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بخش-بهینه-سازی-برگه-افزونه-لایت-اسپید-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                در ادامه تمام تب‌های موجود در این بخش را یک به یک بررسی خواهیم کرد.
+                            </p>
+                            <h3 class="split-text">تنظیمات CSS</h3>
+                            <p>
+                                CSS Minify: با روشن کردن CSS Minify تمامی المان‌های اضافی که در کدهای CSS وجود دارند حذف می‌شوند مانند فضاهای خالی و دیگر موارد. بهتر است این گزینه را روشن کنید.
+                            </p>
+                            <p>
+                                ترکیب CSS: با روشن کردن این قابلیت در تنظیمات افزونه لایت اسپید کش تمام دستورات CSS با هم ادغام می‌شوند تا سرعت بارگذاری سایتتان افزایش یابد. پیشنهاد این است که به دلیل استفاده زیاد از منابع سایت بهتر است این مورد را خاموش کنید.
+                            </p>
+                            <p>
+                                Generate UCSS: قابلیت Generate UCSS به طور کاملاً مستقیم به مورد قبلی مربوط است. پس اگر گزینه قبلی را خاموش کرده‌اید این گزینه را نیز خاموش نگه دارید.
+                            </p>
+                            <p>
+                                UCSS Inline: قابلیت UCSS Inline در تنظیمات افزونه لایت اسپید کش بارگذاری فایل‌های اضافی CSS را کاهش می‌دهد. این قابلیت با ترکیب CSS مربوط است. اگر می‌خواهید این قابلیت را روشن کنید باید قابلیت بارگذاری CSS ناهمگام که در ادامه به آن می‌رسیم هم روشن کنید. هر چند توصیه این است که خاموش نگه‌ش دارید.
+                            </p>
+                            <p>
+                                CSS Comibine External and Inline: این مورد را تنها زمانی روشن کنید که ترکیب CSS هم روشن کرده باشید در غیر این صورت بهتر است خاموش بماند.
+                            </p>
+                            <p>
+                                بارگذاری CSS ناهمگام: با روشن کردن این قابلیت فایل‌های CSS و HTML به طور همزمان بارگذاری می‌شوند. بهتر است این گزینه را خاموش کنید.
+                            </p>
+                            <p>
+                                CCSS Per URL: CCSS Per URL در تنظیمات افزونه لایت اسپید کش فایل‌های CSS را در هر پست تایپ به طور جداگانه پردازش می‌کند بهتر است که با خاموش کردن این مورد بگذارید فایل‌های CSS برای هر صفحه به طور جداگانه پردازش شوند.
+                            </p>
+                            <p>
+                                Inline CSS Asynic Lib: با روشن کردن این گزینه از بارگذاری و پردازش CSSهای ناهمگام جلوگیری کنید. بهتر است این مورد را روشن نگه دارید.
+                            </p>
+                            <p>
+                                Font Display Optimization: این مورد در تنظیمات افزونه لایت اسپید کش در شرایطی به کار می‌رود که کاربران هنگام ورود به سایت ابتدا فونت پیشفرض را می‌بینند و سپس فونت انتخابی شما بارگذاری می‌شود. به دلیل احتمال بالا در تداخل بهتر است این گزینه را در حالت پیشفرض قرار دهید.
+                            </p>
+                            <h3 class="split-text">تنظیمات JS</h3>
+                            <p>
+                                JS Minify: این گزینه با بهینه سازی فایل‌های JS اسکریپت‌های (به انگلیسی: Scripts) غیر ضروری را حذف می‌کند. بهتر است این مورد را روشن کنید.
+                            </p>
+                            <p>
+                                ترکیب JS: با روشن کردن این مورد در تنظیمات افزونه لایت اسپید کش تمامی فایل‌های JS با هم ترکیب می‌شوند و به یک فایل واحد تبدیل می‌شوند. بهتر است این گزینه را روشن نکنید.
+                            </p>
+                            <p>
+                                JS Combine External and Inline: این قابلیت دقیقاً مشابه با CSS Comibine External and Inline کار می‌کند. تنها زمانی آن را روشن کنید که مورد قبلی را نیز روشن کرده باشید.
+                            </p>
+                            <p>
+                                بارگذاری JS با تاخیر: قبل از اینکه بخواهید تنظیمات افزونه لایت اسپید کش در این قسمت را عوض کنید نیاز است تا همه شرایط را یک بار آزمایش کنید چرا که در هر سایتی ممکن است رفتار متفاوتی از خود نشان دهد. اگر “به تعویق افتاده” را انتخاب کنید افزونه فایل‌های JS را بعد از فایل‌های HTML بارگذاری می‌کند. اما با انتخاب گزینه با تاخیر افزونه منتظر می‌ماند تا فایل‌های JS را بعد از فعالیت کاربر بارگذاری کند.
+                            </p>
+                            <h3 class="split-text">HTML Settings</h3>
+                            <p>
+                                HTML Minify: با روشن کردن HTML Minify در تنظیمات افزونه لایت اسپید کش فایل‌های غیر ضروری در کدهای HTML حذف می‌شوند. بهتر است این گزینه را روشن کنید.
+                            </p>
+                            <p>
+                                واکشی اولیه DNS: اگر از DNS استفاده می‌کنید حتماً متوجه شده‌اید که وقتی می‌خواهید وارد سایت‌ بشوید مقداری بیشتر باید منتظر بمانید تا سایت فراخانی شود. با وارد کردن لینک‌ها به این قسمت این فرایند به مقدار قابل توجهی کاهش پیدا می‌کند.
+                            </p>
+                            <p>
+                                DNS Prefetch Control: اگر در قسمت قبل لینک‌هایی را وارد کرده باشید با روشن کردن این گزینه افزونه به صورت خودکار این رفتار را بر روی تمامی لینک‌ها شامل انواع پست تایپ‌ها، فایل‌های CSS، جاوا اسکریپت و تصاویر اعمال می‌کند. بهتر است این مورد را روشن کنید.
+                            </p>
+                            <p>
+                                HTML Lazy Load Selector: با وارد کردن هر مورد در یک خط می‌توانید لود تنبل را در کلاس و یا ID فایل‌های HTML شخصی سازی کنید.
+                            </p>
+                            <p>
+                                حذف رشته‌های Query: به دلیل اینکه با روشن کردن این مورد تغییر خاصی در تنظیمات افزونه لایت اسپید کش و همچنین سرعت سایت رخ نمی‌دهد بهتر است آن را خاموش کنید.
+                            </p>
+                            <p>
+                                بارگیری ناهمگام فونت‌های گوگل: با روشن کردن این گزینه فونت‌های گوگل بارگذاری می‌شوند. از آنجا که تمامی این فونت‌ها در اغلب مرورگرها به صورت پیشفرض وجود دارند بهتر است با خاموش کردنش به سرعت بارگذاری سایتتان لطمه نزنید.
+                            </p>
+                            <p>
+                                حذف فونت‌های گوگل: اگر از فونت‌هایی غیر از فونت‌های گوگل استفاده می‌کنید این گزینه را حتماً روشن کنید.
+                            </p>
+                            <p>
+                                حذف Emoji وردپرس: با روشن کردن این مورد در تنظیمات افزونه لایت اسپید کش تمامی Emojiهای وردپرس حذف می‌شوند و فقط موارد پیشفرض باقی خواهند ماند. اگر از Emoji استفاده نمی‌کنید این مورد را روشن کنید.
+                            </p>
+                            <p>
+                                Remove Noscript Tags: اگر فکر می‌کنید تعدادی از کاربران سایتتان هستند که از مرورگرهای قدیمی استفاده می‌کنند این گزینه را روشن کنید در غیر این صورت بگذارید خاموش بماند.
+                            </p>
+                            <h3 class="split-text">تنظیمات رسانه</h3>
+                            <p>
+                                Preload Feature Image: با روشن کردن این گزینه قبل از هر چیزی تصویر شاخص بارگذاری خواهد شد.
+                            </p>
+                            <p>
+                                بارگذاری تنبل تصاویر: بارگذاری تنبل تصاویر یکی از کارهای بسیار مهم در سئو و قیمت خدمات سئو است. با روشن کردن لود تنبل تصاویر تنها در زمانی که نیاز به دیده شدن داشته باشند بارگذاری خواهند شد و این عامل بسیار در سرعت سایت شما تاثیر گذار است.
+                            </p>
+                            <p>
+                                Basic Image Placeholder: زمانی که بارگذاری تنبل تصاویر را در تنظیمات افزونه لایت اسپید کش انتخاب می‌کنید. یک تصویر به صورت پیشفرض به کاربر تا زمانی که تصویر بارگذاری شود نشان داده می‌شود. می‌توانید توسط این قسمت این تصویر را شخصی سازی کنید.
+                            </p>
+                            <p>
+                                نگهدارنده واکنشگرا: با روشن کردن این قابلیت اندازه تصاویر با اندازه تصویر کاربر همگام سازی می‌شود. بنابراین مهم است که حتماً نگهدارنده واکنشگرا را روشن کنید.
+                            </p>
+                            <p>
+                                Responsive Placeholder SVG: افزونه در این قسمت به صورت اتوماتیک تصویری که می‌خواهید برای لود تنبل به کار ببرید را به SVG تبدیل می‌کند.
+                            </p>
+                            <p>
+                                Responsive Placeholder Color: رنگ پیشفرضی که برای لود تنبل در افزونه است برای عموم کاربران مناسب خواهد بود اما اگر خواستید می‌توانید آن را از این قسمت عوض کنید.
+                            </p>
+                            <p>
+                                LQIP Cloud Generator: با روشن کردن این گزینه در تنظیمات افزونه لایت اسپید کش لود تنبل تصاویر به گونه‌ای کار می‌کند که تصاویر ابتدا به صورت تار و بدون کیفیت هستند و سپس در هنگامی که کاربر آن‌ها را می‌بیند کیفیتشان درست می‌شود.
+                            </p>
+                            <p>
+                                LQIP Quality: LQIP Quality کاملاً مربوط به مورد قبل است، با اعدادی که بین ۱ تا ۲۰ می‌توانید انتخاب کنید کیفیت تصویر افزایش یا کاهش میابد. هر چه عدد بزرگتر باشد کیفیت هم بهتر می‌شود و البته که سرعت بارگذاری سایت نیز کاهش میابد.
+                            </p>
+                            <p>
+                                LQIP Minimum Dimension: LQIP تنها تصاویری را نمایش می‌دهد که در این اندازه‌ای که وارد کرده‌اید باشند. تصاویر بزرگتر و یا کوچکتر بارگذاری نخواهند شد.
+                            </p>
+                            <p>
+                                Generate LQIP In Background: با روشن کردن این مورد تصاویر LQIP در پیش زمینه بارگذاری خواهند شد. خاموش کردنش موجب افزایش سرعت سایت می‌شود.
+                            </p>
+                            <p>
+                                آی فریم لود تنبل: برای فریم یا قاب لود تنبل این مورد را در تنظیمات افزونه لایت اسپید کش بهتر است روشن کنید.
+                            </p>
+                            <p>
+                                Add Missing Sizes: با وارد کردن طول و عرض تصاویر به افزونه لایت اسپید کمک کنید تا تصاویر به صورت خودکار برای آن اندازه‌ها بهینه شوند.
+                            </p>
+                            <p>
+                                Media Excludes: این بخش از تنظیمات افزونه لایت اسپید کش برای تصاویری مورد استفاده قرار می‌گیرد که نمی‌خواهید با لود تنبل بارگذاری شوند. تصویری مانند لوگو و دیگر تصاویر مهمی که می‌تواند تجربه کاربری را تحت تاثیر قرار دهد. چرا که مهم است بعضی از تصاویر قبل از دیگر المان‌ها بارگذاری شوند.
+                            </p>
+                            <h3 class="split-text">بومی سازی</h3>
+                            <p>
+                                Gravatar Cache: با روشن کردن این قابلیت در تنظیمات افزونه لایت اسپید کش، به سیستم اجازه می‌دهید تا تصاویر Gravatar را در سیستم کاربر ذخیره کند. تا هر بار این تصاویر بارگذاری نشوند.
+                            </p>
+                            <p>
+                                Gravatar Cache Cron: اگر مورد قبلی را روشن کرده‌اید این مورد را نیز باید حتماً روشن کنید.
+                            </p>
+                            <p>
+                                Gravatar Cache TTL: در این مورد بهتر است تغییری به آن ندهید و به حالت پیشفرض اعتماد کنید.
+                            </p>
+                            <h3 class="split-text">تراز</h3>
+                            <p>
+                                اگر می‌خواهید یک المان از سایتتان را از دید افزونه مخفی کنید آن‌ها را می‌بایست در این قسمت وارد کنید. هر المانی شامل یک لینک خاص یا فایل CSS یا هر چیز دیگری است.
+                            </p>
+                            <p>
+                                در حالت عادی نیاز نیست نگران چیزی در این قسمت باشید اما اگر بعد از تنظیمات افزونه لایت اسپید کش جایی از سایتتان به خوبی بارگذاری نشد می‌توانید آن را در اینجا وارد کنید تا با بارگذاری معمول مشکلی برایش بوجود نیاید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/تراز-تنظیمات-در-افزونه-لایت-اسپید-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                بعد از تغییر در تنظیمات افزونه لایت اسپید کش فراموش نکنید تا تغییرات را ذخیره کنید.
+                            </p>
+                            <h3 class="split-text">پایگاه داده</h3>
+                            <p>
+                                در تنظیمات افزونه لایت اسپید کش بخشی وجود دارد به نام پایگاه داده. با عملکردهای این بخش می‌توانید پایگاه داده وردپرس را بهینه سازی کنید تا سرعت سایتتان افزایش یابد.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/بهینه-سازی-پایگاه-داده-کش-اسپید-لایت-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                کار با این قسمت بسیار ساده است، تنها کافی است هر قسمت از پایگاه داده که می‌خواهید بهینه سازی شود بر رویش کلیک کنید تا افزونه این کار را برایتان انجام دهد یا به راحتی بر روی پاکسازی همه کلیک کنید و یک پایگاه داده خلوت و سریع تحویل بگیرید.
+                            </p>
+                            <p>
+                                برای بهینه سازی پایگاه داده هم می‌توانید تنظیمات افزونه لایت اسپید کش را شخصی سازی کنید. به تب کناری یعنی تنظیمات بهینه سازی پایگاه داده رفته و تنظیمات را بررسی کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/تنظیمات-افزونه-لایت-اسپید-کش-تنظیمات-بهینه-سازی-پایگاه-داده-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">خزنده</h3>
+                            <p>
+                                در تنظیمات افزونه لایت اسپید کش بخشی وجود دارد با نام خزنده که با قابلیت کرال (به انگلیسی: Crowl) صفحات منقضی شده را شناسایی و با صفحات جدید تعویض می‌کند.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/خزنده-کش-لایت-اسپید-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <p>
+                                این گزینه در اغلب هاستینگ‌ها به طور پیشفرض غیر فعال است و نیاز است که برای فعال کردن آن با سرویس هاستینگ خود تماس بگیرید. در نظر داشته باشید که اگر منابع هاستتان محدود باشد ممکن است با فعال کردن خزنده کش لایت اسپید سایتتان دچار مشکل شود.
+                            </p>
+                            <h3 class="split-text">جعبه ابزار</h3>
+                            <p>
+                                در تنظیمات افزونه لایت اسپید کش، جعبه ابزار هم یک سری امکانات بیشتر به کاربران می‌دهد. شامل تنظیمات بیشتر برای کش سایت تا ویرایش فایل htaccess و بسیاری امکانات دیگر.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/litespeedcachesetting/جعبه-ابزار-کش-لایت-اسپید-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+    />
+                            <h3 class="split-text">جمع بندی</h3>
+                            <p>
+                                کش کردن صفحات سایت یکی از مهم‌ترین کارهایی است که هر صاحب سایتی برای بهبود عملکرد سایتش باید آن را انجام دهد. اگر تنظیمات افزونه لایت اسپید کش را درست و طبق گفته‌های این مطلب پیش ببرید شاهد افزایش سرعت سایتتان خواهید بود.
+                            </p>
+                            <p>
+                                اگر سرویس هاستینگتان لایت اسپید است بهترین افزونه کش بدون شک افزونه لایت اسپید کش است که شما را از هر افزونه دیگری بی نیاز می‌کند.
+                            </p>
+                            <p>
+                                در این مطلب به تمام تنظیماتی که برای افزایش سرعت سایتتان نیاز دارید پرداختیم و یک به یک آن‌ها را بررسی کردیم. و در آخر اگر سوال یا نظری دارید آن را در بخش دیدگا‌ها با ما در میان بگذارید.
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">اگر این مطلب به کارتان آمد</span>
+                        <h2 class="section-title split-title">بیشتر بخوانید</h2>
+                        <p class="section-desc">انتخاب افزونه فقط یک بخش از سئو است. در این نوشته‌ها سراغ موضوعات دیگری رفته‌ایم که کمک می‌کنند سایتتان بهتر دیده و بررسی شود.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="litespeed-cache-setting"></comments-section>
+        </main>
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script src="/assets/src/components/blurup.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>
