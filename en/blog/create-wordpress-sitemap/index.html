@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/en/blog/create-wordpress-sitemap/" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/createwordpresssitemap/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/createwordpresssitemap/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/en/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/create-wordpress-sitemap/" />
+
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+    <body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+<main class="has-footer-gap">
+
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">Create a WordPress Sitemap</span>
+                            <span class="h1_sub reveal-up">Learn how to set up XML and HTML sitemaps and submit them to Google and Bing.</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+            <section class="article-meta-section">
+                <div class="container-1300">
+                    <div class="article-meta-bar reveal-up">
+                        <div class="meta-author-group">
+                            <div class="author-avatar-wrap">
+                                <img src="/assets/images/favicon.svg" alt="آرمین سیلا‌طانی" data-blurup="true" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="author-details">
+                                <span class="eyebrow">نویسنده</span>
+                                <strong class="author-name">Armin Silatani</strong>
+                            </div>
+                        </div>
+
+                        <div class="meta-telemetry-grid">
+                            <div class="telemetry-item">
+                                <span class="eyebrow">تاریخ انتشار</span>
+                                <time datetime="2023-10-30">October 30, 2023</time>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">زمان مطالعه</span>
+                                <span>X minutes</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">دسته‌بندی</span>
+                                <span>New Category</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="create-wordpress-sitemap"
+                             data-category-ids="1,3">
+
+                        <div class="prose-section reveal-up" id="why-sitemap">
+                            <p>
+                                The first question that comes to mind after finishing a website is undoubtedly: How do I create a WordPress sitemap? A sitemap helps search engines and your website visitors understand how your site is structured, which can positively affect your website's SEO.
+                            </p>
+                            <p>
+                                If you are an experienced web designer, you probably know that creating a sitemap in WordPress is very important. One of the main reasons is that it allows search engines to crawl your website more accurately.
+                            </p>
+                            <p>
+                                In this article, we will explore the benefits of creating a sitemap in WordPress and explain the differences between XML and HTML sitemaps so you can use them to optimize your website. We will also cover how to create a WordPress sitemap and, finally, how to submit it to search engines such as Google and Bing.
+                            </p>
+
+                            <h2 class="split-text">What Is a Sitemap and Why Do You Need It?</h2>
+                            <p>
+                                A sitemap is an overview of all the pages published on your website. It allows both visitors and search engines to view the pages available on your site.
+                            </p>
+                            <p>
+                                Creating a sitemap in WordPress offers several additional benefits for website owners, which we will explore below:
+                            </p>
+                            <ul>
+                                <li><strong>Notifying Search Engines:</strong> When you publish a new post or article, creating a sitemap in WordPress helps notify search engines about the new content. This allows search engine crawlers to discover the URL more easily and can help speed up the indexing process.</li>
+                                <li><strong>Easier Access to URLs:</strong> All your website URLs are presented in an organized structure that is accessible to both visitors and search engines. With a sitemap in place, search engines are less likely to overlook posts, articles, or even multimedia files.</li>
+                                <li><strong>Supporting Website Optimization:</strong> When planning your website's SEO, a sitemap can help you check whether duplicate content has been published. This is useful for identifying potential content duplication issues that may affect your website's SEO.</li>
+                            </ul>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="xml-vs-html">
+                            <h2 class="split-text">The Difference Between XML and HTML Sitemaps</h2>
+                            <p>
+                                When creating a sitemap in WordPress, you have two different options: an XML sitemap and an HTML sitemap. Each serves a different purpose, so relying on only one of them is not sufficient.
+                            </p>
+                            <p>
+                                An XML sitemap makes it easier for search engine bots to read your website's content and page information. An HTML sitemap, on the other hand, presents all the pages of your website in HTML format. Generally, HTML sitemaps are intended for website visitors, while XML sitemaps are designed for search engines. In short, you should create both types of sitemaps.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="xml-sitemap">
+                            <h2 class="split-text">How to Create an XML Sitemap in WordPress</h2>
+                            <p>
+                                As mentioned earlier, you need an XML sitemap to communicate your website's structure to search engines more effectively. In this section, we will cover all the methods for creating an XML sitemap in WordPress and explain each one in detail.
+                            </p>
+
+                            <h3>How to Create a WordPress Sitemap Without a Plugin</h3>
+                            <p>
+                                Creating an XML sitemap in WordPress without a plugin allows you to provide search engines with exactly the information you want and customize the sitemap as much as possible. However, this method requires relatively more time.
+                            </p>
+                            <p>
+                                To create a WordPress sitemap without a plugin, first open a text editor such as Windows Notepad. Then, enter all the information you want to communicate to search engines, as shown in the following example.
+                            </p>
+                            <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+   &lt;url&gt;
+      &lt;loc&gt;http://www.example.com/&lt;/loc&gt;
+      &lt;lastmod&gt;2021-07-18&lt;/lastmod&gt;
+      &lt;changefreq&gt;monthly&lt;/changefreq&gt;
+      &lt;priority&gt;0.5&lt;/priority&gt;
+   &lt;/url&gt;
+&lt;/urlset&gt;</code></pre>
+                            <p>
+                                This sitemap contains several XML tags. Some are required, while others are optional. Let's start by examining the tags that must be included in your website's sitemap.
+                            </p>
+                            <p>
+                                <strong>&lt;urlset&gt;</strong> The &lt;urlset&gt; tag defines the beginning and end of the sitemap.
+                            </p>
+                            <p>
+                                <strong>&lt;url&gt;</strong> The &lt;url&gt; tag is a parent element that contains all the information associated with a URL.
+                            </p>
+                            <p>
+                                <strong>&lt;loc&gt;</strong> The &lt;loc&gt; tag contains the address of each page. Keep in mind that the URL must not exceed 2,048 characters.
+                            </p>
+                            <p>
+                                There are also some optional tags that you can use in your sitemap, which we will explain below.
+                            </p>
+                            <p>
+                                <strong>&lt;lastmod&gt;</strong> The date when a page was last modified is specified using the &lt;lastmod&gt; tag. The correct date format is YYYY-MM-DD.
+                            </p>
+                            <p>
+                                <strong>&lt;changefreq&gt;</strong> This tag tells search engines how frequently a page is updated. However, Google does not use this value as a crawling control signal.
+                            </p>
+                            <p>
+                                <strong>&lt;priority&gt;</strong> The &lt;priority&gt; tag allows you to communicate the relative importance of your website's pages to search engines. The priority value can range from 0.0 to 1.0, with a default value of 0.5. However, Google does not use this value for ranking.
+                            </p>
+                            <p>
+                                After creating your XML sitemap in WordPress, you need to upload it to your website's root directory so that it can be accessed through an address like the following:
+                            </p>
+                            <pre><code>http://example.com/sitemap.xml</code></pre>
+                            <p>
+                                The next step is to submit your sitemap to search engines. However, before doing so, I recommend validating it with an available sitemap validation tool to make sure it works correctly.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/آزمایش-نقشه-سایت-xml-1536x768.webp"
+        alt="Validating an XML sitemap with a validation tool"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                If your sitemap does not contain any errors, you should see a result similar to this:
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/نتیجه-بررسی-نقشه-سایت-xml-1536x768.webp"
+        alt="Successful validation result of an XML sitemap"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                However, if an error is present, you will see a result similar to the following:
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/خطا-ساخت-نقشه-سایت-در-وردپرس-xml-1536x768.webp"
+        alt="Failed validation result of an XML sitemap"
+        loading="lazy"
+        decoding="async"
+/>
+                            <h3>How to Create an XML Sitemap in WordPress with a Plugin</h3>
+                            <p>
+                                Creating an XML sitemap in WordPress with a plugin not only saves time but also makes the sitemap creation process easier. Furthermore, you do not need to update the sitemap manually whenever your website changes, as updates are automatically reflected in the sitemap.
+                            </p>
+                            <p>
+                                In the following sections, we will explain how to create an XML sitemap using three trusted plugins.
+                            </p>
+
+                            <h3>How to Create an XML Sitemap in WordPress with Yoast SEO</h3>
+                            <p>
+                                As we mentioned in our article about the best SEO plugins for WordPress, <strong>Yoast SEO</strong> is considered one of the best plugins in this field and is also the choice of many well-known SEO professionals. Alongside its features for professional website SEO, Yoast SEO provides reliable support for creating a sitemap in WordPress.
+                            </p>
+                            <p>
+                                To create a sitemap in WordPress using the Yoast SEO plugin, follow these steps in order:
+                            </p>
+                            <p>
+                                First, open your WordPress dashboard and navigate to the Plugins section. Click <strong>Add New Plugin</strong>, search for Yoast SEO, install the plugin, and then activate it.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/افزونه-yoastseo.webp"
+        alt="Yoast SEO in the WordPress plugin section"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                Next, find Yoast SEO in the left-hand menu of your WordPress dashboard and open its settings.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-افزونه-یوست-سئو-برای-ساخت-نقشه-سایت-XML-1536x768.webp"
+        alt="Yoast SEO plugin settings for the XML sitemap"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                On the page that opens, find the XML sitemaps feature and enable it.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-نقشه-XML-افزونه-یوست-سئو-1536x768.webp"
+        alt="XML sitemap settings of the Yoast SEO plugin"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                To check whether your WordPress sitemap has been created correctly, click <strong>View the XML sitemap</strong>.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/مشاهده-نقشه-های-سایت-XML-در-افزونه-یوست-سئو-1536x768.webp"
+        alt="Feature to view the XML sitemaps in the Yoast SEO plugin"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                You will then be redirected to your sitemap, where you can view all the links on your website.
+                            </p>
+                            <p>
+                                One interesting feature of Yoast SEO is its ability to connect a WordPress website to search engines. This makes submitting your sitemap to search engines much easier, without requiring additional steps.
+                            </p>
+
+                            <h3>How to Create an XML Sitemap in WordPress with Rank Math SEO</h3>
+                            <p>
+                                <strong>Rank Math SEO</strong> is another one of the most well-known SEO plugins for WordPress. Creating a sitemap in WordPress with this plugin is easier than you might think, and you can generate a sitemap for your website in just a few clicks. However, if your website has specific complexities, you may need to adjust the default settings and customize the XML sitemap according to your requirements. Let's go through all the steps in order.
+                            </p>
+                            <p>
+                                The first step is to install the plugin. In your WordPress dashboard, navigate to the Plugins section and select <strong>Add New Plugin</strong>. Search for <strong>Rank Math SEO</strong>, install it, and activate it.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/افزونه-رنک-مث-سئو-در-وردپرس.webp"
+        alt="Rank Math SEO plugin in WordPress"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                Next, find Rank Math SEO in the WordPress dashboard's left-hand menu and click <strong>Sitemap Settings</strong> in its submenu.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-نقشه-سایت-در-افزونه-سئو-رنک-مث-1536x768.webp"
+        alt="Sitemap settings in the Rank Math SEO plugin"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                As you can see, this section contains the settings for creating an XML sitemap in WordPress with Rank Math. Let's examine these settings in more detail.
+                            </p>
+                            <p>
+                                <strong>General:</strong> The General tab in the Rank Math SEO plugin provides straightforward and easy-to-understand settings for creating a sitemap in WordPress. Their purpose will become clear as you read through the available options.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/امکانات-و-تنظیمات-ساخت-نقشه-سایت-در-افزونه-سئو-رنک_مث-1536x768.webp"
+        alt="Features and settings for creating a sitemap in the Rank Math SEO plugin"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                <strong>HTML Sitemap:</strong> As mentioned earlier, creating a sitemap in WordPress can involve both XML and HTML sitemaps. This tab contains the settings for creating an HTML sitemap in WordPress using the Rank Math SEO plugin.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-مربوط-به-ساخت-نقشه-سایت-HTML-در-افزونه-سئو-رنک-مث-1536x768.webp"
+        alt="Settings for creating an HTML sitemap in the Rank Math SEO plugin"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                <strong>Post Types:</strong> This section, which also contains submenus, is used to configure and create sitemaps for the different post types available on your website.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-برای-پست-تایپ-های-مختلف-در-افزونه-سئو-زنک-مث-1536x768.webp"
+        alt="Creating a sitemap for different post types in the Rank Math SEO plugin"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                <strong>Taxonomies:</strong> The Taxonomies section allows you to configure sitemap settings for your website's taxonomies. Taxonomies are the classification systems used to organize website content, including categories, tags, and similar groupings.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-طبقه-بندی-ها-در-افزونه-سئو-رنک-مث-1536x768.png"
+        alt="Creating a sitemap for taxonomies in the Rank Math SEO plugin"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                Keep in mind that the address of the generated sitemap is displayed at the top of each tab. If you run an online store, the dedicated post type for products will also be added to this list.
+                            </p>
+                            <p>
+                                After creating your sitemap in WordPress with Rank Math SEO, complete the process by clicking <strong>Save Changes</strong>. If you want to start over, clicking the reset button will restore all settings to their default values.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ذخیزه-نقشه-سایت-در-افزونه-سئو-رنک-مث-1536x768.webp"
+        alt="Saving the sitemap in the Rank Math SEO plugin"
+        loading="lazy"
+        decoding="async"
+/>
+                            <h3>How to Create an XML Sitemap in WordPress with Google XML Sitemaps</h3>
+                            <p>
+                                The <strong>Google XML Sitemaps</strong> plugin is suitable for users who do not use additional SEO plugins but still want to automate sitemap creation in WordPress without spending time on it. If you belong to this group, follow the instructions below to use Google XML Sitemaps.
+                            </p>
+                            <p>
+                                First, open your WordPress dashboard, navigate to the Plugins section, and click <strong>Add New Plugin</strong>. Search for <strong>Google XML Sitemaps</strong>, install the plugin, and activate it.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-در-وردپرس-توسط-افزونه-Google-XML-Sitemaps-1536x768.webp"
+        alt="Creating a sitemap in WordPress with the Google XML Sitemaps plugin"
+        loading="lazy"
+        decoding="async"
+/>                    
+                            <p>
+                                Next, go to <strong>Settings &gt; XML Sitemaps</strong> in your WordPress dashboard.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-افزونه-xml-sitemap-1536x768.webp"
+        alt="Sitemap creation with the Google XML Sitemaps plugin"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                At first, the numerous untranslated settings may make creating a sitemap in WordPress with this plugin seem difficult. However, don't worry. Working with Google XML Sitemaps is much simpler than using the other plugins discussed in this article. All you need to do is enable the following checkbox:
+                            </p>
+                            <p>
+                                <strong>Use IndexNow Protocol to notify Microsoft Bing, Seznam.cz, Naver, and Yandex search engines about updates to your site</strong>
+                            </p>
+                            <p>
+                                This allows the plugin to notify the supported search engines about updates and changes to your website.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/اعلام-ساخت-نقشه-جدید-سایت-به-موتورهای-جستوجو-با-افزونه-گوگل-سایت-مپ-1536x768.webp"
+        alt="Notifying search engines about the new sitemap with the Google XML Sitemaps plugin"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                Finally, complete the sitemap creation process by clicking the <strong>Update Options</strong> button.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ذخیره-تغییرات-در-افزونه-Google-XML-Sitemaps-1536x768.webp"
+        alt="Saving changes in the Google XML Sitemaps plugin"
+        loading="lazy"
+        decoding="async"
+/>      
+                        </div>
+
+                        <div class="prose-section reveal-up" id="submit-sitemap">
+                            <h2 class="split-text">Submitting a Sitemap to Search Engines</h2>
+                            <p>
+                                After creating your sitemap in WordPress, it is time to submit it to search engines such as Google and Bing so that they can discover and potentially index your website's pages.
+                            </p>
+
+                            <h3>Submitting a Sitemap to Google</h3>
+                            <p>
+                                Submitting your sitemap to Google offers numerous benefits, and explaining all of them would go beyond the scope of this article. Therefore, make sure you do not overlook this important step.
+                            </p>
+                            <p>
+                                To submit your sitemap to Google, open <strong>Google Search Console</strong>. First, sign in using the account you previously registered with Search Console, then follow the instructions below.
+                            </p>
+                            <p>
+                                Find <strong>Sitemaps</strong> in the left-hand menu of Search Console and click it. Enter the URL of the sitemap you created in the designated field, then click <strong>Submit</strong>. That's it!
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ثبت-نقشه-سایت-در-گوگل-سرچ-کنسول-1536x768.webp"
+        alt="Submitting the sitemap in Google Search Console"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                To check whether Google has accepted your sitemap, look at its status in the list at the bottom of the page titled <strong>Submitted Sitemaps</strong>. If the word <strong>Success</strong> appears next to your sitemap, as shown in the image above, you have completed the process correctly.
+                            </p>
+
+                            <h3>Submitting a Sitemap to Bing</h3>
+                            <p>
+                                Microsoft's search engine, <strong>Bing</strong>, also has users you should not overlook. Therefore, do not forget to submit your sitemap to Bing. Many SEO professionals neglect this step because Google is usually their main benchmark.
+                            </p>
+                            <p>
+                                To submit your sitemap to Bing, open <strong>Bing Webmaster Tools</strong>. Similar to Google Search Console, first click <strong>Sitemaps</strong> in the left-hand menu. Then, as shown in the following image, click <strong>Submit sitemap</strong>. Enter your sitemap URL and click <strong>Submit</strong>.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ثبت-نقشه-سایت-در-بینگ-وب-مستر-تولز-1536x768.webp"
+        alt="Submitting the sitemap in Bing Webmaster Tools"
+        loading="lazy"
+        decoding="async"
+/>      
+                        </div>
+
+                        <div class="prose-section reveal-up" id="html-sitemap">
+                            <h2 class="split-text">Creating an HTML Sitemap in WordPress</h2>
+                            <p>
+                                As mentioned at the beginning of this article, creating an HTML sitemap in WordPress is just as important as creating an XML sitemap. The easiest way to create an HTML sitemap in WordPress is to use WordPress plugins.
+                            </p>
+
+                            <h3>Creating an HTML Sitemap in WordPress with Rank Math SEO</h3>
+                            <p>
+                                Creating an HTML sitemap in WordPress with the Rank Math SEO plugin is very straightforward. Open the sitemap settings and click <strong>HTML Sitemap</strong> in the right-hand menu.
+                            </p>
+                            <p>
+                                Enable the HTML sitemap option, then choose your preferred option in the Display Format section:
+                            </p>
+                            <p>
+                                <strong>Page:</strong> If you select <strong>Page</strong>, you can choose an existing page on your website to serve as the HTML sitemap. The plugin will automatically insert the required sitemap information into that page.
+                            </p>
+                            <p>
+                                <strong>Shortcode:</strong> If you select <strong>Shortcode</strong>, the plugin provides a shortcode that you can insert into any page on your website. The HTML sitemap will then be displayed through that shortcode.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-مربوط-به-ساخت-نقشه-سایت-HTML-در-افزونه-سئو-رنک-مث.webp"
+        alt="Settings for creating an HTML sitemap in the Rank Math SEO plugin"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <h3>Creating an HTML Sitemap in WordPress with WP Sitemap Page</h3>
+                            <p>
+                                If you do not use the Rank Math SEO plugin but still want a lightweight plugin for creating a sitemap in WordPress, you can use <strong>WP Sitemap Page</strong>. Follow the steps below to create an HTML sitemap with this plugin.
+                            </p>
+                            <p>
+                                First, open your WordPress dashboard, navigate to the Plugins section, and click <strong>Add New Plugin</strong>. Search for WP Sitemap Page. Once you find it, install and activate the plugin.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/افزونه-WP-Sitemap-Page-در-وردپرس-1536x768.webp"
+        alt="WP Sitemap Page plugin in WordPress"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                After installing and activating the plugin, find <strong>WP Sitemap Page</strong> in the Settings section and click it to access its settings.
+                            </p>
+                            <p>
+                                The WP Sitemap Page settings are very simple. First, create a page named <strong>Sitemap</strong> and insert one of the following shortcodes into it.
+                            </p>
+                            <p>
+                                <strong>WP Sitemap Page plugin shortcodes</strong>
+                            </p>
+                            <pre><code>[wp_sitemap_page] Display the standard sitemap
+[wp_sitemap_page only="page"] Display pages only
+[wp_sitemap_page only="page" sort="menu_order"] Display pages in menu order
+[wp_sitemap_page only="post"] Display posts in the sitemap
+[wp_sitemap_page only="post" sort="count"] Sort posts by category
+[wp_sitemap_page display_category_title_wording="false"] Hide category headings
+[wp_sitemap_page only="category"] Display categories
+[wp_sitemap_page only="tag"] Display tags
+[wp_sitemap_page only="archive"] Display archives
+[wp_sitemap_page only="author"] Display author names
+[wp_sitemap_page display_title="false"] Display the standard sitemap without a title</code></pre>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="conclusion">
+                            <h2 class="split-text">Summary</h2>
+                            <p>
+                                In this article, we covered two methods for creating a sitemap in WordPress: using a plugin and creating one without a plugin. If you prefer not to install an additional plugin, we have also provided instructions to help you create your sitemap manually. However, sitemap plugins are very lightweight, and if you want to save time, it is better to use one of these plugins and simply submit the generated sitemap to search engines.
+                            </p>
+                            <p>
+                                If you have any questions or comments, be sure to share them with me and other readers in the comments section below.
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">If You Found This Helpful</span>
+                        <h2 class="section-title split-title">Read More</h2>
+                        <p class="section-desc">Creating a sitemap is just one part of SEO. In these articles, we explore other topics that can help your website become more visible and easier for search engines to crawl.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="de-create-wordpress-sitemap"></comments-section>
+        </main>
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>

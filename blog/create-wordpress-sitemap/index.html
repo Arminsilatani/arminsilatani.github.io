@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/blog/create-wordpress-sitemap/" />
+        <meta property="og:locale" content="fa_IR" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/createwordpresssitemap/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/createwordpresssitemap/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/create-wordpress-sitemap/" />
+
+
+        <!-- :::::::::::::::::::::::::: JSON-LD SCHEMA :::::::::::::::::::::::::: -->
+
+        <script type="application/ld+json">
+
+        </script>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+    <body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+<main class="has-footer-gap">
+
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">چگونه نقشه سایت بسازیم</span>
+                            <span class="h1_sub reveal-up">در این مطلب به فواید ساخت نقشه سایت در وردپرس می‌پردازیم و تفاوت‌های نقشه سایت XML و HTML را تشریح می‌کنیم تا بتوانید از آن‌ها برای بهینه‌سازی سایتتان بهره ببرید.</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+            <section class="article-meta-section">
+                <div class="container-1300">
+                    <div class="article-meta-bar reveal-up">
+                        <div class="meta-author-group">
+                            <div class="author-avatar-wrap">
+                                <img src="/assets/images/favicon.svg" alt="آرمین سیلا‌طانی" data-blurup="true" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="author-details">
+                                <span class="eyebrow">نویسنده</span>
+                                <strong class="author-name">آرمین سیلا‌طانی</strong>
+                            </div>
+                        </div>
+
+                        <div class="meta-telemetry-grid">
+                            <div class="telemetry-item">
+                                <span class="eyebrow">تاریخ انتشار</span>
+                                <time datetime="YYYY-MM-DD">۳۰ مهر ۱۴۰۲</time>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">زمان مطالعه</span>
+                                <span>X دقیقه</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">دسته‌بندی</span>
+                                <span>دستهٔ جدید</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="create-wordpress-sitemap"
+                             data-category-ids="1,3">
+
+                        <div class="prose-section reveal-up" id="why-sitemap">
+                            <p>
+                                اولین سوالی که بعد از تکمیل طراحی سایت با آن روبرو می‌شوید قطعاً این است که چگونه نقشه سایت بسازیم؟ با ساخت سایت مپ (به انگلیسی: Sitemap) موتورهای جست‌وجو و همچنین کاربران سایتتان از ساختار سایت مطلع خواهند شد و تاثیر مثبتی در سئو سایتتان خواهد داشت.
+                            </p>
+                            <p>
+                                اگر طراح سایت با تجربه‌ای باشید مطمئناً می‌دانید که ساخت سایت مپ در وردپرس بسیار مهم است. از مهم‌ترین دلایل اهمیت ساخت نقشه سایت در وردپرس این است که موتورهای جست‌وجو می‌توانند سایتتان را دقیق‌تر کرال (به انگلیسی: Crawl) کنند.
+                            </p>
+                            <p>
+                                در این مطلب به فواید ساخت نقشه سایت در وردپرس می‌پردازیم و همچنین تفاوت‌های نقشه سایت XML و HTML را نیز برایتان تشریح می‌کنم تا بتوانید از آن‌ها برای بهینه سازی سایتتان بهره ببرید. همچنین به نحوه ساخت نقشه سایت در وردپرس می‌پردازیم و اینکه در نهایت چطور آن را در موتورهای جست‌وجوی گوگل (به انگلیسی: Google) و بینگ (به انگلیسی: Bing) ثبت کنید.
+                            </p>
+
+                            <h2 class="split-text">نقشه سایت چیست و چرا به آن نیاز دارید؟</h2>
+                            <p>
+                                نقشه سایت یک نقشه از تمامی صفحاتی است که در سایتتان منتشر شده است. توسط این نقشه هم کاربران و هم موتورهای جست‌وجو می‌توانند از تمامی صفحات سایتتان مطلع باشند.
+                            </p>
+                            <p>
+                                اما ساخت نقشه سایت در وردپرس برای صاحبین وب‌سایت‌ها از دیگر اهمیت‌هایی هم برخوردار است که در ادامه آن‌ها را بررسی می‌کنیم:
+                            </p>
+                            <ul>
+                                <li><strong>اعلام به موتورهای جست‌وجو:</strong> زمانی که یک پست یا نوشته جدید منتشر می‌کنید توسط ساخت نقشه سایت در وردپرس به موتورهای جست‌وجو این خبر را اعلام می‌کنید، در چنین شرایطی کرالرهای موتور جست‌وجو به راحتی می‌توانند آن را پیدا کنند و با ایندکس (به انگلیسی: Index) کردن آن URL سرعت پیشرفت سایتتان را افزایش دهند.</li>
+                                <li><strong>دسترسی آسان:</strong> تمام URLهای سایتتان در یک ساختمان مرتب هم برای کاربران قابل مشاهده خواهد بود و هم برای موتورهای جست‌وجو، از این پس بعد از ساخت نقشه سایت در وردپرس موتورهای جست‌وجو دیگر هیچ کدام از نوشته‌ها، پست‌ها و یا حتی فایل‌های مولتی مدیا را جا نخواهند انداخت.</li>
+                                <li><strong>بهینه سازی سایت:</strong> اگر برای سئو سایت خود برنامه دارید با ساخت نقشه سایت در وردپرس می‌توانید اطمینان پیدا کنید که مطالب تکراری منتشر نکرده باشید که این عامل خود برای سئو سایتتان بسیار مفید است.</li>
+                            </ul>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="xml-vs-html">
+                            <h2 class="split-text">تفاوت بین نقشه سایت XML و HTML</h2>
+                            <p>
+                                اگر قصد ساخت نقشه سایت در وردپرس را دارید ۲ راه کاملاً متفاوت پیش روی شما خواهد بود. ساخت نقشه سایت XML و ساخت نقشه سایت HTML که هر کدامشان وظافیت متفاوتی دارند و نمی‌توان تنها بسنده به یک کدامشان کرد.
+                            </p>
+                            <p>
+                                وقتی اقدام به ساخت نقشه سایت XML می‌کنید ربات‌های موتورهای جست‌وجو بسیار راحت‌تر محتوا و اطلاعات صفحات شما را می‌توانند بخوانند. اما نقشه سایت HTML تمامی صفحات سایت را با فرمت HTML آماده می‌کند. به طور کلی نقشه سایت HTML برای کاربران سایت مناسب است اما نقشه سایت XML برای موتورهای جست‌وجو. پس در یک کلام باید برای ساخت هر دو این سایت مپ‌ها اقدام کنید.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="xml-sitemap">
+                            <h2 class="split-text">نحوه ساخت نقشه سایت XML در وردپرس</h2>
+                            <p>
+                                همانطور که پیشتر اشاره شد برای اینکه بتوانید ساختار سایت خود را بهتر به موتورهای جست‌وجو نشان دهید نیاز به ساخت نقشه سایت XML دارید. در این قسمت به تمامی روش‌هایی که برای ساخت نقشه سایت در وردپرس به صورت XML می‌پردازم و یک به یک آن‌ها را مو شکافی می‌کنم.
+                            </p>
+
+                            <h3>نحوه ساخت نقشه سایت در وردپرس بدون افزونه</h3>
+                            <p>
+                                ساخت نقشه سایت XML در وردپرس بدون افزونه این مزیت را دارد تا بتوانید همان اطلاعاتی که می‌خواهید را به موتورهای جست‌وجو دهید و تا جای ممکن آن را شخصی سازی کنید. هرچند که این روش زمان نسبتاً زیادی را از شما خواهد گرفت.
+                            </p>
+                            <p>
+                                برای ساخت نقشه سایت در وردپرس بدون افزونه ابتدا یک ادیتور مانند نوت پد ویندوز (به انگلیسی: Windows Notepad) را باز کنید و تمام اطلاعاتی که می‌خواهید به موتورهای جست‌وجو دهید را مانند مثال زیر در آن وارد کنید.
+                            </p>
+                            <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+   &lt;url&gt;
+      &lt;loc&gt;http://www.example.com/&lt;/loc&gt;
+      &lt;lastmod&gt;2021-07-18&lt;/lastmod&gt;
+      &lt;changefreq&gt;monthly&lt;/changefreq&gt;
+      &lt;priority&gt;0.5&lt;/priority&gt;
+   &lt;/url&gt;
+&lt;/urlset&gt;</code></pre>
+                            <p>
+                                در این نقشه سایت، تگ‌هایی وجود دارد که استفاده از بعضی از آن‌ها الزامی و برخی دیگر اختیاری است. در ادامه ابتدا تگ‌هایی که وجود آن‌ها در سایت مپ سایت شما الزامی است را بررسی می‌کنیم.
+                            </p>
+                            <p>
+                                <strong>&lt;urlset&gt;</strong> شروع و خاتمه نقشه سایت با تگ &lt;urlset&gt; می‌باشد.
+                            </p>
+                            <p>
+                                <strong>&lt;url&gt;</strong> تگ &lt;url&gt; یک تگ مادر است که تمامی محتوای یک لینک در آن قرار می‌گیرد.
+                            </p>
+                            <p>
+                                <strong>&lt;loc&gt;</strong> تگ &lt;loc&gt; آدرس هر صفحه را در خود دارد. توجه داشته باشید که طول این تگ نمی‌تواند بیشتر از ۲۰۴۸ کاراکتر باشد.
+                            </p>
+                            <p>
+                                و اما تگ‌هایی هم وجود دارند که استفاده از آن‌ها اختیاری است که در ادامه آن‌ها را توضیح می‌دهم.
+                            </p>
+                            <p>
+                                <strong>&lt;lastmod&gt;</strong> تاریخ آخرین ویرایش صفحه در تگ &lt;lastmod&gt; قرار می‌گیرد. فرمت درست استفاده از آن YYYY-MM-DD است.
+                            </p>
+                            <p>
+                                <strong>&lt;changefreq&gt;</strong> توسط این تگ به موتورهای جستجو می‌گویید در چه بازه زمانی صفحه بروز رسانی می‌شود.
+                            </p>
+                            <p>
+                                <strong>&lt;priority&gt;</strong> با تگ &lt;priority&gt; می‌توانید به موتورهای جست‌وجو از میزان اهمیت صفحه‌های سایتتان بگویید. مقدار اهمیت از بین ۰.۰ تا ۱.۰ قابل قبول است و مقدار پیشفرض آن ۰.۵ است.
+                            </p>
+                            <p>
+                                بعد از ساخت نقشه ساخت XML در وردپرس باید آن را در فولدر روت (به انگلیسی: Root) بارگذاری کنید به طوری که بتوانید مانند مثال زیر به آن دسترسی داشته باشید.
+                            </p>
+                            <pre><code>http://example.com/sitemap.xml</code></pre>
+                            <p>
+                                در مرحله بعد می‌بایست نقشه سایتی که ساخته‌اید را در موتورهای جست‌وجو ثبت کنید. البته قبل از اینکار توصیه می‌کنم حتماً با ابزارهای موجود یک بار آن را ارزیابی کنید تا مطمئن شوید سایت مپی که ساخته‌اید به درستی کار کند.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/آزمایش-نقشه-سایت-xml-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                اگر سایت مپی که ساخته‌اید مشکلی نداشته باشد با تصویری مانند این روبرو می‌شوید:
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/نتیجه-بررسی-نقشه-سایت-xml-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                اما اگر ایرادی در کار باشد با این خطا روبرو خواهید شد:
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/خطا-ساخت-نقشه-سایت-در-وردپرس-xml-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <h3>نحوه ساخت نقشه سایت XML در وردپرس توسط افزونه</h3>
+                            <p>
+                                با ساخت نقشه سایت XML در وردپرس توسط افزونه علاوه بر صرفه جویی در زمان خیالتان هم از این بابت که ساخت نقشه سایت در وردپرس بدون مشکل انجام می‌شود راحت خواهد بود. علاوه بر این هنگامی که بروزرسانی در سایت انجام می‌شود نیاز نیست تا به صورت دستی تغییرات را در سایت مپ هم وارد کنید، تمامی تغییرات به صورت خودکار در نقشه سایت ثبت می‌شوند.
+                            </p>
+                            <p>
+                                در ادامه به ساخت نقشه سایت XML توسط ۳ تا از معتبرترین افزونه‌ها می‌پردازم.
+                            </p>
+
+                            <h3>نحوه ساخت نقشه سایت XML در وردپرس توسط افزونه یوست سئو</h3>
+                            <p>
+                                همانطور که در مطلب بهترین افزونه سئو برای وردپرس گفتیم افزونه یوست سئو (به انگلیسی Yoast SEO) یکی از بهترین‌های این حوزه به شمار می‌رود و انتخاب بسیاری از سئو کاران مطرح نیز هست. افزونه یوست سئو علاوه بر تمام قابلیت‌هایی که در خدمات سئو سایت حرفه ای دارد، برای ساخت نقشه سایت در وردپرس هم یک تکیه گاه مطمئن به شمار می‌رود.
+                            </p>
+                            <p>
+                                برای ساخت نقشه سایت در وردپرس توسط افزونه یوست سئو مراحل زیر را یک به یک انجام دهید:
+                            </p>
+                            <p>
+                                ابتدا به داشبورد وردپرس بروید و سپس از بخش افزونه‌ها بر روی افزودن افزونه تازه کلیک کنید و با جست‌وجو Yoast SEO آن را نصب و سپس فعالش کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/افزونه-yoastseo.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                سپس در سمت راست داشبورد وردپرس به دنبال Yoast SEO بگردید و بر روی تنظیمات کلیک کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-افزونه-یوست-سئو-برای-ساخت-نقشه-سایت-XML-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                سپس در صفحه‌ای که باز شده است به دنبال نقشه های XML سایت بگردید و روشنش کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-نقشه-XML-افزونه-یوست-سئو-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                برای اینکه ببینید ساخت نقشه سایت در وردپرس به درستی انجام شده است یا خیر بر روی مشاهده نقشه های سایت XML کلیک کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/مشاهده-نقشه-های-سایت-XML-در-افزونه-یوست-سئو-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                سپس به نقشه سایت ریدایرکت می‌شوید و می‌توانید تمام لینک‌های سایتتان را مشاهده کنید.
+                            </p>
+                            <p>
+                                یکی از قابلیت‌های جالب افزونه یوست سئو امکان اتصال سایت وردپرسی به موتورهای جست‌وجو است. توسط این قابلیت ثبت کردن نقشه سایت در موتورهای جست‌وجو بسیار ساده خواهد بود و نیاز به هیچ کار اضافه‌ای ندارید.
+                            </p>
+
+                            <h3>نحوه ساخت نقشه سایت XML در وردپرس توسط افزونه سئو رنک مث</h3>
+                            <p>
+                                افزونه سئو رنک مث نیز یکی از شناخته شده‌ترین افزونه‌های سئو برای وردپرس است. ساخت نقشه سایت در وردپرس توسط این افزونه از آنچه تصور می‌کنید ساده‌تر است و تنها با چند کلیک می‌توانید یک سایت مپ بدون نقص برای سایتتان بسازید و ارزش و قیمت طراحی سایت را افزایش دهید. اما اگر سایت شما از پیچیدگی‌های خاصی برخوردار است نیاز است تا خودتان دست به تنظیمات پیش فرضش ببرید و نقشه سایت XML را بسته به نیازتان شخصی سازی کنید. در ادامه تمامی این مراحل را یک به یک توضیح می‌دهم.
+                            </p>
+                            <p>
+                                اولین قدم نصب این افزونه است، در داشبورد وردپرس و در قسمت افزونه، افزودن افزونه تازه را انتخاب کنید و عبارت "Rank Math SEO" را جست‌وجو کنید و آن را نصب و فعال کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/افزونه-رنک-مث-سئو-در-وردپرس.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                سپس از منو سمت راست داشبورد وردپرس سئو رنک‌مث را پیدا کنید و در زیر منوها بر روی تنظیمات نقشه سایت کلیک کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-نقشه-سایت-در-افزونه-سئو-رنک-مث-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                همانطور که مشاهده می‌کنید برای ساخت نقشه سایت XML در وردپرس توسط افزونه رنک مث تنظیماتی در این قسمت وجود دارد که در ادامه آن‌ها را بررسی خواهیم کرد.
+                            </p>
+                            <p>
+                                <strong>تب عمومی</strong> در تب عمومی افزونه سئو رنک مث تنظیمات ساخت نقشه سایت در وردپرس به صورت خیلی ساده و قابل فهم در دسترس است که با خواندنشان به طور کامل متوجه عملکردشان خواهید شد.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/امکانات-و-تنظیمات-ساخت-نقشه-سایت-در-افزونه-سئو-رنک_مث-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                <strong>نقشه سایت HTML</strong> همانطور که پیشتر اشاره کردم، در هنگام ساخت نقشه سایت در وردپرس هم می‌توانید سایت مپ XML داشته باشید و هم HTML، در این تب تنظیمات مربوط به ساخت نقشه سایت HTML در وردپرس توسط افزونه سئو رنک مث وجود دارند.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-مربوط-به-ساخت-نقشه-سایت-HTML-در-افزونه-سئو-رنک-مث-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                <strong>پست تایپ‌ها</strong> در این قسمت که شامل زیر منوهایی هم هست، برای تنظیمات و ساخت نقشه سایت در وردپرس برای انواع پست تایپ‌های (به انگلیسی: Post Types) سایتتان است.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-برای-پست-تایپ-های-مختلف-در-افزونه-سئو-زنک-مث-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                <strong>طبقه بندی‌ها</strong> در قسمت طبقه بندی‌های می‌توانید برای تنظیمات یا ساخت نقشه سایت در وردپرس برای تاکسونومی‌های (به انگلیسی: Taxonomies) اقدام کنید. تاکسونومی به طبقه بندی‌های سایت شامل دسته‌ها، برچسب‌ها و غیره می‌گویند.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-طبقه-بندی-ها-در-افزونه-سئو-رنک-مث-1536x768.png"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                توجه داشته باشید که آدرس نقشه سایتی که ساخته‌اید در بالای هر تب وجود دارد. و اگر سفارش طراحی سایت فروشگاهی دارید پست تایپ مخصوص محصولات هم به این لیست اضافه خواهد شد.
+                            </p>
+                            <p>
+                                بعد از ساخت نقشه سایت در وردپرس توسط افزونه سئو رنک مث با کلیک بر روی دکمه "ذخیره تغییرات" عملیات ساخت سایت مپ را نهایی کنید و یا اگر می‌خواهید مراحل را از ابتدا شروع کنید با کلیک بر روی دکمه بازنشانی تغییرات تمامی تنظیمات به حالت پیش فرض بر خواهند گشت.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ذخیزه-نقشه-سایت-در-افزونه-سئو-رنک-مث-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <h3>نحوه ساخت نقشه سایت XML در وردپرس توسط افزونه Google XML Sitemaps</h3>
+                            <p>
+                                افزونه Google XML Sitemaps برای کاربرانی مناسب است که از افزونه‌های کمکی سئو استفاده نمی‌کنند و در عین حال تمایل دارند ساخت نقشه سایت در وردپرس را به صورت خودکار انجام دهند و زمانی را برای این کار صرف نکنند. اگر شما هم از این دست کاربران هستید در ادامه نحوه کار با افزونه Google XML Sitemaps را دنبال کنید.
+                            </p>
+                            <p>
+                                در اولین قدم در داشبورد وردپرس به قسمت افزونه‌ها بروید و سپس بر روی افزودن افزونه تازه کلیک کنید. عبارت "Google XML Sitemaps" را جست‌وجو کنید و افزونه را نصب و فعال کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-در-وردپرس-توسط-افزونه-Google-XML-Sitemaps-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>                    
+                            <p>
+                                برای شروع در داشبورد وردپرس در بخش تنظیمات وارد XML-Sitemaps شوید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-افزونه-xml-sitemap-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                شاید در نگاه اول که انبوهی از تنظیمات ترجمه نشده را ببینید به نظراتان ساخت نقشه سایت در وردپرس توسط این افزونه کار دشواری باشد، اما نگران نباشید کار کردن با افزونه Google XML Sitemaps بسیار ساده‌تر از دیگر افزونه‌های معرفی شده در این مطلب است، تنها کاری که باید بکنید گذاشتن تیک "Use IndexNow Protocol to notify Microsoft Bing, Seznam.cz, Naver, and Yandex search engines about updates to your site" است تا به محض بروزرسانی سایت افزونه این بروزرسانی‌ها و تغییرات را به موتورهای جست‌وجو اعلام کند.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/اعلام-ساخت-نقشه-جدید-سایت-به-موتورهای-جستوجو-با-افزونه-گوگل-سایت-مپ-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                و در آخر با کلیک بر روی دکمه Update Options مراحل ساخت نقشه سایت در وردپرس را نهایی کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ذخیره-تغییرات-در-افزونه-Google-XML-Sitemaps-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>      
+                        </div>
+
+                        <div class="prose-section reveal-up" id="submit-sitemap">
+                            <h2 class="split-text">ثبت سایت مپ در موتورهای جست‌وجو</h2>
+                            <p>
+                                بعد از ساخت نقشه سایت در وردپرس نوبت به ثبت آن در موتورهای جست‌وجو مانند گوگل و بینگ می‌رسد تا صفحات سایتتان ایندکس شوند.
+                            </p>
+
+                            <h3>ثبت نقشه سایت در گوگل</h3>
+                            <p>
+                                ثبت نقشه سایت ساخته شده در گوگل بیشمار مزیت دارد که نام بردن آن‌ها از حوصله این مطلب خارج است پس به هیچ عنوان از آن غافل نشوید.
+                            </p>
+                            <p>
+                                برای ثبت نقشه سایت در گوگل باید به سرچ کنسول گوگل (به انگلیسی: Google Search Console) بروید. ابتدا با اکانتی که از قبل در سرچ کنسول ثبت نام کرده‌اید وارد حساب کاربری خود شوید و طبق آموزش زیر پیش روید.
+                            </p>
+                            <p>
+                                در سرچ کنسول از نوار سمت چپ گزینه Sitemaps را پیدا کنید و بر روی آن کلیک کنید. سپس لینک سایت مپی که ساخته‌اید را در محل مشخص شده قرار دهید و بر روی دکمه SUBMIT کلیک کنید. تمام!
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ثبت-نقشه-سایت-در-گوگل-سرچ-کنسول-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                برای اینکه متوجه شوید نقشه سایتتان مورد تایید گوگل هست از لیستی که در پایین صفجه با عنوان Submitted Sitemaps قرار دارد وضعیتش را کنترل کنید. اگر مانند تصویر بالا عبارت Success در جلوی سایت مپ وجود داشت یعنی کار را به درستی انجام داده‌اید.
+                            </p>
+
+                            <h3>ثبت نقشه سایت در بینگ</h3>
+                            <p>
+                                موتور جست‌وجوی بینگ مایکروسافت هم کاربرانی دارد که نمی‌توانید از آن‌ها غافل شوید. پس ثبت نقشه سایت در بینگ را فراموش نکنید چرا که بسیاری از سئو کاران به دلیل اینکه معیار همیشه موتور جست‌وجوی گوگل است از آن غافل می‌شوند.
+                            </p>
+                            <p>
+                                برای ثبت نقشه سایت در موتور جست‌وجوی بینگ وارد بینگ وب مستر تولز (به انگلیسی: Bing Webmaster Tools) شوید. و مشابه سرچ کنسول گوگل، ابتدا از نوار ثبت چپ بر روی Sitemaps کلیک کنید و بعد مطابق تصویر زیر بر روی دکمه Submit sitemap کلیک کنید. سپس لینک سایت مپ را در آن قرار دهید و بر روی Submit کلیک کنید. به همین سادگی!
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ثبت-نقشه-سایت-در-بینگ-وب-مستر-تولز-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>      
+                        </div>
+
+                        <div class="prose-section reveal-up" id="html-sitemap">
+                            <h2 class="split-text">نحوه ساخت نقشه سایت HTML در وردپرس</h2>
+                            <p>
+                                همانطور که در ابتدای مطلب اشاره شد، ساخته نقشه سایت HTML در وردپرس به همان اندازه اهمیت دارد که نقشه سایت XML مهم است. برای ساخت نقشه سایت در وردپرس به صورت HTML ساده‌ترین روش این است که از افزونه‌های وردپرس کمک بگیریم.
+                            </p>
+
+                            <h3>نحوه ساخت نقشه سایت HTML در وردپرس توسط افزونه سئو رنک مث</h3>
+                            <p>
+                                ساخت نقشه سایت در وردپرس HTML توسط افزونه سئو رنک مث بسیار ساده است. وارد تنظیمات نقشه سایت می‌شوید و از منو سمت راست بر روی نقشه سایت HTML کلیک می‌کنید.
+                            </p>
+                            <p>
+                                نقشه سایت HTML را روشن کنید، از قسمت فرمت نمایش یکی را به دلخواه انتخاب کنید:
+                            </p>
+                            <p>
+                                <strong>برگه:</strong> اگر برگه را انتخاب کنید، صفحه‌ای که از قبل ساخته‌اید را می‌توانید به عنوان نقشه سایت HTML انتخاب کنید تا افزونه اطلاعات مورد نیاز نقشه سایت را در آن به صورت خودکار وارد کند.
+                            </p>
+                            <p>
+                                <strong>کد کوتاه:</strong> با انتخاب کد کوتاه، یک کد دریافت می‌کنید که می‌توانید آن را در هر صفحه‌ای از سایتتان قرار دهید تا نقشه سایت HTML توسط آن کد کوتاه نمایش داده شود.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-مربوط-به-ساخت-نقشه-سایت-HTML-در-افزونه-سئو-رنک-مث.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <h3>نحوه ساخت نقشه سایت HTML در وردپرس توسط افزونه WP Sitemap Page</h3>
+                            <p>
+                                اگر از افزونه سئو رنک مث استفاده نمی‌کنید و در عین حال به دنبال یک افزونه سبک برای ساخت نقشه سایت در وردپرس هستید می‌توانید از افزونه WP Sitemap Page استفاده کنید. برای ساخت نقشه سایت HTML در وردپرس توسط این افزونه طبق مراحل زیر پیش روید.
+                            </p>
+                            <p>
+                                ابتدا در داشبورد وردپرس و در بخش افزونه‌ها، بر روی افزودن افزونه تازه کلیک کنید و عبارت WP Sitemap Page را جست‌وجو کنید. سپس بعد از پیدا کردن WP Sitemap Page آن را نصب و فعال کنید.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/افزونه-WP-Sitemap-Page-در-وردپرس-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                بعد از نصب و فعال کردن این افزونه، از بخش تنظیمات، WP Sitemap Page را پیدا و بر روی آن کلیک کنید تا وارد تنظیماتش شوید.
+                            </p>
+                            <p>
+                                تنظیمات افزونه WP Sitemap Page بسیار ساده است، ابتدا یک صفحه با نام "نقشه سایت" بسازید و یکی از کدهای کوتاه زیر را در آن وارد کنید.
+                            </p>
+                            <p>
+                                <strong>کدهای کوتاه افزونه WP Sitemap Page</strong>
+                            </p>
+                            <pre><code>[wp_sitemap_page] برای نمایش نقشه سایت پیشفرض
+[wp_sitemap_page only="page"] برای نمایش نقشه سایت برگه‌های سایت
+[wp_sitemap_page only="page" sort="menu_order"] نمایش نقشه سایت با ترتیب فهرست سایت
+[wp_sitemap_page only="post"] برای نمایش نوشته‌های سایت در نقشه سایت
+[wp_sitemap_page only="post" sort="count"] نمایش برگه‌ها در نقشه سایت بر اساس دسته‌ها
+[wp_sitemap_page display_category_title_wording="false"] برای پنهان کردن عنوان دسته‌ها در نقشه سایت
+[wp_sitemap_page only="category"] برای نمایش دسته‌ها در نقشه سایت
+[wp_sitemap_page only="tag"] برای نمایش برچسب‌ها
+[wp_sitemap_page only="archive"] نمایش آرشیوها
+[wp_sitemap_page only="author"] نمایش نام نویسنده در نقشه سایت
+[wp_sitemap_page display_title="false"] نمایش نقشه سایت پیش‌فرض بدون عنوان</code></pre>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="conclusion">
+                            <h2 class="split-text">جمع بندی</h2>
+                            <p>
+                                در این مطلب تلاش شد تا به دو روش ساخته نقشه سایت در وردپرس آموزش داده شود، هم توسط افزونه و هم بدون استفاده از آن. اگر از آن دسته از کاربرانی هستید که نمی‌خواهید برای ساخت نقشه سایت در وردپرس افزونه‌ای نصب کنید توضیحاتی در این باره داده شد که می‌تواند کمک کننده شما باشد. هرچند افزونه‌های ساخت نقشه سایت در وردپرس بسیار سبک هستند و به این خاطر که در زمانتان صرفه جویی کنید بهتر است از آن‌ها استفاده کنید و به سادگی سایت مپ ساخته شده را در موتورهای جست‌وجو ثبت کنید.
+                            </p>
+                            <p>
+                                اگر سوالی یا نظری دارید حتماً در بخش دیدگاه‌ها با من و دیگر خواننده‌های این مطلب به اشتراک بگذارید.
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">اگر این مطلب به کارتان آمد</span>
+                        <h2 class="section-title split-title">بیشتر بخوانید</h2>
+                        <p class="section-desc">ساخت نقشه سایت فقط یک بخش از سئو است. در این نوشته‌ها سراغ موضوعات دیگری رفته‌ایم که کمک می‌کنند سایتتان بهتر دیده و بررسی شود.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="create-wordpress-sitemap"></comments-section>
+        </main>
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>

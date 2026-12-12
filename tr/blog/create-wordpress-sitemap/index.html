@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/tr/blog/create-wordpress-sitemap/" />
+        <meta property="og:locale" content="tr_TR" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/createwordpresssitemap/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/createwordpresssitemap/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/tr/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/create-wordpress-sitemap/" />
+
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+    <body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+<main class="has-footer-gap">
+
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">WordPress Site Haritası Nasıl Oluşturulur</span>
+                            <span class="h1_sub reveal-up">WordPress site haritası nasıl oluşturulur? XML ve HTML site haritası farklarını, eklentili ve eklentisiz yöntemleri ve Google ile Bing'e gönderim adımlarını öğrenin.</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+            <section class="article-meta-section">
+                <div class="container-1300">
+                    <div class="article-meta-bar reveal-up">
+                        <div class="meta-author-group">
+                            <div class="author-avatar-wrap">
+                                <img src="/assets/images/favicon.svg" alt="Armin Silatani" data-blurup="true" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="author-details">
+                                <span class="eyebrow">Yazar</span>
+                                <strong class="author-name">Armin Silatani</strong>
+                            </div>
+                        </div>
+
+                        <div class="meta-telemetry-grid">
+                            <div class="telemetry-item">
+                                <span class="eyebrow">Yayın Tarihi</span>
+                                <time datetime="YYYY-MM-DD">30 Mehr 1402</time>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">Okuma Süresi</span>
+                                <span>X dakika</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">Kategori</span>
+                                <span>Yeni Kategori</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="create-wordpress-sitemap"
+                             data-category-ids="1,3">
+
+                        <div class="prose-section reveal-up" id="why-sitemap">
+                            <p>
+                                Web sitesi tasarımını tamamladıktan sonra bir site sahibinin karşılaştığı ilk soru kesinlikle şudur: WordPress site haritası nasıl oluşturulur? Site haritası (İngilizcesi: Sitemap) oluşturduğunuzda hem arama motorları hem de sitenizin kullanıcıları sitenizin yapısından haberdar olur ve bu durum sitenizin SEO'su üzerinde olumlu bir etki yaratır.
+                            </p>
+                            <p>
+                                Deneyimli bir web tasarımcısıysanız, WordPress'te site haritası oluşturmanın son derece önemli olduğunu mutlaka biliyorsunuzdur. WordPress'te site haritası oluşturmanın en önemli nedenlerinden biri, arama motorlarının sitenizi daha doğru bir şekilde tarayabilmesidir (İngilizcesi: Crawl).
+                            </p>
+                            <p>
+                                Bu yazıda WordPress'te site haritası oluşturmanın faydalarını ele alıyor ve XML ile HTML site haritası arasındaki farkları da açıklıyoruz ki bunlardan sitenizi optimize etmek için yararlanabilesiniz. Ayrıca WordPress'te site haritasının nasıl oluşturulacağını ve son olarak Google (İngilizcesi: Google) ile Bing (İngilizcesi: Bing) arama motorlarına nasıl göndereceğinizi de ele alıyoruz.
+                            </p>
+
+                            <h2 class="split-text">Site Haritası Nedir ve Neden İhtiyacınız Var?</h2>
+                            <p>
+                                Site haritası, sitenizde yayınlanan tüm sayfaların bir haritasıdır. Bu harita sayesinde hem kullanıcılar hem de arama motorları sitenizdeki tüm sayfalardan haberdar olabilir.
+                            </p>
+                            <p>
+                                Ancak WordPress'te site haritası oluşturmak, web sitesi sahipleri için başka açılardan da önem taşır; bunları aşağıda inceliyoruz:
+                            </p>
+                            <ul>
+                                <li><strong>Arama motorlarına bildirim:</strong> Yeni bir yazı veya gönderi yayınladığınızda, WordPress'te site haritası oluşturarak bu haberi arama motorlarına bildirirsiniz. Bu koşullarda arama motoru tarayıcıları onu kolayca bulabilir ve o URL'yi indeksleyerek (İngilizcesi: Index) sitenizin gelişim hızını artırabilir.</li>
+                                <li><strong>Kolay erişim:</strong> Sitenizdeki tüm URL'ler düzenli bir yapı içinde hem kullanıcılar hem de arama motorları tarafından görülebilir. WordPress'te site haritası oluşturduktan sonra arama motorları artık hiçbir yazıyı, gönderiyi ve hatta multimedya dosyalarını kaçırmaz.</li>
+                                <li><strong>Site optimizasyonu:</strong> Sitenizin SEO'su için bir planınız varsa, WordPress'te site haritası oluşturarak yinelenen içerik yayınlamadığınızdan emin olabilirsiniz; bu faktör sitenizin SEO'su için son derece faydalıdır.</li>
+                            </ul>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="xml-vs-html">
+                            <h2 class="split-text">XML ve HTML Site Haritası Arasındaki Fark</h2>
+                            <p>
+                                WordPress'te site haritası oluşturma niyetindeyseniz önünüzde tamamen farklı 2 yol olacaktır: XML site haritası oluşturma ve HTML site haritası oluşturma. Her birinin işlevi farklıdır ve yalnızca biriyle yetinilemez.
+                            </p>
+                            <p>
+                                XML site haritası oluşturduğunuzda, arama motoru botları sayfalarınızın içeriğini ve bilgilerini çok daha kolay okuyabilir. Ancak HTML site haritası sitenin tüm sayfalarını HTML formatında hazırlar. Genel olarak HTML site haritası site kullanıcıları için uygundur, XML site haritası ise arama motorları için. Kısacası, her iki site haritası için de oluşturma işlemi yapmalısınız.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="xml-sitemap">
+                            <h2 class="split-text">WordPress'te XML Site Haritası Nasıl Oluşturulur</h2>
+                            <p>
+                                Daha önce belirtildiği gibi, sitenizin yapısını arama motorlarına daha iyi gösterebilmek için XML site haritası oluşturmanız gerekir. Bu bölümde WordPress'te XML biçiminde site haritası oluşturmak için tüm yöntemleri ele alıyor ve bunları tek tek derinlemesine inceliyorum.
+                            </p>
+
+                            <h3>Eklenti Olmadan WordPress'te Site Haritası Nasıl Oluşturulur</h3>
+                            <p>
+                                WordPress'te eklenti olmadan XML site haritası oluşturmanın avantajı, arama motorlarına tam olarak istediğiniz bilgileri verebilmeniz ve bunu mümkün olduğunca kişiselleştirebilmenizdir. Ancak bu yöntem sizden nispeten uzun bir zaman alacaktır.
+                            </p>
+                            <p>
+                                Eklenti olmadan WordPress'te site haritası oluşturmak için önce Windows Not Defteri (İngilizcesi: Windows Notepad) gibi bir düzenleyici açın ve arama motorlarına vermek istediğiniz tüm bilgileri aşağıdaki örnekteki gibi girin.
+                            </p>
+                            <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+   &lt;url&gt;
+      &lt;loc&gt;http://www.example.com/&lt;/loc&gt;
+      &lt;lastmod&gt;2021-07-18&lt;/lastmod&gt;
+      &lt;changefreq&gt;monthly&lt;/changefreq&gt;
+      &lt;priority&gt;0.5&lt;/priority&gt;
+   &lt;/url&gt;
+&lt;/urlset&gt;</code></pre>
+                            <p>
+                                Bu site haritasında bazılarının kullanımı zorunlu, bazılarının ise isteğe bağlı olan etiketler bulunur. Aşağıda önce sitenizin site haritasında bulunması zorunlu olan etiketleri inceliyoruz.
+                            </p>
+                            <p>
+                                <strong>&lt;urlset&gt;</strong> Site haritasının başlangıcı ve bitişi &lt;urlset&gt; etiketi ile olur.
+                            </p>
+                            <p>
+                                <strong>&lt;url&gt;</strong> &lt;url&gt; etiketi, bir bağlantının tüm içeriğinin içinde yer aldığı bir ana etikettir.
+                            </p>
+                            <p>
+                                <strong>&lt;loc&gt;</strong> &lt;loc&gt; etiketi her sayfanın adresini içinde barındırır. Bu etiketin uzunluğunun 2048 karakterden fazla olamayacağını unutmayın.
+                            </p>
+                            <p>
+                                Ayrıca kullanımı isteğe bağlı olan etiketler de vardır; bunları aşağıda açıklıyorum.
+                            </p>
+                            <p>
+                                <strong>&lt;lastmod&gt;</strong> Sayfanın son düzenlenme tarihi &lt;lastmod&gt; etiketinde yer alır. Doğru kullanım formatı YYYY-MM-DD'dir.
+                            </p>
+                            <p>
+                                <strong>&lt;changefreq&gt;</strong> Bu etiket aracılığıyla sayfanın hangi zaman aralığında güncellendiğini arama motorlarına bildirirsiniz.
+                            </p>
+                            <p>
+                                <strong>&lt;priority&gt;</strong> &lt;priority&gt; etiketi ile sitenizdeki sayfaların önem derecesini arama motorlarına bildirebilirsiniz. Önem değeri 0.0 ile 1.0 arasında kabul edilebilir ve varsayılan değeri 0.5'tir.
+                            </p>
+                            <p>
+                                WordPress'te XML site haritası oluşturduktan sonra onu kök dizine (İngilizcesi: Root) yüklemelisiniz, öyle ki aşağıdaki örnekte olduğu gibi erişebilesiniz.
+                            </p>
+                            <pre><code>http://example.com/sitemap.xml</code></pre>
+                            <p>
+                                Bir sonraki adımda oluşturduğunuz site haritasını arama motorlarına göndermelisiniz. Ancak bundan önce, oluşturduğunuz site haritasının doğru çalıştığından emin olmak için mevcut araçlarla bir kez değerlendirmenizi öneririm.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/آزمایش-نقشه-سایت-xml-1536x768.webp"
+        alt="XML site haritası testi"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                Oluşturduğunuz site haritasında bir sorun yoksa aşağıdaki gibi bir görüntüyle karşılaşırsınız:
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/نتیجه-بررسی-نقشه-سایت-xml-1536x768.webp"
+        alt="XML site haritası başarılı doğrulama sonucu"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                Ancak bir hata varsa aşağıdaki hatayla karşılaşırsınız:
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/خطا-ساخت-نقشه-سایت-در-وردپرس-xml-1536x768.webp"
+        alt="WordPress'te XML site haritası oluşturma hatası"
+        loading="lazy"
+        decoding="async"
+/>
+                            <h3>Eklenti ile WordPress'te XML Site Haritası Nasıl Oluşturulur</h3>
+                            <p>
+                                WordPress'te eklenti ile XML site haritası oluşturduğunuzda hem zamandan tasarruf edersiniz hem de site haritası oluşturmanın sorunsuz gerçekleştiği konusunda içiniz rahat olur. Ayrıca sitede güncelleme yapıldığında değişiklikleri site haritasına manuel olarak girmenize gerek kalmaz; tüm değişiklikler site haritasına otomatik olarak kaydedilir.
+                            </p>
+                            <p>
+                                Aşağıda en güvenilir 3 eklenti ile XML site haritası oluşturmayı ele alıyorum.
+                            </p>
+
+                            <h3>Yoast SEO Eklentisi ile WordPress'te XML Site Haritası Nasıl Oluşturulur</h3>
+                            <p>
+                                WordPress için en iyi SEO eklentileri yazımızda belirttiğimiz gibi Yoast SEO (İngilizcesi: Yoast SEO) eklentisi bu alanın en iyilerinden biri sayılır ve birçok önde gelen SEO uzmanının tercihidir. Yoast SEO eklentisi, profesyonel SEO hizmetlerinde sunduğu tüm yeteneklerin yanı sıra WordPress'te site haritası oluşturmak için de güvenilir bir dayanaktır.
+                            </p>
+                            <p>
+                                WordPress'te Yoast SEO eklentisi ile site haritası oluşturmak için aşağıdaki adımları tek tek uygulayın:
+                            </p>
+                            <p>
+                                Önce WordPress panosuna gidin ve ardından Eklentiler bölümünden Yeni Eklenti Ekle'ye tıklayın ve Yoast SEO'yu arayarak yükleyin ve ardından etkinleştirin.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/افزونه-yoastseo.webp"
+        alt="Yoast SEO eklentisi"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                Ardından WordPress panosunun sağ tarafında Yoast SEO'yu arayın ve Ayarlar'a tıklayın.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-افزونه-یوست-سئو-برای-ساخت-نقشه-سایت-XML-1536x768.webp"
+        alt="Yoast SEO eklentisi XML site haritası ayarları"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                Sonra açılan sayfada XML site haritaları'nı arayın ve etkinleştirin.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-نقشه-XML-افزونه-یوست-سئو-1536x768.webp"
+        alt="Yoast SEO eklentisi XML site haritası ayarı"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                WordPress'te site haritası oluşturmanın doğru yapılıp yapılmadığını görmek için XML site haritalarını görüntüle'ye tıklayın.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/مشاهده-نقشه-های-سایت-XML-در-افزونه-یوست-سئو-1536x768.webp"
+        alt="Yoast SEO eklentisinde XML site haritalarını görüntüleme"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                Ardından site haritasına yönlendirilirsiniz ve sitenizdeki tüm bağlantıları görüntüleyebilirsiniz.
+                            </p>
+                            <p>
+                                Yoast SEO eklentisinin ilginç özelliklerinden biri, WordPress sitesini arama motorlarına bağlama imkânıdır. Bu özellik sayesinde site haritasını arama motorlarına göndermek son derece kolay olur ve ekstra bir işlem yapmanıza gerek kalmaz.
+                            </p>
+
+                            <h3>Rank Math SEO Eklentisi ile WordPress'te XML Site Haritası Nasıl Oluşturulur</h3>
+                            <p>
+                                Rank Math SEO eklentisi de WordPress için en tanınmış SEO eklentilerinden biridir. Bu eklenti ile WordPress'te site haritası oluşturmak sandığınızdan daha kolaydır ve sadece birkaç tıklamayla siteniz için kusursuz bir site haritası oluşturabilir ve web sitesi tasarımının değerini ve fiyatını artırabilirsiniz. Ancak siteniz belirli karmaşıklıklara sahipse varsayılan ayarları kendiniz değiştirmeniz ve XML site haritasını ihtiyacınıza göre kişiselleştirmeniz gerekir. Aşağıda tüm bu adımları tek tek açıklıyorum.
+                            </p>
+                            <p>
+                                İlk adım bu eklentiyi yüklemektir: WordPress panosunda Eklentiler > Yeni Eklenti Ekle bölümünde "Rank Math SEO" ifadesini arayın ve yükleyip etkinleştirin.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/افزونه-رنک-مث-سئو-در-وردپرس.webp"
+        alt="WordPress'te Rank Math SEO eklentisi"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                Ardından WordPress panosunun sağ menüsünden Rank Math SEO'yu bulun ve alt menüleri altında Site Haritası Ayarları'na tıklayın.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-نقشه-سایت-در-افزونه-سئو-رنک-مث-1536x768.webp"
+        alt="Rank Math SEO eklentisinde site haritası ayarları"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                Gördüğünüz gibi Rank Math eklentisi ile WordPress'te XML site haritası oluşturmak için bu bölümde ayarlar bulunur; bunları aşağıda inceleyeceğiz.
+                            </p>
+                            <p>
+                                <strong>Genel sekmesi</strong> Rank Math SEO eklentisinin Genel sekmesinde WordPress'te site haritası oluşturma ayarları çok basit ve anlaşılır bir şekilde sunulur; bunları okuduğunuzda işlevlerini tamamen anlayacaksınız.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/امکانات-و-تنظیمات-ساخت-نقشه-سایت-در-افزونه-سئو-رنک_مث-1536x768.webp"
+        alt="Rank Math SEO eklentisinde site haritası oluşturma özellikleri ve ayarları"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                <strong>HTML site haritası</strong> Daha önce belirttiğim gibi, WordPress'te site haritası oluştururken hem XML hem de HTML site haritasına sahip olabilirsiniz; bu sekmede Rank Math SEO eklentisi ile WordPress'te HTML site haritası oluşturmaya ilişkin ayarlar bulunur.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-مربوط-به-ساخت-نقشه-سایت-HTML-در-افزونه-سئو-رنک-مث-1536x768.webp"
+        alt="Rank Math SEO eklentisinde HTML site haritası oluşturma ayarları"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                <strong>Gönderi türleri</strong> Alt menüleri de içeren bu bölüm, sitenizdeki farklı gönderi türleri (İngilizcesi: Post Types) için ayarlar ve WordPress'te site haritası oluşturmaya yöneliktir.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-برای-پست-تایپ-های-مختلف-در-افزونه-سئو-زنک-مث-1536x768.webp"
+        alt="Rank Math SEO eklentisinde farklı gönderi türleri için site haritası oluşturma"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                <strong>Sınıflandırmalar</strong> Sınıflandırmalar bölümünde WordPress'te sınıflandırmalar (İngilizcesi: Taxonomies) için ayarlar veya site haritası oluşturma işlemini gerçekleştirebilirsiniz. Sınıflandırma, kategoriler, etiketler ve benzeri dahil olmak üzere sitenin sınıflandırmalarına denir.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-طبقه-بندی-ها-در-افزونه-سئو-رنک-مث-1536x768.png"
+        alt="Rank Math SEO eklentisinde sınıflandırmalar için site haritası oluşturma"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                Oluşturduğunuz site haritasının adresinin her sekmenin üstünde bulunduğunu unutmayın. E-ticaret sitesi tasarımı siparişiniz varsa ürünlere özel gönderi türü de bu listeye eklenecektir.
+                            </p>
+                            <p>
+                                Rank Math SEO eklentisi ile WordPress'te site haritası oluşturduktan sonra "Değişiklikleri Kaydet" düğmesine tıklayarak site haritası oluşturma işlemini tamamlayın; ya da adımlara baştan başlamak istiyorsanız değişiklikleri sıfırla düğmesine tıklayarak tüm ayarları varsayılan durumuna döndürebilirsiniz.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ذخیزه-نقشه-سایت-در-افزونه-سئو-رنک-مث-1536x768.webp"
+        alt="Rank Math SEO eklentisinde site haritasını kaydetme"
+        loading="lazy"
+        decoding="async"
+/>
+                            <h3>Google XML Sitemaps Eklentisi ile WordPress'te XML Site Haritası Nasıl Oluşturulur</h3>
+                            <p>
+                                Google XML Sitemaps eklentisi, yardımcı SEO eklentileri kullanmayan ve aynı zamanda WordPress'te site haritası oluşturmayı otomatik olarak yapmak ve bu işe zaman harcamamak isteyen kullanıcılar için uygundur. Siz de bu tür kullanıcılardansanız aşağıda Google XML Sitemaps eklentisiyle çalışma yöntemini takip edin.
+                            </p>
+                            <p>
+                                İlk adımda WordPress panosunda Eklentiler bölümüne gidin ve ardından Yeni Eklenti Ekle'ye tıklayın. "Google XML Sitemaps" ifadesini arayın ve eklentiyi yükleyip etkinleştirin.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-در-وردپرس-توسط-افزونه-Google-XML-Sitemaps-1536x768.webp"
+        alt="WordPress'te Google XML Sitemaps eklentisi ile site haritası oluşturma"
+        loading="lazy"
+        decoding="async"
+/>                    
+                            <p>
+                                Başlamak için WordPress panosunda Ayarlar bölümünden XML-Sitemaps'e girin.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-افزونه-xml-sitemap-1536x768.webp"
+        alt="XML Sitemaps eklentisi ile site haritası oluşturma"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                İlk bakışta çevrilmemiş bir yığın ayar gördüğünüzde bu eklenti ile WordPress'te site haritası oluşturmanın zor bir iş olduğunu düşünebilirsiniz, ancak endişelenmeyin: Google XML Sitemaps ile çalışmak bu yazıda tanıtılan diğer eklentilerden çok daha basittir. Tek yapmanız gereken "Use IndexNow Protocol to notify Microsoft Bing, Seznam.cz, Naver, and Yandex search engines about updates to your site" seçeneğini işaretlemektir; böylece site güncellenir güncellenmez eklenti bu güncellemeleri ve değişiklikleri arama motorlarına bildirir.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/اعلام-ساخت-نقشه-جدید-سایت-به-موتورهای-جستوجو-با-افزونه-گوگل-سایت-مپ-1536x768.webp"
+        alt="Google XML Sitemaps eklentisi ile yeni site haritasını arama motorlarına bildirme"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                Ve son olarak Update Options düğmesine tıklayarak WordPress'te site haritası oluşturma adımlarını tamamlayın.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ذخیره-تغییرات-در-افزونه-Google-XML-Sitemaps-1536x768.webp"
+        alt="Google XML Sitemaps eklentisinde değişiklikleri kaydetme"
+        loading="lazy"
+        decoding="async"
+/>      
+                        </div>
+
+                        <div class="prose-section reveal-up" id="submit-sitemap">
+                            <h2 class="split-text">Site Haritasını Arama Motorlarına Gönderme</h2>
+                            <p>
+                                WordPress'te site haritası oluşturduktan sonra sıra onu Google ve Bing gibi arama motorlarına göndermeye gelir ki site sayfalarınız indekslensin.
+                            </p>
+
+                            <h3>Site Haritasını Google'a Gönderme</h3>
+                            <p>
+                                Oluşturulan site haritasını Google'a göndermenin sayısız faydası vardır ve bunları saymak bu yazının kapsamını aşar; bu yüzden bundan asla ihmal etmeyin.
+                            </p>
+                            <p>
+                                Site haritasını Google'a göndermek için Google Search Console'a (İngilizcesi: Google Search Console) gitmelisiniz. Önce Search Console'da daha önce kaydolduğunuz hesapla hesabınıza giriş yapın ve aşağıdaki eğitime göre ilerleyin.
+                            </p>
+                            <p>
+                                Search Console'da sol çubuktan Sitemaps seçeneğini bulun ve üzerine tıklayın. Ardından oluşturduğunuz site haritasının bağlantısını belirtilen alana yerleştirin ve SUBMIT düğmesine tıklayın. Tamamdır!
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ثبت-نقشه-سایت-در-گوگل-سرچ-کنسول-1536x768.webp"
+        alt="Google Search Console'da site haritası gönderme"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                Site haritanızın Google tarafından onaylanıp onaylanmadığını anlamak için sayfanın alt kısmında Submitted Sitemaps başlığıyla yer alan listeden durumunu kontrol edin. Yukarıdaki görselde olduğu gibi site haritasının karşısında Success ifadesi varsa işi doğru yapmışsınız demektir.
+                            </p>
+
+                            <h3>Site Haritasını Bing'e Gönderme</h3>
+                            <p>
+                                Microsoft'un Bing arama motorunun da göz ardı edemeyeceğiniz kullanıcıları vardır. Bu yüzden site haritasını Bing'e göndermeyi unutmayın; çünkü birçok SEO uzmanı, ölçütün her zaman Google arama motoru olması nedeniyle bundan ihmal eder.
+                            </p>
+                            <p>
+                                Site haritasını Bing arama motoruna göndermek için Bing Webmaster Tools'a (İngilizcesi: Bing Webmaster Tools) girin. Google Search Console'a benzer şekilde, önce sol çubuktan Sitemaps'e tıklayın ve ardından aşağıdaki görselde olduğu gibi Submit sitemap düğmesine tıklayın. Sonra site haritası bağlantısını oraya yerleştirin ve Submit'e tıklayın. İşte bu kadar basit!
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ثبت-نقشه-سایت-در-بینگ-وب-مستر-تولز-1536x768.webp"
+        alt="Bing Webmaster Tools'ta site haritası gönderme"
+        loading="lazy"
+        decoding="async"
+/>      
+                        </div>
+
+                        <div class="prose-section reveal-up" id="html-sitemap">
+                            <h2 class="split-text">WordPress'te HTML Site Haritası Nasıl Oluşturulur</h2>
+                            <p>
+                                Yazının başında belirtildiği gibi, WordPress'te HTML site haritası oluşturmak XML site haritası kadar önemlidir. WordPress'te HTML biçiminde site haritası oluşturmak için en basit yöntem WordPress eklentilerinden yardım almaktır.
+                            </p>
+
+                            <h3>Rank Math SEO Eklentisi ile WordPress'te HTML Site Haritası Nasıl Oluşturulur</h3>
+                            <p>
+                                Rank Math SEO eklentisi ile WordPress'te HTML site haritası oluşturmak son derece kolaydır. Site haritası ayarlarına girersiniz ve sağ menüden HTML site haritası'na tıklarsınız.
+                            </p>
+                            <p>
+                                HTML site haritasını etkinleştirin, görüntüleme biçimi bölümünden istediğinizi seçin:
+                            </p>
+                            <p>
+                                <strong>Sayfa:</strong> Sayfa'yı seçerseniz, önceden oluşturduğunuz bir sayfayı HTML site haritası olarak seçebilirsiniz; böylece eklenti gerekli site haritası bilgilerini otomatik olarak ona ekler.
+                            </p>
+                            <p>
+                                <strong>Kısa kod:</strong> Kısa kod'u seçerek, sitenizin herhangi bir sayfasına yerleştirebileceğiniz bir kod alırsınız; böylece HTML site haritası bu kısa kod aracılığıyla görüntülenir.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-مربوط-به-ساخت-نقشه-سایت-HTML-در-افزونه-سئو-رنک-مث.webp"
+        alt="Rank Math SEO eklentisinde HTML site haritası oluşturma ayarları"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <h3>WP Sitemap Page Eklentisi ile WordPress'te HTML Site Haritası Nasıl Oluşturulur</h3>
+                            <p>
+                                Rank Math SEO eklentisini kullanmıyorsanız ve aynı zamanda WordPress'te site haritası oluşturmak için hafif bir eklenti arıyorsanız WP Sitemap Page eklentisini kullanabilirsiniz. Bu eklenti ile WordPress'te HTML site haritası oluşturmak için aşağıdaki adımları izleyin.
+                            </p>
+                            <p>
+                                Önce WordPress panosunda Eklentiler bölümünde Yeni Eklenti Ekle'ye tıklayın ve WP Sitemap Page ifadesini arayın. Ardından WP Sitemap Page'i bulduktan sonra yükleyin ve etkinleştirin.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/افزونه-WP-Sitemap-Page-در-وردپرس-1536x768.webp"
+        alt="WordPress'te WP Sitemap Page eklentisi"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                Bu eklentiyi yükleyip etkinleştirdikten sonra Ayarlar bölümünden WP Sitemap Page'i bulun ve ayarlarına girmek için üzerine tıklayın.
+                            </p>
+                            <p>
+                                WP Sitemap Page eklentisinin ayarları son derece basittir; önce "Site Haritası" adında bir sayfa oluşturun ve içine aşağıdaki kısa kodlardan birini girin.
+                            </p>
+                            <p>
+                                <strong>WP Sitemap Page eklentisi kısa kodları</strong>
+                            </p>
+                            <pre><code>[wp_sitemap_page] varsayılan site haritasını görüntülemek için
+[wp_sitemap_page only="page"] sitenin sayfalarının site haritasını görüntülemek için
+[wp_sitemap_page only="page" sort="menu_order"] site haritasını site menüsü sırasına göre görüntülemek için
+[wp_sitemap_page only="post"] sitenin yazılarını site haritasında görüntülemek için
+[wp_sitemap_page only="post" sort="count"] sayfaları site haritasında kategorilere göre görüntülemek için
+[wp_sitemap_page display_category_title_wording="false"] site haritasında kategori başlıklarını gizlemek için
+[wp_sitemap_page only="category"] kategorileri site haritasında görüntülemek için
+[wp_sitemap_page only="tag"] etiketleri görüntülemek için
+[wp_sitemap_page only="archive"] arşivleri görüntülemek için
+[wp_sitemap_page only="author"] site haritasında yazar adını görüntülemek için
+[wp_sitemap_page display_title="false"] başlıksız varsayılan site haritasını görüntülemek için</code></pre>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="conclusion">
+                            <h2 class="split-text">Sonuç</h2>
+                            <p>
+                                Bu yazıda WordPress'te site haritası oluşturmanın iki yöntemi öğretilmeye çalışıldı: hem eklenti ile hem de eklenti kullanmadan. WordPress'te site haritası oluşturmak için eklenti yüklemek istemeyen kullanıcılardansanız bu konuda size yardımcı olabilecek açıklamalar verildi. Ancak WordPress'te site haritası oluşturma eklentileri son derece hafiftir ve zamandan tasarruf etmek için onları kullanmanız ve oluşturulan site haritasını kolayca arama motorlarına göndermeniz daha iyidir.
+                            </p>
+                            <p>
+                                Herhangi bir sorunuz veya yorumunuz varsa mutlaka yorumlar bölümünde benimle ve bu yazının diğer okuyucularıyla paylaşın.
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">Bu makale işinize yaradıysa</span>
+                        <h2 class="section-title split-title">Daha Fazla Okuyun</h2>
+                        <p class="section-desc">Site haritası oluşturma, SEO'nun yalnızca bir parçasıdır. Bu yazılarda sitenizin daha iyi görülmesine ve değerlendirilmesine yardımcı olan başka konulara değindik.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="tr-create-wordpress-sitemap"></comments-section>
+        </main>
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>

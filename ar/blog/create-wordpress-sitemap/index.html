@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/ar/blog/create-wordpress-sitemap/" />
+        <meta property="og:locale" content="ar_AR" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/createwordpresssitemap/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/createwordpresssitemap/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/ar/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/create-wordpress-sitemap/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/create-wordpress-sitemap/" />
+
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+    <body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+<main class="has-footer-gap">
+
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">كيفية إنشاء خريطة موقع في ووردبريس</span>
+                            <span class="h1_sub reveal-up">في هذا المقال نتناول فوائد إنشاء خريطة الموقع في ووردبريس، ونوضح الاختلافات بين خريطة الموقع XML وHTML حتى تتمكن من الاستفادة منهما في تحسين موقعك.</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+            <section class="article-meta-section">
+                <div class="container-1300">
+                    <div class="article-meta-bar reveal-up">
+                        <div class="meta-author-group">
+                            <div class="author-avatar-wrap">
+                                <img src="/assets/images/favicon.svg" alt="آرمین سیلا‌طانی" data-blurup="true" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="author-details">
+                                <span class="eyebrow">نویسنده</span>
+                                <strong class="author-name">آرمین سیلا‌طانی</strong>
+                            </div>
+                        </div>
+
+                        <div class="meta-telemetry-grid">
+                            <div class="telemetry-item">
+                                <span class="eyebrow">تاریخ انتشار</span>
+                                <time datetime="YYYY-MM-DD">۳۰ مهر ۱۴۰۲</time>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">زمان مطالعه</span>
+                                <span>X دقیقه</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">دسته‌بندی</span>
+                                <span>دستهٔ جدید</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="create-wordpress-sitemap"
+                             data-category-ids="1,3">
+
+                        <div class="prose-section reveal-up" id="why-sitemap">
+                            <p>
+                                أول سؤال قد يتبادر إلى ذهنك بعد الانتهاء من تصميم موقع إلكتروني هو: كيف يمكن إنشاء خريطة الموقع؟ من خلال إنشاء خريطة موقع (Sitemap)، تستطيع محركات البحث وكذلك زوار موقعك التعرف على بنية الموقع وصفحاته، وهو ما يمكن أن يساهم بشكل إيجابي في تحسين محركات البحث (SEO).
+                            </p>
+                            <p>
+                                إذا كنت مصمم مواقع إلكترونية ذا خبرة، فمن المؤكد أنك تعرف أهمية إنشاء خريطة موقع في ووردبريس. ومن أبرز أسباب هذه الأهمية أن محركات البحث تستطيع الزحف (Crawl) إلى موقعك بصورة أكثر دقة.
+                            </p>
+                            <p>
+                                في هذا المقال، سنتناول فوائد إنشاء خريطة موقع في ووردبريس، ونوضح أيضًا الاختلافات بين خريطة الموقع XML وخريطة الموقع HTML، حتى تتمكن من الاستفادة منهما في تحسين موقعك. كما سنتعرف على طرق إنشاء خريطة موقع في ووردبريس، وأخيرًا كيفية إرسالها إلى محركي البحث Google وBing.
+                            </p>
+
+                            <h2 class="split-text">ما خريطة الموقع ولماذا تحتاج إليها؟</h2>
+                            <p>
+                                خريطة الموقع هي قائمة تضم جميع الصفحات المنشورة على موقعك. ومن خلالها يستطيع كل من الزوار ومحركات البحث التعرف على صفحات الموقع المختلفة.
+                            </p>
+                            <p>
+                                لكن إنشاء خريطة موقع في ووردبريس يوفر لأصحاب المواقع فوائد أخرى أيضًا، وسنتناول أهمها فيما يلي:
+                            </p>
+                            <ul>
+                                <li><strong>إبلاغ محركات البحث:</strong> عندما تنشر مقالًا أو تدوينة جديدة، فإن إنشاء خريطة موقع في ووردبريس يساعد على إبلاغ محركات البحث بوجود المحتوى الجديد. وفي هذه الحالة، تستطيع عناكب محركات البحث العثور على الصفحة بسهولة أكبر، ثم فهرسة عنوان URL الخاص بها (Index)، مما يساعد على تسريع اكتشاف محتوى موقعك.</li>
+                                <li><strong>سهولة الوصول:</strong> تصبح جميع عناوين URL الخاصة بموقعك متاحة ضمن بنية منظمة، سواء للزوار أو لمحركات البحث. وبعد إنشاء خريطة موقع في ووردبريس، يمكن لمحركات البحث الاطلاع على المقالات والمنشورات وحتى ملفات الوسائط المتعددة الموجودة في الموقع.</li>
+                                <li><strong>تحسين الموقع:</strong> إذا كنت تضع خطة لتحسين محركات البحث لموقعك، فإن إنشاء خريطة موقع في ووردبريس يساعدك على تنظيم المحتوى ومتابعة الصفحات المنشورة، كما يمكنك من التحقق من عدم نشر محتوى مكرر، وهو أمر مفيد لتحسين SEO.</li>
+                            </ul>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="xml-vs-html">
+                            <h2 class="split-text">الفرق بين خريطة الموقع XML وHTML</h2>
+                            <p>
+                                إذا كنت ترغب في إنشاء خريطة موقع في ووردبريس، فلديك خياران مختلفان تمامًا: إنشاء خريطة موقع XML وإنشاء خريطة موقع HTML. ولكل منهما وظيفة مختلفة، لذلك لا يكفي الاعتماد على أحدهما فقط.
+                            </p>
+                            <p>
+                                عند إنشاء خريطة موقع XML، يصبح بإمكان روبوتات محركات البحث قراءة محتوى صفحات موقعك ومعلوماتها بسهولة أكبر. أما خريطة الموقع HTML، فتعرض جميع صفحات الموقع بتنسيق HTML. بشكل عام، تُعد خريطة الموقع HTML مناسبة لزوار الموقع، بينما تُستخدم خريطة الموقع XML لمساعدة محركات البحث على اكتشاف الصفحات. لذلك، من الأفضل العمل على إنشاء نوعَي خريطة الموقع معًا.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="xml-sitemap">
+                            <h2 class="split-text">كيفية إنشاء خريطة موقع XML في ووردبريس</h2>
+                            <p>
+                                كما ذكرنا سابقًا، تحتاج إلى إنشاء خريطة موقع XML حتى تتمكن من توضيح بنية موقعك لمحركات البحث بصورة أفضل. في هذا القسم، سنتناول الطرق المختلفة لإنشاء خريطة موقع XML في ووردبريس، ونشرح كل طريقة بالتفصيل.
+                            </p>
+
+                            <h3>كيفية إنشاء خريطة موقع في ووردبريس بدون إضافة</h3>
+                            <p>
+                                تتيح لك طريقة إنشاء خريطة موقع XML في ووردبريس بدون استخدام إضافة تحديد المعلومات التي ترغب في تقديمها إلى محركات البحث وتخصيصها حسب احتياجاتك. ومع ذلك، فإن هذه الطريقة قد تستغرق وقتًا طويلًا نسبيًا.
+                            </p>
+                            <p>
+                                لإنشاء خريطة موقع في ووردبريس بدون إضافة، افتح أولًا محرر نصوص مثل Windows Notepad، ثم أدخل جميع المعلومات التي تريد تقديمها إلى محركات البحث، كما في المثال التالي:
+                            </p>
+                            <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+   &lt;url&gt;
+      &lt;loc&gt;http://www.example.com/&lt;/loc&gt;
+      &lt;lastmod&gt;2021-07-18&lt;/lastmod&gt;
+      &lt;changefreq&gt;monthly&lt;/changefreq&gt;
+      &lt;priority&gt;0.5&lt;/priority&gt;
+   &lt;/url&gt;
+&lt;/urlset&gt;</code></pre>
+                            <p>
+                                تحتوي خريطة الموقع هذه على مجموعة من الوسوم (Tags)، بعضها إلزامي وبعضها اختياري. سنبدأ أولًا بشرح الوسوم التي يجب أن تكون موجودة في خريطة موقعك.
+                            </p>
+                            <p>
+                                <strong>&lt;urlset&gt;</strong> يُستخدم وسم &lt;urlset&gt; لتحديد بداية خريطة الموقع ونهايتها.
+                            </p>
+                            <p>
+                                <strong>&lt;url&gt;</strong> يُعد وسم &lt;url&gt; عنصرًا رئيسيًا يحتوي على جميع المعلومات الخاصة بعنوان URL واحد.
+                            </p>
+                            <p>
+                                <strong>&lt;loc&gt;</strong> يحتوي وسم &lt;loc&gt; على عنوان URL الخاص بكل صفحة. انتبه إلى أن طول هذا الوسم لا يمكن أن يتجاوز 2048 حرفًا.
+                            </p>
+                            <p>
+                                هناك أيضًا وسوم اختيارية يمكنك استخدامها، وسنوضح وظائفها فيما يلي.
+                            </p>
+                            <p>
+                                <strong>&lt;lastmod&gt;</strong> يُستخدم هذا الوسم لتحديد تاريخ آخر تعديل للصفحة. ويكون تنسيق التاريخ الصحيح هو YYYY-MM-DD.
+                            </p>
+                            <p>
+                                <strong>&lt;changefreq&gt;</strong> من خلال هذا الوسم، يمكنك إخبار محركات البحث بالفترة الزمنية التي يُتوقع أن يتم خلالها تحديث الصفحة.
+                            </p>
+                            <p>
+                                <strong>&lt;priority&gt;</strong> يتيح لك وسم &lt;priority&gt; تحديد مستوى أهمية صفحات موقعك بالنسبة إلى الصفحات الأخرى. تتراوح القيمة المقبولة بين 0.0 و1.0، وتبلغ القيمة الافتراضية 0.5.
+                            </p>
+                            <p>
+                                بعد إنشاء خريطة موقع XML في ووردبريس، يجب تحميلها إلى المجلد الجذر (Root) لموقعك، بحيث تتمكن من الوصول إليها باستخدام عنوان مشابه للمثال التالي:
+                            </p>
+                            <pre><code>http://example.com/sitemap.xml</code></pre>
+                            <p>
+                                في الخطوة التالية، ينبغي إرسال خريطة الموقع التي أنشأتها إلى محركات البحث. لكن قبل ذلك، أنصحك بفحصها مرة واحدة باستخدام الأدوات المتاحة، للتأكد من أن خريطة الموقع تعمل بصورة صحيحة.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/آزمایش-نقشه-سایت-xml-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                إذا لم تكن هناك أي مشكلة في خريطة الموقع التي أنشأتها، فستظهر لك نتيجة مشابهة للصورة التالية:
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/نتیجه-بررسی-نقشه-سایت-xml-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                أما إذا كانت هناك مشكلة، فستظهر لك رسالة خطأ مشابهة لما يلي:
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/خطا-ساخت-نقشه-سایت-در-وردپرس-xml-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <h3>كيفية إنشاء خريطة موقع XML في ووردبريس باستخدام إضافة</h3>
+                            <p>
+                                إن إنشاء خريطة موقع XML في ووردبريس باستخدام إضافة يوفر عليك الوقت، كما يساعدك على إنشاء خريطة الموقع بسهولة أكبر وتقليل احتمالية حدوث أخطاء أثناء إعدادها. إضافة إلى ذلك، عندما تجري تحديثات على موقعك، لن تحتاج إلى تعديل خريطة الموقع يدويًا في كل مرة، إذ يمكن للإضافة تسجيل التغييرات تلقائيًا وتحديث خريطة الموقع وفقًا لها.
+                            </p>
+                            <p>
+                                فيما يلي، سأشرح طريقة إنشاء خريطة موقع XML باستخدام 3 من الإضافات المعروفة في هذا المجال.
+                            </p>
+
+                            <h3>كيفية إنشاء خريطة موقع XML في ووردبريس باستخدام إضافة Yoast SEO</h3>
+                            <p>
+                                كما أوضحنا في مقال أفضل إضافات SEO لووردبريس، تُعد إضافة Yoast SEO واحدة من الإضافات المعروفة في هذا المجال، ويستخدمها العديد من المتخصصين في تحسين محركات البحث. وإلى جانب الميزات التي توفرها في مجال SEO، يمكن الاعتماد عليها أيضًا لإنشاء خريطة موقع في ووردبريس.
+                            </p>
+                            <p>
+                                لإنشاء خريطة موقع في ووردبريس باستخدام إضافة Yoast SEO، اتبع الخطوات التالية بالترتيب:
+                            </p>
+                            <p>
+                                أولًا، انتقل إلى لوحة تحكم ووردبريس، ثم افتح قسم الإضافات واضغط على إضافة إضافة جديدة. ابحث عن Yoast SEO، ثم قم بتثبيتها وتفعيلها.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/افزونه-yoastseo.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                بعد ذلك، ابحث عن Yoast SEO في القائمة الموجودة على الجانب الأيمن من لوحة تحكم ووردبريس، ثم اضغط على الإعدادات.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-افزونه-یوست-سئو-برای-ساخت-نقشه-سایت-XML-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                في الصفحة التي تظهر أمامك، ابحث عن خرائط مواقع XML وقم بتفعيلها.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-نقشه-XML-افزونه-یوست-سئو-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                للتحقق من نجاح عملية إنشاء خريطة موقع في ووردبريس، اضغط على خيار عرض خرائط مواقع XML.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/مشاهده-نقشه-های-سایت-XML-در-افزونه-یوست-سئو-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                بعد ذلك، ستتم إعادة توجيهك إلى خريطة الموقع، حيث يمكنك مشاهدة جميع الروابط الموجودة على موقعك.
+                            </p>
+                            <p>
+                                ومن الميزات المفيدة في إضافة Yoast SEO إمكانية ربط موقع ووردبريس بمحركات البحث. وتساعدك هذه الميزة على تسهيل عملية إرسال خريطة الموقع إلى محركات البحث دون الحاجة إلى تنفيذ خطوات إضافية كثيرة.
+                            </p>
+
+                            <h3>كيفية إنشاء خريطة موقع XML في ووردبريس باستخدام إضافة Rank Math SEO</h3>
+                            <p>
+                                تُعد إضافة Rank Math SEO أيضًا واحدة من إضافات تحسين محركات البحث المعروفة في ووردبريس. وإنشاء خريطة موقع في ووردبريس باستخدام هذه الإضافة أسهل مما قد تتوقع، إذ يمكنك إعداد خريطة موقع خلال بضع نقرات فقط. ومع ذلك، إذا كان موقعك يحتوي على بنية معقدة أو احتياجات خاصة، فقد تحتاج إلى تعديل الإعدادات الافتراضية وتخصيص خريطة موقع XML بما يتناسب مع متطلبات موقعك. وفيما يلي، سأشرح هذه الخطوات بالتفصيل.
+                            </p>
+                            <p>
+                                الخطوة الأولى هي تثبيت الإضافة. انتقل إلى لوحة تحكم ووردبريس، ثم افتح قسم الإضافات واختر إضافة إضافة جديدة. ابحث عن "Rank Math SEO"، ثم قم بتثبيتها وتفعيلها.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/افزونه-رنک-مث-سئو-در-وردپرس.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                بعد ذلك، ابحث عن Rank Math SEO في القائمة الجانبية اليمنى للوحة تحكم ووردبريس، ثم اضغط على إعدادات خريطة الموقع (Sitemap Settings) من القائمة الفرعية.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-نقشه-سایت-در-افزونه-سئو-رنک-مث-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                كما تلاحظ، تحتوي إعدادات إضافة Rank Math SEO على مجموعة من الخيارات الخاصة بإنشاء خريطة موقع XML في ووردبريس، وسنتعرف على وظائفها فيما يلي.
+                            </p>
+                            <p>
+                                <strong>علامة التبويب العامة:</strong> توفر علامة التبويب العامة إعدادات إنشاء خريطة الموقع في ووردبريس بطريقة بسيطة وواضحة، ويمكنك فهم وظيفة كل خيار من خلال قراءة وصفه.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/امکانات-و-تنظیمات-ساخت-نقشه-سایت-در-افزونه-سئو-رنک_مث-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                <strong>خريطة الموقع HTML:</strong> كما ذكرت سابقًا، يمكنك إنشاء خريطة موقع XML وخريطة موقع HTML في ووردبريس. وتحتوي علامة التبويب هذه على الإعدادات المتعلقة بإنشاء خريطة موقع HTML باستخدام إضافة Rank Math SEO.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-مربوط-به-ساخت-نقشه-سایت-HTML-در-افزونه-سئو-رنک-مث-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                <strong>أنواع المنشورات (Post Types):</strong> يحتوي هذا القسم على خيارات فرعية تتيح لك ضبط إعدادات خريطة الموقع وإنشائها لأنواع المنشورات المختلفة الموجودة على موقعك.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-برای-پست-تایپ-های-مختلف-در-افزونه-سئو-زنک-مث-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                <strong>التصنيفات (Taxonomies):</strong> من خلال قسم التصنيفات، يمكنك ضبط إعدادات خريطة الموقع وإنشاؤها لأنواع التصنيفات المختلفة (Taxonomies). ويُقصد بالتصنيفات طرق تنظيم محتوى الموقع، مثل الفئات والوسوم وغيرها.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-طبقه-بندی-ها-در-افزونه-سئو-رنک-مث-1536x768.png"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <p>
+                                انتبه إلى أن عنوان خريطة الموقع التي أنشأتها يظهر في الجزء العلوي من كل علامة تبويب. وإذا كنت قد طلبت تصميم موقع تجارة إلكترونية، فسيُضاف أيضًا نوع منشورات خاص بالمنتجات إلى هذه القائمة.
+                            </p>
+                            <p>
+                                بعد الانتهاء من إنشاء خريطة موقع في ووردبريس باستخدام إضافة Rank Math SEO، اضغط على زر "حفظ التغييرات" لإتمام العملية. أما إذا كنت ترغب في البدء من جديد، فيمكنك الضغط على زر إعادة تعيين التغييرات لإرجاع جميع الإعدادات إلى حالتها الافتراضية.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ذخیزه-نقشه-سایت-در-افزونه-سئو-رنک-مث-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>
+                            <h3>كيفية إنشاء خريطة موقع XML في ووردبريس باستخدام إضافة Google XML Sitemaps</h3>
+                            <p>
+                                تُعد إضافة Google XML Sitemaps مناسبة للمستخدمين الذين لا يعتمدون على إضافات SEO المساعدة، ويرغبون في الوقت نفسه في إنشاء خريطة موقع في ووردبريس تلقائيًا دون الحاجة إلى تنفيذ العملية يدويًا. إذا كنت من هؤلاء المستخدمين، فاتبع الخطوات التالية للتعرف على كيفية استخدام إضافة Google XML Sitemaps.
+                            </p>
+                            <p>
+                                في الخطوة الأولى، انتقل إلى قسم الإضافات في لوحة تحكم ووردبريس، ثم اضغط على إضافة إضافة جديدة. ابحث عن "Google XML Sitemaps"، وبعد العثور عليها قم بتثبيتها وتفعيلها.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-در-وردپرس-توسط-افزونه-Google-XML-Sitemaps-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>                    
+                            <p>
+                                للبدء، انتقل إلى لوحة تحكم ووردبريس، ثم افتح قسم الإعدادات واختر XML-Sitemaps.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ساخت-نقشه-سایت-افزونه-xml-sitemap-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                قد تعتقد في البداية أن كثرة الإعدادات غير المترجمة تجعل إنشاء خريطة موقع في ووردبريس باستخدام هذه الإضافة أمرًا صعبًا. لكن لا داعي للقلق، فالتعامل مع إضافة Google XML Sitemaps أسهل بكثير من التعامل مع الإضافات الأخرى التي ذكرناها في هذا المقال. كل ما عليك فعله هو تحديد الخيار التالي: "Use IndexNow Protocol to notify Microsoft Bing, Seznam.cz, Naver, and Yandex search engines about updates to your site" من خلال تفعيل هذا الخيار، ستقوم الإضافة بإبلاغ محركات البحث Microsoft Bing وSeznam.cz وNaver وYandex بتحديثات موقعك عند حدوثها.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/اعلام-ساخت-نقشه-جدید-سایت-به-موتورهای-جستوجو-با-افزونه-گوگل-سایت-مپ-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                وأخيرًا، اضغط على زر Update Options لإتمام عملية إنشاء خريطة موقع في ووردبريس وحفظ الإعدادات.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ذخیره-تغییرات-در-افزونه-Google-XML-Sitemaps-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>      
+                        </div>
+
+                        <div class="prose-section reveal-up" id="submit-sitemap">
+                            <h2 class="split-text">إرسال خريطة الموقع إلى محركات البحث</h2>
+                            <p>
+                                بعد الانتهاء من إنشاء خريطة موقع في ووردبريس، تأتي خطوة إرسالها إلى محركات البحث مثل Google وBing، حتى تتمكن هذه المحركات من اكتشاف صفحات موقعك وفهرستها.
+                            </p>
+
+                            <h3>إرسال خريطة الموقع إلى Google</h3>
+                            <p>
+                                يوفر إرسال خريطة الموقع إلى Google فوائد متعددة، ولا ينبغي إهمال هذه الخطوة عند إعداد موقعك.
+                            </p>
+                            <p>
+                                لإرسال خريطة الموقع إلى Google، يجب الانتقال إلى Google Search Console. سجّل الدخول أولًا باستخدام الحساب الذي سبق لك تسجيله في أداة مشرفي المواقع، ثم اتبع التعليمات التالية.
+                            </p>
+                            <p>
+                                من الشريط الجانبي الأيسر في Google Search Console، ابحث عن خيار Sitemaps واضغط عليه. بعد ذلك، أدخل رابط خريطة الموقع التي أنشأتها في الحقل المخصص، ثم اضغط على زر SUBMIT. وبذلك تكون قد انتهيت!
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ثبت-نقشه-سایت-در-گوگل-سرچ-کنسول-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                للتحقق من قبول Google لخريطة موقعك، راجع القائمة الموجودة أسفل الصفحة تحت عنوان Submitted Sitemaps. إذا ظهرت كلمة Success بجوار خريطة الموقع، كما هو موضح في الصورة أعلاه، فهذا يعني أنك أتممت العملية بنجاح.
+                            </p>
+
+                            <h3>إرسال خريطة الموقع إلى Bing</h3>
+                            <p>
+                                يستخدم عدد كبير من الأشخاص محرك البحث Bing التابع لشركة Microsoft، لذلك لا ينبغي تجاهل هؤلاء المستخدمين. احرص على إرسال خريطة موقعك إلى Bing أيضًا، إذ يتجاهل بعض المتخصصين في SEO هذه الخطوة بسبب تركيزهم الدائم على Google باعتباره محرك البحث الأساسي.
+                            </p>
+                            <p>
+                                لإرسال خريطة الموقع إلى محرك البحث Bing، انتقل إلى Bing Webmaster Tools. وكما فعلت في Google Search Console، اضغط أولًا على خيار Sitemaps الموجود في شريط التنقل الجانبي الأيسر، ثم اضغط على زر Submit sitemap كما هو موضح في الصورة التالية. بعد ذلك، أدخل رابط خريطة الموقع في الحقل المخصص، ثم اضغط على Submit. بهذه البساطة!
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/ثبت-نقشه-سایت-در-بینگ-وب-مستر-تولز-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>      
+                        </div>
+
+                        <div class="prose-section reveal-up" id="html-sitemap">
+                            <h2 class="split-text">كيفية إنشاء خريطة موقع HTML في ووردبريس</h2>
+                            <p>
+                                كما أشرنا في بداية المقال، فإن إنشاء خريطة موقع HTML في ووردبريس لا يقل أهمية عن إنشاء خريطة موقع XML. وأبسط طريقة لإنشاء خريطة موقع HTML في ووردبريس هي الاستعانة بإضافات ووردبريس المخصصة لهذه المهمة.
+                            </p>
+
+                            <h3>كيفية إنشاء خريطة موقع HTML في ووردبريس باستخدام إضافة Rank Math SEO</h3>
+                            <p>
+                                يُعد إنشاء خريطة موقع HTML في ووردبريس باستخدام إضافة Rank Math SEO أمرًا بسيطًا للغاية. انتقل إلى إعدادات خريطة الموقع، ثم اضغط على خيار خريطة الموقع HTML من القائمة الموجودة على الجانب الأيمن.
+                            </p>
+                            <p>
+                                قم بتفعيل خريطة الموقع HTML، ثم اختر أحد التنسيقات التالية من قسم تنسيق العرض وفقًا لاحتياجاتك:
+                            </p>
+                            <p>
+                                <strong>الصفحة (Page):</strong> إذا اخترت الصفحة، يمكنك تحديد صفحة أنشأتها مسبقًا لتكون خريطة الموقع HTML. وستقوم الإضافة بإدراج المعلومات المطلوبة الخاصة بخريطة الموقع فيها تلقائيًا.
+                            </p>
+                            <p>
+                                <strong>الرمز القصير (Shortcode):</strong> عند اختيار الرمز القصير، ستحصل على كود يمكنك إضافته إلى أي صفحة في موقعك لعرض خريطة الموقع HTML من خلاله.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/تنظیمات-مربوط-به-ساخت-نقشه-سایت-HTML-در-افزونه-سئو-رنک-مث.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <h3>كيفية إنشاء خريطة موقع HTML في ووردبريس باستخدام إضافة WP Sitemap Page</h3>
+                            <p>
+                                إذا كنت لا تستخدم إضافة Rank Math SEO، ولكنك تبحث في الوقت نفسه عن إضافة خفيفة لإنشاء خريطة موقع في ووردبريس، فيمكنك استخدام WP Sitemap Page. لإنشاء خريطة موقع HTML في ووردبريس باستخدام هذه الإضافة، اتبع الخطوات التالية.
+                            </p>
+                            <p>
+                                أولًا، انتقل إلى لوحة تحكم ووردبريس، ثم افتح قسم الإضافات واضغط على إضافة إضافة جديدة. ابحث عن WP Sitemap Page، وبعد العثور عليها قم بتثبيتها وتفعيلها.
+                            </p>
+<img
+        src="/assets/images/arminsilatani/blog/createwordpresssitemap/افزونه-WP-Sitemap-Page-در-وردپرس-1536x768.webp"
+        alt="دامین آتوریتی (Domain Authority) در مقاله لینک جویس چیست؟"
+        loading="lazy"
+        decoding="async"
+/>      
+                            <p>
+                                بعد تثبيت الإضافة وتفعيلها، انتقل إلى قسم الإعدادات، وابحث عن WP Sitemap Page واضغط عليه للدخول إلى إعداداتها.
+                            </p>
+                            <p>
+                                إعدادات إضافة WP Sitemap Page بسيطة للغاية. ابدأ بإنشاء صفحة جديدة باسم "خريطة الموقع"، ثم أضف أحد الرموز القصيرة التالية إليها.
+                            </p>
+                            <p>
+                                <strong>الرموز القصيرة لإضافة WP Sitemap Page:</strong>
+                            </p>
+                            <pre><code>[wp_sitemap_page] لعرض خريطة الموقع الافتراضية
+[wp_sitemap_page only="page"] لعرض صفحات الموقع فقط في خريطة الموقع
+[wp_sitemap_page only="page" sort="menu_order"] لعرض خريطة الموقع وفقًا لترتيب قائمة الموقع
+[wp_sitemap_page only="post"] لعرض مقالات الموقع في خريطة الموقع
+[wp_sitemap_page only="post" sort="count"] لعرض الصفحات في خريطة الموقع وفقًا للفئات
+[wp_sitemap_page display_category_title_wording="false"] لإخفاء عناوين الفئات في خريطة الموقع
+[wp_sitemap_page only="category"] لعرض الفئات في خريطة الموقع
+[wp_sitemap_page only="tag"] لعرض الوسوم
+[wp_sitemap_page only="archive"] لعرض الأرشيفات
+[wp_sitemap_page only="author"] لعرض أسماء المؤلفين في خريطة الموقع
+[wp_sitemap_page display_title="false"] لعرض خريطة الموقع الافتراضية دون عنوان</code></pre>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="conclusion">
+                            <h2 class="split-text">الخلاصة</h2>
+                            <p>
+                                حاولنا في هذا المقال شرح طريقتين لإنشاء خريطة موقع في ووردبريس، سواء باستخدام الإضافات أو بدون الاستعانة بها. إذا كنت من المستخدمين الذين لا يرغبون في تثبيت إضافة لإنشاء خريطة الموقع في ووردبريس، فقد أوضحنا الخطوات التي يمكنك اتباعها لتنفيذ هذه المهمة يدويًا، وهي معلومات يمكن أن تساعدك على إنجاز ذلك. ومع ذلك، فإن إضافات إنشاء خرائط المواقع في ووردبريس خفيفة نسبيًا، ولذلك فإن استخدامها قد يكون خيارًا مناسبًا لتوفير وقتك. كما تتيح لك إنشاء خريطة الموقع بسهولة وإرسالها إلى محركات البحث دون تعقيدات إضافية.
+                            </p>
+                            <p>
+                                إذا كانت لديك أي أسئلة أو ملاحظات، فلا تتردد في مشاركتها معي ومع القراء الآخرين في قسم التعليقات.
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">إذا وجدت هذا المقال مفيدًا</span>
+                        <h2 class="section-title split-title">اقرأ المزيد</h2>
+                        <p class="section-desc">إنشاء خريطة الموقع ليس سوى جزء واحد من تحسين محركات البحث. في المقالات التالية، نتناول موضوعات أخرى تساعدك على تحسين ظهور موقعك وفهم أدائه بشكل أفضل.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="ar-create-wordpress-sitemap"></comments-section>
+        </main>
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>
