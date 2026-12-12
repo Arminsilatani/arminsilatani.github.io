@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+    <head>
+
+
+        <!-- :::::::::::::::::::::::::: HEAD & META :::::::::::::::::::::::::: -->
+
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>----------</title>
+        <meta name="description" content="----------" />
+
+        <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+        <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+
+        <!-- :::::::::::::::::::::::::: STYLESHEETS & FONTS :::::::::::::::::::::::::: -->
+
+        <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+        <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+        <link rel="stylesheet" href="/assets/src/core/base.css" />
+        <link rel="stylesheet" href="/assets/src/core/typography.css" />
+        <link rel="stylesheet" href="/assets/src/core/containers.css" />
+        <link rel="stylesheet" href="/assets/src/core/animations.css" />
+        <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+        <link rel="stylesheet" href="/assets/src/core/loader.css" />
+        <link rel="stylesheet" href="/assets/src/core/lottie-icons.css" />
+        <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+
+        <link rel="stylesheet" href="/assets/src/components/hero.css" />
+        <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+        <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+        <link rel="stylesheet" href="/assets/src/components/field-prefix.css" />
+        <link rel="stylesheet" href="/assets/src/components/auth-overlay.css" />
+
+        <link rel="stylesheet" href="/assets/src/styles/blogpost.css" />
+
+
+        <!-- :::::::::::::::::::::::::: OPEN GRAPH & TWITTER CARDS :::::::::::::::::::::::::: -->
+
+        <meta property="og:title" content="----------" />
+        <meta property="og:description" content="----------" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://arminsilatani.com/de/blog/curl-error-28-connection-timed-out-error/" />
+        <meta property="og:locale" content="de_DE" />
+        <meta property="og:image" content="https://arminsilatani.com/assets/images/blog/curlerror28connectiontimedouterror/FeaturedImage.webp" />
+        <meta property="og:image:alt" content="----------" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="----------" />
+        <meta name="twitter:description" content="----------" />
+        <meta name="twitter:image" content="https://arminsilatani.com/assets/images/blog/curlerror28connectiontimedouterror/FeaturedImage.webp" />
+
+
+        <!-- :::::::::::::::::::::::::: CANONICAL & HREFLANG :::::::::::::::::::::::::: -->
+
+        <link rel="canonical" href="https://arminsilatani.com/de/blog/curl-error-28-connection-timed-out-error/" />
+        <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/blog/curl-error-28-connection-timed-out-error/" />
+        <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/blog/curl-error-28-connection-timed-out-error/" />
+        <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/blog/curl-error-28-connection-timed-out-error/" />
+        <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/blog/curl-error-28-connection-timed-out-error/" />
+        <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/blog/curl-error-28-connection-timed-out-error/" />
+        <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/blog/curl-error-28-connection-timed-out-error/" />
+        <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/blog/curl-error-28-connection-timed-out-error/" />
+
+
+        <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/supabase.min.js"></script>
+        <script src="/assets/src/core/supabase.js"></script>
+
+        <script src="/assets/src/core/gsap.min.js" defer></script>
+        <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+        <script src="/assets/src/core/lottie_light.min.js" defer></script>
+    </head>
+
+    <body class="app-hidden">
+
+
+        <!-- :::::::::::::::::::::::::: HEADER & NAVIGATION :::::::::::::::::::::::::: -->
+
+        <div id="initial-loader" class="fullpage-loader">
+            <div class="lds-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+            </div>
+        </div>
+
+        <div class="cursor"></div>
+        <div class="cursor-follower"></div>
+
+        <header-component></header-component>
+
+
+        <!-- :::::::::::::::::::::::::: MAIN CONTENT :::::::::::::::::::::::::: -->
+<main class="has-footer-gap">
+
+
+            <!-- :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: -->
+
+            <section class="hero-section">
+                <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+                    <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+                </video>
+                <div class="hero-section__noise" aria-hidden="true"></div>
+                <div class="hero-section__scanlines" aria-hidden="true"></div>
+                <div class="hero-section__glitch" aria-hidden="true"></div>
+                <div class="hero-container container-1300">
+                    <language-component></language-component>
+                    <div class="hero-title">
+                        <h1>
+                            <span class="split-title">cURL Error 28 beheben: Connection Timed Out</span>
+                            <span class="h1_sub reveal-up">Erfahren Sie, warum der Fehler cURL Error 28: Connection Timed Out in WordPress auftritt und wie Sie ihn beheben können. In diesem Artikel untersuchen wir die häufigsten Ursachen und zeigen Ihnen Schritt für Schritt, welche Maßnahmen Sie ergreifen können, um die Verbindung zwischen WordPress und dem Server wiederherzustellen.</span>
+                        </h1>
+                    </div>
+                </div>
+                <div class="pro-divider">
+                    <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+                        <defs>
+                            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+                                <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+                            </filter>
+                        </defs>
+                        <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                              d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+                    </svg>
+                </div>
+                <terminal-breadcrumb></terminal-breadcrumb>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE META :::::::::::::::::::::::::: -->
+
+            <section class="article-meta-section">
+                <div class="container-1300">
+                    <div class="article-meta-bar reveal-up">
+                        <div class="meta-author-group">
+                            <div class="author-avatar-wrap">
+                                <img src="/assets/images/favicon.svg" alt="آرمین سیلا‌طانی" data-blurup="true" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="author-details">
+                                <span class="eyebrow">نویسنده</span>
+                                <strong class="author-name">آرمین سیلا‌طانی</strong>
+                            </div>
+                        </div>
+
+                        <div class="meta-telemetry-grid">
+                            <div class="telemetry-item">
+                                <span class="eyebrow">تاریخ انتشار</span>
+                                <time datetime="YYYY-MM-DD">۳۰ مهر ۱۴۰۲</time>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">زمان مطالعه</span>
+                                <span>X دقیقه</span>
+                            </div>
+                            <div class="telemetry-item">
+                                <span class="eyebrow">دسته‌بندی</span>
+                                <span>وردپرس</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: ARTICLE CONTENT :::::::::::::::::::::::::: -->
+
+            <section class="article-main-section">
+                <div class="container-1300">
+                    <article class="article-content-wrapper"
+                             data-post-slug="curl-error-28-connection-timed-out-error"
+                             data-category-id="3">
+
+                        <div class="prose-section reveal-up" id="what-is-robots-txt">
+                            <p>
+                                Wenn Sie diesen Artikel lesen, hat Ihre WordPress-Website wahrscheinlich ein technisches Problem und Sie suchen nach einer Lösung für cURL Error 28: Connection Timed Out. Dieser Fehler kann die Kommunikation zwischen verschiedenen Website-Komponenten beeinträchtigen und die ordnungsgemäße Funktion Ihrer Website einschränken.
+                            </p>
+                            <p>
+                                Erfahren Sie, warum der Fehler cURL Error 28: Connection Timed Out in WordPress auftritt und wie Sie ihn beheben können. In diesem Artikel untersuchen wir die häufigsten Ursachen und zeigen Ihnen Schritt für Schritt, welche Maßnahmen Sie ergreifen können, um die Verbindung zwischen WordPress und dem Server wiederherzustellen.
+                            </p>
+                            <h2 class="split-text">Was ist cURL in WordPress?</h2>
+                            <p>
+                                cURL ist ein Softwaretool, das von Webanwendungen und WordPress verwendet wird, um Datenanfragen (Data Requests) an URLs zu senden und Daten von diesen abzurufen.
+                            </p>
+                            <p>
+                                WordPress verwendet cURL zur Verarbeitung von API-Anfragen über die REST API. Die entsprechende Erweiterung ist für PHP verfügbar. Die Verwaltung dieser Komponente liegt in der Verantwortung Ihres Hosting-Anbieters. Damit WordPress reibungslos funktioniert, spielt cURL eine wichtige Rolle.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="location-and-naming">
+                            <h2 class="split-text">Ursachen für den Fehler cURL Error 28</h2>
+                            <p>
+                                Wenn der Server eine Anfrage nicht innerhalb der vorgesehenen Zeit beantwortet, kann der Fehler cURL Error 28: Connection Timed Out auftreten. Wie bereits erwähnt, verwendet WordPress die REST API, um mit dem Server zu kommunizieren. Wird das für eine Anfrage festgelegte Zeitlimit überschritten, erscheint die Meldung <code>The REST API encountered an error</code>.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/curlerror28connectiontimedouterror/مشاهده-ارور-cURL-Error-28-Connection-Timed-Out-در-وردپرس-1536x768.webp" alt="مشاهده ارور cURL Error 28: Connection Timed Out در وردپرس" loading="lazy" decoding="async" />
+                            <p>
+                                Über die Pfeilschaltfläche auf der rechten Seite der Fehlermeldung können Sie weitere Informationen zu diesem Problem anzeigen.
+                            </p>
+                            <p>
+                                In manchen Fällen kann es aufgrund einer verzögerten Serverantwort auch zu der Meldung <code>Your site could not complete a loopback request</code> kommen. Beide Fehlermeldungen hängen mit Problemen bei der Serverkommunikation zusammen und weisen darauf hin, dass keine rechtzeitige Antwort vom Server empfangen wurde.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="core-directives">
+                            <h3 class="split-text">Ursachen für cURL Error 28: Connection Timed Out</h3>
+                            <p>
+                                Bevor Sie versuchen, cURL Error 28: Connection Timed Out zu beheben, sollten Sie zunächst die möglichen Ursachen untersuchen. Zu den wichtigsten Faktoren gehören:
+                            </p>
+                            <ul>
+                                <li>Sicherheits-Plugins und Firewalls können REST-API-Anfragen als verdächtig einstufen und blockieren. Dies kann beispielsweise bei der <strong><a href="https://arminsilatani.com/services/web-design/?utm_source=chatgpt.com" target="_blank" data-type="services" data-id="390" rel="noreferrer noopener">Beauftragung einer Website-Erstellung</a></strong> und der anschließenden Konfiguration von Sicherheitsmaßnahmen relevant werden.</li>
+                                <li>In manchen Fällen liegt das Problem beim DNS-Server. Wenn die DNS-Server nicht ordnungsgemäß funktionieren, können auch HTTP-Anfragen beeinträchtigt werden und cURL Error 28: Connection Timed Out verursachen.</li>
+                                <li>Auch WordPress-Plugins sollten berücksichtigt werden. Bestimmte Erweiterungen können Code und Skripte enthalten, die cURL-Anfragen beeinträchtigen.</li>
+                                <li>Schließlich kann der Fehler durch eine fehlerhafte Konfiguration Ihrer Hosting-Umgebung verursacht werden.</li>
+                            </ul>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="common-patterns">
+                            <h2 class="split-text">So beheben Sie cURL Error 28: Connection Timed Out</h2>
+                            <p>
+                                Nachdem Sie nun wissen, was cURL Error 28: Connection Timed Out bedeutet und welche Faktoren den Fehler verursachen können, ist es an der Zeit, die möglichen Lösungen systematisch durchzugehen.
+                            </p>
+                            <h3 class="split-text">Firewall deaktivieren</h3>
+                            <p>
+                                Wenn Sie Sicherheits-Plugins oder Firewalls verwenden, deaktivieren Sie diese vorübergehend als Diagnosemaßnahme.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/curlerror28connectiontimedouterror/غیر-فعال-کردن-افزونه-Solid-security-در-وردپرس-1536x768.webp" alt="غیر فعال کردن افزونه Solid security در وردپرس" loading="lazy" decoding="async" />
+                            <p>
+                                Rufen Sie anschließend den Bereich „Website-Zustand“ auf und prüfen Sie, ob der Fehler weiterhin angezeigt wird. Wenn das Problem nach der vorübergehenden Deaktivierung des Sicherheits-Plugins nicht mehr auftritt, sollten Sie die Sicherheitsprotokolle von WordPress überprüfen. So können Sie feststellen, welche API-Anfragen blockiert wurden.
+                            </p>
+                            <h3 class="split-text">Alle Plugins deaktivieren</h3>
+                            <p>
+                                WordPress-Plugins und Themes verwenden APIs, um Informationen zu senden und zu empfangen. Wenn diese Anfragen wiederholt auftreten oder viel Zeit für ihre Verarbeitung benötigen, kann der Fehler cURL Error 28: Connection Timed Out entstehen.
+                            </p>
+                            <p>
+                                Um herauszufinden, ob eines Ihrer Plugins für das Problem verantwortlich ist, sollten Sie vorübergehend alle Plugins deaktivieren.
+                            </p>
+                            <p>
+                                Am einfachsten geht das über die Seite <strong>Installierte Plugins</strong>. Markieren Sie dort alle Plugins, wählen Sie im Dropdown-Menü oberhalb der Liste die Option <strong>Deaktivieren</strong> aus und klicken Sie anschließend auf <strong>Übernehmen</strong>.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/curlerror28connectiontimedouterror/غیر-فعال-کردن-تمامی-افزونه_ها-برای-رفع-ارور-cURL-Error-28-Connection-Timed-Out-1536x768.webp" alt="غیر فعال کردن تمامی افزونه‌ها برای رفع ارور cURL Error 28: Connection Timed Out" loading="lazy" decoding="async" />
+                            <p>
+                                Rufen Sie nach der Deaktivierung aller Plugins erneut den Bereich <strong>Website-Zustand</strong> auf und prüfen Sie, ob das Problem behoben wurde. Wenn der Fehler nicht mehr auftritt, kehren Sie zur Seite der installierten Plugins zurück und aktivieren Sie die Erweiterungen einzeln nacheinander. Auf diese Weise können Sie feststellen, welches Plugin die Ursache für cURL Error 28: Connection Timed Out ist. Entfernen oder ersetzen Sie anschließend die betreffende Erweiterung.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="mistakes">
+                            <h3 class="split-text">DNS-Einstellungen überprüfen</h3>
+                            <p>
+                                Wie bereits erwähnt, können fehlerhafte DNS-Einstellungen eine Ursache für cURL Error 28: Connection Timed Out sein. Um diesen möglichen Zusammenhang zu überprüfen, wenden Sie sich an Ihren Hosting-Anbieter und bitten Sie ihn, die DNS-Konfiguration Ihrer Website zu kontrollieren.
+                            </p>
+                            <h3 class="split-text">Hosting-Software auf Aktualität überprüfen</h3>
+                            <p>
+                                Wenn keine der bisherigen Maßnahmen geholfen hat, sollten Sie die installierten Versionen von PHP, der cURL Library und OpenSSL überprüfen, um sicherzustellen, dass diese Komponenten auf einem aktuellen Stand sind.
+                            </p>
+                            <p>
+                                Öffnen Sie dazu im WordPress-Dashboard den Bereich <strong>Werkzeuge</strong> und wechseln Sie zur Seite <strong>Website-Zustand</strong>. Klicken Sie dort auf den Tab <strong>Bericht</strong> beziehungsweise <strong>Informationen</strong>.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/curlerror28connectiontimedouterror/بررسی-سلامت-سایت-وردپرس-1536x768.webp" alt="بررسی سلامت سایت وردپرس" loading="lazy" decoding="async" />
+                            <p>
+                                Im Bereich <strong>Server</strong> finden Sie die benötigten Informationen zu Ihrer Hosting-Umgebung.
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/curlerror28connectiontimedouterror/بررسی-نگارش-PHP-و-نگارش-cURL-در-سلامت-سایت-وردپرس-1536x768.webp" alt="بررسی نگارش PHP و نگارش cURL در سلامت سایت وردپرس" loading="lazy" decoding="async" />
+                            <p>
+                                Im Idealfall sollte Ihr Server PHP 7.4.33 oder höher und cURL in Version 7.87.0 oder höher verwenden. Falls die installierten Versionen darunterliegen, können Sie Ihren Hosting-Anbieter bitten, die entsprechenden Komponenten zu aktualisieren. Diese Versionsangaben stammen aus der ursprünglichen technischen Anleitung und sollten nicht ungeprüft als aktuelle Mindestanforderungen verstanden werden.
+                            </p>
+                            <h3 class="split-text">SSL überprüfen</h3>
+                            <p>
+                                Wenn Sie sich mit SEO beschäftigen, wissen Sie, wie wichtig SSL bei der <strong><a href="https://arminsilatani.com/services/online-shop/?utm_source=chatgpt.com" target="_blank" data-type="services" data-id="558" rel="noreferrer noopener">Erstellung eines Onlineshops</a></strong> ist. Eine fehlerhafte SSL-Konfiguration kann jedoch auch die Kommunikation über cURL beeinträchtigen. Insbesondere wenn WordPress API-Anfragen über HTTPS ausführt, der lokale HTTPS-Endpunkt aber nicht ordnungsgemäß erreichbar ist, kann folgende Fehlermeldung auftreten:
+                            </p>
+                            <img src="/assets/images/arminsilatani/blog/curlerror28connectiontimedouterror/ارور-Error-cURL-error-7-Failed-to-connect-to-localhost-port-443-Connection-refused.webp" alt="ارور Error: cURL error 7: Failed to connect to localhost port 443: Connection refused (http_request_failed)" loading="lazy" decoding="async" />
+                            <p>
+                                <code>Error: cURL error 7: Failed to connect to localhost port 443: Connection refused (http_request_failed)</code>
+                            </p>
+                            <p>
+                                Bitten Sie Ihren Hosting-Anbieter, die SSL-Konfiguration Ihrer Website zu überprüfen. Ein SSL-Zertifikat allein garantiert noch keine funktionierende HTTPS-Verbindung. Auch die Webserver-Konfiguration, die Erreichbarkeit des lokalen HTTPS-Endpunkts und die korrekte Zuordnung des Zertifikats müssen kontrolliert werden. Falls das SSL-Zertifikat fehlerhaft installiert wurde oder die HTTPS-Konfiguration nicht ordnungsgemäß funktioniert, sollte der Hosting-Anbieter eine erneute Installation des Zertifikats beziehungsweise eine entsprechende Korrektur prüfen. Damit lässt sich gezielt untersuchen, warum die Verbindung zu localhost über Port 443 abgelehnt wird. cURL Error 7 unterscheidet sich dabei von cURL Error 28: Während Error 7 auf eine fehlgeschlagene Verbindungsherstellung hinweist, steht Error 28 für eine Zeitüberschreitung bei der Verbindung oder Anfrage.
+                            </p>
+                        </div>
+
+                        <div class="prose-section reveal-up" id="testing-and-summary">
+                            <h3 class="split-text">Unterstützung durch den Hosting-Anbieter anfordern</h3>
+                            <p>
+                                Wenn Sie alle bisherigen Schritte sorgfältig durchgeführt haben und cURL Error 28: Connection Timed Out weiterhin auftritt, kann die Ursache in der Hosting-Konfiguration liegen. Bestimmte Einstellungen und Serverkomponenten können ausschließlich vom Hosting-Anbieter überprüft oder angepasst werden. Wenden Sie sich deshalb an den technischen Hosting-Support und teilen Sie ihm die konkrete Fehlermeldung sowie die bereits durchgeführten Diagnosemaßnahmen mit. Der Anbieter ist dafür verantwortlich, seine Serverumgebung zu untersuchen. Allerdings bedeutet ein weiterhin bestehender Fehler nicht zwangsläufig, dass die Hosting-Umgebung die Ursache ist.
+                            </p>
+                            <h2 class="split-text">Zusammenfassung</h2>
+                            <p>
+                                Ich hoffe, dass Sie mithilfe dieses Artikels cURL Error 28 beheben konnten. Bei der WordPress-Fehlerbehebung sollten Sie systematisch vorgehen und mögliche Ursachen Schritt für Schritt untersuchen. Überprüfen Sie zunächst Sicherheits-Plugins und Firewalls, testen Sie anschließend Ihre WordPress-Plugins und kontrollieren Sie die DNS-Einstellungen. Achten Sie außerdem auf die Aktualität der Hosting-Software und überprüfen Sie die SSL-Konfiguration. Wenn diese Maßnahmen nicht helfen, kann der Hosting-Anbieter bei der weiteren Untersuchung der Serverumgebung unterstützen. Sollten Sie noch Fragen haben oder einzelne Schritte unklar sein, können Sie diese gerne im Kommentarbereich mit mir teilen.
+                            </p>
+                        </div>
+
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: RELATED POSTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <section class="related-posts-section">
+                <div class="container-1300">
+                    <div class="section-header-block reveal-up">
+                        <span class="eyebrow">اگر این مطلب به کارتان آمد</span>
+                        <h2 class="section-title split-title">بیشتر بخوانید</h2>
+                        <p class="section-desc">رفع ارورهای اسکیما فقط یک بخش از سئو است. در این نوشته‌ها سراغ موضوعات دیگری رفته‌ایم که کمک می‌کنند سایتتان بهتر دیده و بررسی شود.</p>
+                    </div>
+
+                    <div class="latest-posts-grid" id="related-posts-grid"></div>
+                </div>
+            </section>
+
+
+            <!-- :::::::::::::::::::::::::: COMMENTS :::::::::::::::::::::::::: -->
+
+            <section-divider role="presentation" aria-hidden="true"></section-divider>
+
+            <comments-section post-slug="de-curl-error-28-connection-timed-out-error"></comments-section>
+        </main>
+
+        <!-- :::::::::::::::::::::::::: FOOTER :::::::::::::::::::::::::: -->
+
+        <section-rail></section-rail>
+        <footer-component></footer-component>
+        <back-to-top></back-to-top>
+
+        <auth-overlay></auth-overlay>
+
+
+        <!-- :::::::::::::::::::::::::: SCRIPTS & ANALYTICS :::::::::::::::::::::::::: -->
+
+        <script src="/assets/src/core/i18n.js"></script>
+        <script src="/assets/src/core/cursor.js"></script>
+        <script src="/assets/src/core/loader.js"></script>
+        <script src="/assets/src/core/animations.js"></script>
+
+        <script type="module" src="/assets/src/components/header.js"></script>
+        <script src="/assets/src/components/blurup.js"></script>
+        <script type="module" src="/assets/src/components/language-selector.js"></script>
+        <script type="module" src="/assets/src/components/footer.js"></script>
+        <script type="module" src="/assets/src/components/back-to-top.js"></script>
+        <script type="module" src="/assets/src/components/section-rail.js"></script>
+
+        <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+        <script src="/assets/src/components/field-prefix.js"></script>
+        <script src="/assets/src/components/comments.js"></script>
+        <script src="/assets/src/components/auth-overlay.js"></script>
+
+        <script type="module" src="/assets/src/components/related-posts.js"></script>
+    </body>
+</html>

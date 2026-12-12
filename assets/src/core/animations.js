@@ -9,6 +9,17 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
 
 /* :::::::::::::::::::::::::: SPLIT TEXT & TITLES ENGINE :::::::::::::::::::::::::: */
 
+function getSplitWordDirection(word) {
+    const firstLetter = Array.from(word).find(char => /\p{L}/u.test(char));
+
+    if (!firstLetter) return null;
+
+    return /[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(firstLetter)
+        ? "rtl"
+        : "ltr";
+}
+
+
 function splitTextElements() {
     document.querySelectorAll(".split-title, .split-text").forEach(el => {
         if (el.dataset.splitted === "true") return;
@@ -18,18 +29,74 @@ function splitTextElements() {
 
         const words = text.split(" ");
 
-        el.innerHTML = words
-            .map((word, i) =>
-                `<span class="word">${word}</span>` +
-                (i < words.length - 1 ? `<span class="space" aria-hidden="true"> </span>` : "")
-            )
-            .join("");
+        const baseDir = getComputedStyle(el).direction;
+
+        const directions = words.map(getSplitWordDirection);
+
+        // Resolve neutral words and numbers
+        directions.forEach((direction, index) => {
+            if (direction) return;
+
+            const previous = directions
+                .slice(0, index)
+                .reverse()
+                .find(Boolean);
+
+            const next = directions
+                .slice(index + 1)
+                .find(Boolean);
+
+            directions[index] = previous || next || baseDir;
+        });
+
+        const fragment = document.createDocumentFragment();
+
+        function createSpace() {
+            const space = document.createElement("span");
+            space.className = "space";
+            space.setAttribute("aria-hidden", "true");
+            space.textContent = " ";
+            return space;
+        }
+
+        let i = 0;
+
+        while (i < words.length) {
+            const direction = directions[i];
+
+            // Isolate consecutive words with the same direction
+            const run = document.createElement("bdi");
+            run.className = "split-run";
+            run.setAttribute("dir", direction);
+
+            while (i < words.length && directions[i] === direction) {
+                const word = document.createElement("span");
+                word.className = "word";
+                word.textContent = words[i];
+
+                run.appendChild(word);
+
+                i++;
+
+                if (i < words.length && directions[i] === direction) {
+                    run.appendChild(createSpace());
+                }
+            }
+
+            fragment.appendChild(run);
+
+            // Preserve spacing between different directional runs
+            if (i < words.length) {
+                fragment.appendChild(createSpace());
+            }
+        }
+
+        el.replaceChildren(fragment);
 
         el.setAttribute("aria-label", text);
         el.dataset.splitted = "true";
     });
 }
-
 
 /* :::::::::::::::::::::::::: SCROLL-TRIGGERED REVEAL ANIMATIONS :::::::::::::::::::::::::: */
 

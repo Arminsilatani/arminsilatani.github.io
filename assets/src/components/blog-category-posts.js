@@ -450,7 +450,7 @@ function renderSlider(
 
   track.innerHTML = html;
 
-  if (
+if (
     slideCount > 1 &&
     prevBtn &&
     nextBtn &&
@@ -465,10 +465,10 @@ function renderSlider(
       dotsWrap
     );
 
-    controls.hidden = false;
+    controls.style.display = '';
 
   } else if (controls) {
-    controls.hidden = true;
+    controls.style.display = 'none';
   }
 }
 
@@ -477,14 +477,10 @@ function renderSlider(
    SLIDER NAVIGATION
    ============================================================ */
 
-function initSliderNav(
-  track,
-  count,
-  prevBtn,
-  nextBtn,
-  dotsWrap
-) {
+function initSliderNav(track, count, prevBtn, nextBtn, dotsWrap) {
   const slides = track.querySelectorAll('.latest-posts-slide');
+  const isRTL = document.documentElement.dir === 'rtl';
+  const direction = isRTL ? 1 : -1; // RTL: مثبت، LTR: منفی
   let current = 0;
 
   dotsWrap.innerHTML = Array.from(
@@ -494,64 +490,52 @@ function initSliderNav(
         type="button"
         class="latest-posts-slider__dot"
         data-index="${i}"
-        aria-label="${escapeHtml(
-          t('blog.sliderPage', { page: i + 1 })
-        )}"
+        aria-label="${escapeHtml(t('blog.sliderPage', { page: i + 1 }))}"
         role="tab"
       ></button>
     `
   ).join('');
 
   function goTo(idx) {
-    current = Math.max(
-      0,
-      Math.min(idx, count - 1)
-    );
+    current = Math.max(0, Math.min(idx, count - 1));
+
+    // ✅ حرکت واقعی اسلایدر
+    track.style.transform = `translateX(${direction * current * 100}%)`;
 
     slides.forEach((slide, i) => {
-      slide.classList.toggle('is-active', i === current);
+      const isActive = i === current;
+      slide.classList.toggle('is-active', isActive);
+      slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
 
-      slide.setAttribute(
-        'aria-hidden',
-        i === current ? 'false' : 'true'
-      );
+      // ✅ جلوگیری از فوکوس کیبورد روی لینک‌های اسلاید مخفی
+      slide.querySelectorAll('a, button').forEach(el => {
+        el.tabIndex = isActive ? 0 : -1;
+      });
     });
 
-    dotsWrap
-      .querySelectorAll('.latest-posts-slider__dot')
-      .forEach((dot, i) => {
-        dot.classList.toggle('is-active', i === current);
-
-        dot.setAttribute(
-          'aria-selected',
-          i === current ? 'true' : 'false'
-        );
-      });
+dotsWrap
+  .querySelectorAll('.latest-posts-slider__dot')
+  .forEach((dot, i) => {
+    const isCurrent = i === current;
+    dot.classList.toggle('is-active', isCurrent);
+    dot.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+    dot.disabled = isCurrent;              // ← اضافه کن
+    dot.style.cursor = isCurrent ? 'default' : 'pointer';  // ← اضافه کن
+  });
 
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === count - 1;
   }
 
-  prevBtn.addEventListener('click', () => {
-    goTo(current - 1);
-  });
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
 
-  nextBtn.addEventListener('click', () => {
-    goTo(current + 1);
+  dotsWrap.querySelectorAll('.latest-posts-slider__dot').forEach(dot => {
+    dot.addEventListener('click', () => goTo(Number(dot.dataset.index)));
   });
-
-  dotsWrap
-    .querySelectorAll('.latest-posts-slider__dot')
-    .forEach(dot => {
-      dot.addEventListener('click', () => {
-        goTo(Number(dot.dataset.index));
-      });
-    });
 
   goTo(0);
 }
-
-
 /* ============================================================
    CARDS
    ============================================================ */

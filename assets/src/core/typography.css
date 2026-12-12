@@ -10,6 +10,7 @@
 h1, h2, h3, h4, h5, h6 {
     margin: 0;
     letter-spacing: -0.02em;
+    unicode-bidi: isolate;
 }
 
 h1 {
@@ -107,6 +108,7 @@ li:last-child {
     background: none;
     text-align: inherit;
     will-change: transform, opacity;
+    unicode-bidi: isolate;
 }
 
 .split-title .word,
@@ -791,8 +793,8 @@ li a,
 
         h1 {
             font-size: clamp(2.2rem, 5vw, 2.8rem);
-            text-align: center;
-            text-align-last: center;
+            text-align: start;
+            text-align-last: start;
         }
 
         h2 {
@@ -814,8 +816,8 @@ li a,
             color: var(--text-light);
             -webkit-text-fill-color: var(--text-light);
             text-shadow: var(--shadow-on-light-text);
-            text-align: center;
-            text-align-last: center;
+            text-align: start;
+            text-align-last: start;
         }
 
         h1 .h1_sub {
@@ -845,8 +847,8 @@ li a,
         h1,
         h1.split-title {
             font-size: 2.6rem;
-            text-align: center;
-            text-align-last: center;
+            text-align: start;
+            text-align-last: start;
             color: var(--text-light);
             -webkit-text-fill-color: var(--text-light);
             text-shadow: var(--shadow-on-light-text);
@@ -906,7 +908,7 @@ li a,
 
         body.portfolio-page h1 {
             font-size: 28px;
-            text-align: center;
+            text-align: start;
         }
 
         body.portfolio-page .section-title.split-title .word {

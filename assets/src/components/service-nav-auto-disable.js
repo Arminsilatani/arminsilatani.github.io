@@ -62,11 +62,6 @@ document.addEventListener('DOMContentLoaded', () => {
           grid.appendChild(createLatestPlaceholder());
         }
       });
-
-      if (slider.querySelectorAll('.latest-posts-slide').length <= 1) {
-        const controls = slider.querySelector('.latest-posts-slider__controls');
-        if (controls) controls.style.display = 'none';
-      }
     }
 
   });

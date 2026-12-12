@@ -447,20 +447,28 @@ html[dir="ltr"] .latest-post-card:focus-visible .latest-post-card__cta svg {
     width: 40px;
     height: 40px;
     padding: 0;
-    border: 1px solid transparent;
-    border-radius: var(--radius);
+    border: none;
     background: transparent;
     color: var(--text-muted);
     cursor: pointer;
-    transition: border-color var(--transition), color var(--transition), background var(--transition), opacity var(--transition);
+    transition: color var(--transition), opacity var(--transition);
 }
 
 .latest-posts-slider__btn:hover:not(:disabled),
 .latest-posts-slider__btn:focus-visible:not(:disabled) {
-    border-color: var(--border-active);
     color: var(--accent);
-    background: var(--accent-subtle);
 }
+
+.latest-posts-slider__btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.latest-posts-slider__btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
 
 .latest-posts-slider__btn:focus-visible {
     outline: 2px solid var(--accent);
@@ -500,19 +508,27 @@ html[dir="ltr"] .latest-post-card:focus-visible .latest-post-card__cta svg {
     height: 8px;
     padding: 0;
     border: none;
-    border-radius: 50%;
+    border-radius: 999px;
     background: var(--border);
     cursor: pointer;
-    transition: background var(--transition), transform var(--transition);
+    transition:
+        width var(--transition),
+        background var(--transition),
+        opacity var(--transition);
+    opacity: 0.6;
 }
 
 .latest-posts-slider__dot:hover {
-    background: var(--accent-glow);
-}
-
-.latest-posts-slider__dot.is-active {
     background: var(--accent);
-    transform: scale(1.4);
+    opacity: 1;
+}
+.latest-posts-slider__dot:disabled {
+    cursor: default;
+}
+.latest-posts-slider__dot.is-active {
+    width: 24px;
+    background: var(--accent);
+    opacity: 1;
 }
 
 .latest-posts-slider__dot:focus-visible {
