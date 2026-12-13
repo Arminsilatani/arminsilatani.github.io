@@ -196,6 +196,15 @@ const TRANSLATIONS = {
             updateError: "خطا: {error}",
             passwordUpdated: "رمز عبور با موفقیت به‌روزرسانی شد.",
         },
+        meta: {
+  author: "نویسنده",
+  published: "تاریخ انتشار",
+  updated: "آخرین به‌روزرسانی",
+  readingTime: "زمان مطالعه",
+  category: "دسته‌بندی",
+  authorName: "آرمین سیلاطانی",
+  minutes: "دقیقه"
+}
     },
 
 
@@ -329,6 +338,7 @@ const TRANSLATIONS = {
             updateError: "Error: {error}",
             passwordUpdated: "Your password has been updated successfully.",
         },
+        meta: { author: "Author", published: "Published", updated: "Last updated", readingTime: "Reading time", category: "Category", authorName: "Armin Silatani", minutes: "min" }
     },
 
 
@@ -462,6 +472,8 @@ const TRANSLATIONS = {
             updateError: "خطأ: {error}",
             passwordUpdated: "تم تحديث كلمة المرور بنجاح.",
         },
+        meta: { author: "الكاتب", published: "تاريخ النشر", updated: "آخر تحديث", readingTime: "وقت القراءة", category: "التصنيف", authorName: "آرمين سيلاطاني", minutes: "دقيقة" }
+
     },
 
 
@@ -595,6 +607,8 @@ const TRANSLATIONS = {
             updateError: "Hata: {error}",
             passwordUpdated: "Şifreniz başarıyla güncellendi.",
         },
+        meta: { author: "Yazar", published: "Yayın tarihi", updated: "Son güncelleme", readingTime: "Okuma süresi", category: "Kategori", authorName: "Armin Silatani", minutes: "dk" }
+
     },
 
 
@@ -728,6 +742,8 @@ const TRANSLATIONS = {
             updateError: "Fehler: {error}",
             passwordUpdated: "Ihr Passwort wurde erfolgreich aktualisiert.",
         },
+        meta: { author: "Autor", published: "Veröffentlicht", updated: "Zuletzt aktualisiert", readingTime: "Lesezeit", category: "Kategorie", authorName: "Armin Silatani", minutes: "Min." }
+
     },
 
 
@@ -861,6 +877,8 @@ const TRANSLATIONS = {
             updateError: "Errore: {error}",
             passwordUpdated: "La password è stata aggiornata correttamente.",
         },
+        meta: { author: "Autore", published: "Pubblicato", updated: "Ultimo aggiornamento", readingTime: "Tempo di lettura", category: "Categoria", authorName: "Armin Silatani", minutes: "min" }
+
     },
 };
 
