@@ -1,6 +1,7 @@
 /* ============================================================
    blog-meta.js
    نوار متای مطلب — چندزبانه (با تکیه بر window.i18n)
+   + اسلایدر «معادل‌های زمان مطالعه»
    ============================================================ */
 
 const CONFIG = {
@@ -8,7 +9,6 @@ const CONFIG = {
   contentSelector: '.prose-section',
   mountSelector: '[data-blog-meta]',
   articleSelector: '.article-content-wrapper',
-  // اگر از data-category-ids استفاده می‌کنی، این map رو نگه دار:
   idToSlug: {
     1: 'seo',
     3: 'web-design',
@@ -45,19 +45,19 @@ function formatDate(iso) {
 
   const opts = optionsByLang[lang] || optionsByLang.en;
 
-try {
-  const raw = new Intl.DateTimeFormat(opts.locale + '-u-ca-' + opts.calendar, {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  }).format(d);
+  try {
+    const raw = new Intl.DateTimeFormat(opts.locale + '-u-ca-' + opts.calendar, {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    }).format(d);
 
-  // حذف "هـ" و فاصله‌های اضافه در عربی
-  return raw.replace(/\s*هـ\s*$/, '').trim();
-} catch {
-  return iso;
+    return raw.replace(/\s*هـ\s*$/, '').trim();
+  } catch {
+    return iso;
+  }
 }
-}
+
 /* ---------- شمارش کلمات ---------- */
 function countWords(text) {
   const clean = text.replace(/\s+/g, ' ').trim();
@@ -82,7 +82,6 @@ function calcReadingTime(article) {
 
 /* ---------- دسته‌بندی ---------- */
 function resolveCategories(article) {
-  // اولویت: data-category-slugs
   const slugRaw = article.dataset.categorySlugs;
   let slugs = [];
 
@@ -113,7 +112,125 @@ function labels() {
   };
 }
 
-/* ---------- ساخت HTML نوار متا ---------- */
+/* ============================================================
+   معادل‌های زمان مطالعه
+   ============================================================ */
+
+/* هر آیتم: متن با {x} و مدت پایه به ثانیه */
+const EQUIVALENTS = [
+  { key: 'youtubeAd',      baseSeconds: 15   },
+  { key: 'kettle',         baseSeconds: 240  },
+  { key: 'redLight',       baseSeconds: 60   },
+  { key: 'pageLoad',       baseSeconds: 3    },
+  { key: 'story',          baseSeconds: 10   },
+  { key: 'reels',          baseSeconds: 20   },
+  { key: 'captcha',        baseSeconds: 15   },
+  { key: 'phoneRestart',   baseSeconds: 180  },
+  { key: 'earphoneKnot',   baseSeconds: 150  },
+  { key: 'microwave',      baseSeconds: 180  },
+  { key: 'appUpdate',      baseSeconds: 30   },
+  { key: 'spotifyAd',      baseSeconds: 30   },
+  { key: 'potatoPeel',     baseSeconds: 45   },
+  { key: 'glueCap',        baseSeconds: 20   },
+  { key: 'elevator',       baseSeconds: 45   },
+  { key: 'shoelace',       baseSeconds: 20   },
+  { key: 'sockPair',       baseSeconds: 8    },
+  { key: 'teaGlass',       baseSeconds: 15   },
+  { key: 'pomegranate',    baseSeconds: 240  },
+  { key: 'sunflowerSeed',  baseSeconds: 4    },
+  { key: 'bedsheet',       baseSeconds: 60   },
+  { key: 'parallelPark',   baseSeconds: 45   },
+  { key: 'spamEmail',      baseSeconds: 3    },
+  { key: 'phoneCharge',    baseSeconds: 60, isPercent: true }
+];
+
+function calcX(readingMinutes, item) {
+  const totalSeconds = readingMinutes * 60;
+  const raw = totalSeconds / item.baseSeconds;
+
+  if (item.isPercent) {
+    return Math.min(100, Math.max(1, Math.floor(raw)));
+  }
+
+  return Math.max(1, Math.floor(raw));
+}
+
+function startReadingEquivalents(container, readingMinutes, readingText) {
+  if (!container || !readingMinutes) return null;
+
+  let lastIndex = -1;
+  let phase = 'idle';
+  let altTimer = null;
+  let loopTimer = null;
+
+  function showAlt() {
+    let idx;
+    do {
+      idx = Math.floor(Math.random() * EQUIVALENTS.length);
+    } while (idx === lastIndex && EQUIVALENTS.length > 1);
+    lastIndex = idx;
+
+const item = EQUIVALENTS[idx];
+const x = calcX(readingMinutes, item);
+const xFormatted = formatNumber(x);
+const key = x === 1 ? `equivalents.${item.key}_one` : `equivalents.${item.key}`;
+let template = t(key, { x: xFormatted });
+if (!template || template === key) {
+  template = t(`equivalents.${item.key}`, { x: xFormatted });
+}
+
+    // خروج با انیمیشن
+    container.classList.remove('is-visible');
+    container.classList.add('is-exit');
+    void container.offsetWidth;
+
+    // بعد از یه تیک، محتوا رو عوض کن و وارد کن
+    setTimeout(() => {
+      container.classList.remove('is-exit');
+      container.textContent = template;
+      container.classList.add('is-visible');
+      void container.offsetWidth;
+    }, 300);
+
+    phase = 'alt';
+
+    altTimer = setTimeout(() => {
+      // خروج
+      container.classList.remove('is-visible');
+      container.classList.add('is-exit');
+      void container.offsetWidth;
+
+      setTimeout(() => {
+        container.classList.remove('is-exit');
+        container.textContent = readingText;
+        container.classList.add('is-visible');
+        void container.offsetWidth;
+        phase = 'idle';
+      }, 300);
+
+      loopTimer = setTimeout(loop, 5000);
+    }, 3000);
+  }
+
+  function loop() {
+    if (phase === 'alt') return;
+    showAlt();
+  }
+
+  loopTimer = setTimeout(loop, 5000);
+
+  return {
+    destroy() {
+      clearTimeout(altTimer);
+      clearTimeout(loopTimer);
+    }
+  };
+}
+
+/* ============================================================
+   ساخت نوار متا
+   ============================================================ */
+
 function buildMetaBar(data) {
   const wrap = document.createElement('div');
   wrap.className = 'article-meta-bar reveal-up';
@@ -142,32 +259,34 @@ function buildMetaBar(data) {
       </div>
     </div>
 
-    <div class="meta-telemetry-grid">
-      <div class="telemetry-item">
-        <div class="date-switcher ${hasUpdated ? 'has-alt' : ''}">
-          <div class="date-switcher__stack">
-            <div class="date-switcher__slide">
-              <span class="eyebrow date-switcher__label-inner">${hasUpdated ? L.updated : L.published}</span>
-              <time class="date-switcher__current" datetime="${defaultIso || ''}">${defaultLabel}</time>
-            </div>
-            ${hasUpdated ? `
-            <div class="date-switcher__slide">
-              <span class="eyebrow date-switcher__label-inner">${L.published}</span>
-              <time class="date-switcher__alt" datetime="${altIso || ''}">${altLabel}</time>
-            </div>` : ''}
-          </div>
-          ${hasUpdated ? `<button type="button" class="date-switcher__dots" aria-label="${L.updated}"><span></span><span></span></button>` : ''}
+<div class="meta-telemetry-grid">
+  <div class="telemetry-item">
+    <div class="date-switcher ${hasUpdated ? 'has-alt' : ''}">
+      <div class="date-switcher__stack">
+        <div class="date-switcher__slide">
+          <span class="eyebrow date-switcher__label-inner">${hasUpdated ? L.updated : L.published}</span>
+          <time class="date-switcher__current" datetime="${defaultIso || ''}">${defaultLabel}</time>
         </div>
+        ${hasUpdated ? `
+        <div class="date-switcher__slide">
+          <span class="eyebrow date-switcher__label-inner">${L.published}</span>
+          <time class="date-switcher__alt" datetime="${altIso || ''}">${altLabel}</time>
+        </div>` : ''}
       </div>
-      <div class="telemetry-item">
-        <span class="eyebrow">${L.reading}</span>
-        <span>${readingText}</span>
-      </div>
-      <div class="telemetry-item">
-        <span class="eyebrow">${L.category}</span>
-        <span>${data.categoryHtml}</span>
-      </div>
+      ${hasUpdated ? `<button type="button" class="date-switcher__dots" aria-label="${L.updated}"><span></span><span></span></button>` : ''}
     </div>
+  </div>
+
+  <div class="telemetry-item">
+    <span class="eyebrow">${L.category}</span>
+    <span>${data.categoryHtml}</span>
+  </div>
+
+  <div class="telemetry-item telemetry-item--reading">
+    <span class="eyebrow">${L.reading}</span>
+    <span class="reading-value is-visible" data-reading-value>${readingText}</span>
+  </div>
+</div>
   `;
 
   /* ---------- رفتار کلیک تاریخ ---------- */
@@ -194,6 +313,12 @@ function buildMetaBar(data) {
     stack.addEventListener('click', toggleDate);
   }
 
+  /* ---------- اتصال اسلایدر معادل‌ها ---------- */
+const readingValueEl = wrap.querySelector('[data-reading-value]');
+if (readingValueEl && data.readingMinutes) {
+  startReadingEquivalents(readingValueEl, data.readingMinutes, readingText);
+}
+
   return wrap;
 }
 
@@ -214,18 +339,18 @@ function renderArticle(article) {
 
   const cats = resolveCategories(article);
   const categoryHtml = cats.length
-  ? cats.map((c) => `<span>${c}</span>`).join('<span class="category-divider"></span>')
-  : '—';
+    ? cats.map((c) => `<span>${c}</span>`).join('<span class="category-divider"></span>')
+    : '—';
 
-const bar = buildMetaBar({
-  authorName,
-  publishedIso,
-  publishedLabel,
-  updatedIso,
-  updatedLabel: updatedLabel || '',
-  readingMinutes,
-  categoryHtml
-});
+  const bar = buildMetaBar({
+    authorName,
+    publishedIso,
+    publishedLabel,
+    updatedIso,
+    updatedLabel: updatedLabel || '',
+    readingMinutes,
+    categoryHtml
+  });
 
   mount.replaceWith(bar);
 }
@@ -245,12 +370,19 @@ if (document.readyState === 'loading') {
 
 export { renderArticle, init };
 
-/* ---------- استایل اسلایدر تاریخ ---------- */
+/* ============================================================
+   استایل‌ها
+   ============================================================ */
 (function injectDateSwitcherStyle() {
   if (document.getElementById('date-switcher-style')) return;
   const style = document.createElement('style');
   style.id = 'date-switcher-style';
   style.textContent = `
+/* ============================================================
+   نوار متا
+   ============================================================ */
+
+/* ---------- سوییچ تاریخ ---------- */
 .date-switcher {
   display: inline-flex;
   align-items: center;
@@ -273,12 +405,19 @@ export { renderArticle, init };
   transition: transform .35s ease, opacity .35s ease;
 }
 .date-switcher__slide:first-child { transform: translateY(0); opacity: 1; }
-.date-switcher__slide:last-child { transform: translateY(100%); opacity: 0; }
-.date-switcher__slide .date-switcher__label-inner { line-height: 1.3em; margin-bottom: 0.35em; }
+.date-switcher__slide:last-child  { transform: translateY(100%); opacity: 0; }
+.date-switcher__slide .date-switcher__label-inner {
+  line-height: 1.3em;
+  margin-bottom: 0.35em;
+}
 .date-switcher__slide time { line-height: 1.4em; }
+
 .date-switcher.is-flipped .date-switcher__slide:first-child { transform: translateY(-100%); opacity: 0; }
-.date-switcher.is-flipped .date-switcher__slide:last-child { transform: translateY(0); opacity: 1; }
+.date-switcher.is-flipped .date-switcher__slide:last-child  { transform: translateY(0);     opacity: 1; }
+
 .date-switcher__stack.is-clickable { cursor: pointer !important; }
+
+/* ---------- نقطه‌ها ---------- */
 .date-switcher__dots {
   display: inline-flex;
   flex-direction: column;
@@ -302,6 +441,8 @@ export { renderArticle, init };
   box-shadow: 0 0 6px var(--accent, currentColor);
   transform: scale(1.2);
 }
+
+/* ---------- جداکننده دسته‌بندی ---------- */
 .category-divider {
   display: inline-block;
   width: 1px;
@@ -312,6 +453,51 @@ export { renderArticle, init };
   vertical-align: middle;
 }
 
+/* ---------- گرید ---------- */
+.meta-telemetry-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.5fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* ============================================================
+   معادل‌های زمان مطالعه
+   ============================================================ */
+.telemetry-item--reading {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.reading-value {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: start;
+  transition: opacity .3s ease, transform .3s ease;
+  opacity: 1;
+  transform: translateY(0);
+}
+.reading-value.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reading-value.is-exit {
+  opacity: 0;
+  transform: translateY(-100%);
+}
+.reading-value:not(.is-visible):not(.is-exit) {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+/* ============================================================
+   موبایل
+   ============================================================ */
 @media (max-width: 768px) {
   .date-switcher {
     display: flex;
@@ -325,6 +511,8 @@ export { renderArticle, init };
     min-width: 0;
     flex: 1;
     white-space: nowrap;
+    display: flex;
+    align-items: center;
   }
   .date-switcher__slide {
     position: absolute;
@@ -336,13 +524,8 @@ export { renderArticle, init };
     transform: none;
     opacity: 0;
   }
-  .date-switcher__slide:first-child {
-    opacity: 1;
-  }
-  .date-switcher__slide .date-switcher__label-inner {
-    margin-bottom: 0;
-    line-height: 1;
-  }
+  .date-switcher__slide:first-child { opacity: 1; }
+
   .date-switcher.is-flipped .date-switcher__slide:first-child {
     opacity: 0;
     transform: none;
@@ -351,16 +534,32 @@ export { renderArticle, init };
     opacity: 1;
     transform: none;
   }
-  .date-switcher .date-switcher__dots {
-    display: none;
-  }
-  
-}
-@media (max-width: 768px) {
+  .date-switcher .date-switcher__dots { display: none; }
+  .date-switcher { align-items: center; }
+  .date-switcher__slide { align-items: center; }
+
+  .date-switcher__slide .date-switcher__label-inner,
+  .date-switcher__slide time { line-height: 1; }
+
   .meta-telemetry-grid {
     border-top: 0;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .telemetry-item {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .reading-value {
+    width: auto;
+    max-width: 60%;
+    text-align: end;
   }
 }
-`;
+  `;
   document.head.appendChild(style);
 })();
