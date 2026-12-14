@@ -103,7 +103,7 @@ function resolveCategories(article) {
 function labels() {
   return {
     author: t('meta.author') || 'نویسنده',
-    authorName: t('meta.authorName') || 'Armin Silatani',
+    authorName: t('meta.authorName') || 'آرمین سیلاطانی',
     published: t('meta.published') || 'تاریخ انتشار',
     updated: t('meta.updated') || 'آخرین به‌روزرسانی',
     reading: t('meta.readingTime') || 'زمان مطالعه',
@@ -116,7 +116,6 @@ function labels() {
    معادل‌های زمان مطالعه
    ============================================================ */
 
-/* هر آیتم: متن با {x} و مدت پایه به ثانیه */
 const EQUIVALENTS = [
   { key: 'youtubeAd',      baseSeconds: 15   },
   { key: 'kettle',         baseSeconds: 240  },
@@ -158,6 +157,15 @@ function calcX(readingMinutes, item) {
 function startReadingEquivalents(container, readingMinutes, readingText) {
   if (!container || !readingMinutes) return null;
 
+  const normalEl = container.querySelector('.reading-normal');
+  const valueEl  = container.querySelector('[data-reading-value]');
+  const altEl    = container.querySelector('.reading-alt');
+
+  if (!normalEl || !valueEl || !altEl) return null;
+
+  // متن دائمی زمان مطالعه
+  valueEl.textContent = readingText;
+
   let lastIndex = -1;
   let phase = 'idle';
   let altTimer = null;
@@ -170,44 +178,24 @@ function startReadingEquivalents(container, readingMinutes, readingText) {
     } while (idx === lastIndex && EQUIVALENTS.length > 1);
     lastIndex = idx;
 
-const item = EQUIVALENTS[idx];
-const x = calcX(readingMinutes, item);
-const xFormatted = formatNumber(x);
-const key = x === 1 ? `equivalents.${item.key}_one` : `equivalents.${item.key}`;
-let template = t(key, { x: xFormatted });
-if (!template || template === key) {
-  template = t(`equivalents.${item.key}`, { x: xFormatted });
-}
+    const item = EQUIVALENTS[idx];
+    const x = calcX(readingMinutes, item);
+    const xFormatted = formatNumber(x);
+    const key = x === 1 ? `equivalents.${item.key}_one` : `equivalents.${item.key}`;
+    let template = t(key, { x: xFormatted });
 
-    // خروج با انیمیشن
-    container.classList.remove('is-visible');
-    container.classList.add('is-exit');
-    void container.offsetWidth;
+    // فال‌بک اگر کلید پیدا نشد
+    if (!template || template === key) {
+      template = t(`equivalents.${item.key}`, { x: xFormatted });
+    }
 
-    // بعد از یه تیک، محتوا رو عوض کن و وارد کن
-    setTimeout(() => {
-      container.classList.remove('is-exit');
-      container.textContent = template;
-      container.classList.add('is-visible');
-      void container.offsetWidth;
-    }, 300);
-
+    altEl.textContent = template;
+    container.classList.add('is-showing-alt');
     phase = 'alt';
 
     altTimer = setTimeout(() => {
-      // خروج
-      container.classList.remove('is-visible');
-      container.classList.add('is-exit');
-      void container.offsetWidth;
-
-      setTimeout(() => {
-        container.classList.remove('is-exit');
-        container.textContent = readingText;
-        container.classList.add('is-visible');
-        void container.offsetWidth;
-        phase = 'idle';
-      }, 300);
-
+      container.classList.remove('is-showing-alt');
+      phase = 'idle';
       loopTimer = setTimeout(loop, 5000);
     }, 3000);
   }
@@ -259,34 +247,37 @@ function buildMetaBar(data) {
       </div>
     </div>
 
-<div class="meta-telemetry-grid">
-  <div class="telemetry-item">
-    <div class="date-switcher ${hasUpdated ? 'has-alt' : ''}">
-      <div class="date-switcher__stack">
-        <div class="date-switcher__slide">
-          <span class="eyebrow date-switcher__label-inner">${hasUpdated ? L.updated : L.published}</span>
-          <time class="date-switcher__current" datetime="${defaultIso || ''}">${defaultLabel}</time>
+    <div class="meta-telemetry-grid">
+      <div class="telemetry-item">
+        <div class="date-switcher ${hasUpdated ? 'has-alt' : ''}">
+          <div class="date-switcher__stack">
+            <div class="date-switcher__slide">
+              <span class="eyebrow date-switcher__label-inner">${hasUpdated ? L.updated : L.published}</span>
+              <time class="date-switcher__current" datetime="${defaultIso || ''}">${defaultLabel}</time>
+            </div>
+            ${hasUpdated ? `
+            <div class="date-switcher__slide">
+              <span class="eyebrow date-switcher__label-inner">${L.published}</span>
+              <time class="date-switcher__alt" datetime="${altIso || ''}">${altLabel}</time>
+            </div>` : ''}
+          </div>
+          ${hasUpdated ? `<button type="button" class="date-switcher__dots" aria-label="${L.updated}"><span></span><span></span></button>` : ''}
         </div>
-        ${hasUpdated ? `
-        <div class="date-switcher__slide">
-          <span class="eyebrow date-switcher__label-inner">${L.published}</span>
-          <time class="date-switcher__alt" datetime="${altIso || ''}">${altLabel}</time>
-        </div>` : ''}
       </div>
-      ${hasUpdated ? `<button type="button" class="date-switcher__dots" aria-label="${L.updated}"><span></span><span></span></button>` : ''}
+
+      <div class="telemetry-item">
+        <span class="eyebrow">${L.category}</span>
+        <span>${data.categoryHtml}</span>
+      </div>
+
+      <div class="telemetry-item telemetry-item--reading">
+        <div class="reading-normal">
+          <span class="eyebrow">${L.reading}</span>
+          <span class="reading-value" data-reading-value>${readingText}</span>
+        </div>
+        <div class="reading-alt" aria-hidden="true"></div>
+      </div>
     </div>
-  </div>
-
-  <div class="telemetry-item">
-    <span class="eyebrow">${L.category}</span>
-    <span>${data.categoryHtml}</span>
-  </div>
-
-  <div class="telemetry-item telemetry-item--reading">
-    <span class="eyebrow">${L.reading}</span>
-    <span class="reading-value is-visible" data-reading-value>${readingText}</span>
-  </div>
-</div>
   `;
 
   /* ---------- رفتار کلیک تاریخ ---------- */
@@ -314,10 +305,10 @@ function buildMetaBar(data) {
   }
 
   /* ---------- اتصال اسلایدر معادل‌ها ---------- */
-const readingValueEl = wrap.querySelector('[data-reading-value]');
-if (readingValueEl && data.readingMinutes) {
-  startReadingEquivalents(readingValueEl, data.readingMinutes, readingText);
-}
+  const readingItem = wrap.querySelector('.telemetry-item--reading');
+  if (readingItem && data.readingMinutes) {
+    startReadingEquivalents(readingItem, data.readingMinutes, readingText);
+  }
 
   return wrap;
 }
@@ -377,7 +368,7 @@ export { renderArticle, init };
   if (document.getElementById('date-switcher-style')) return;
   const style = document.createElement('style');
   style.id = 'date-switcher-style';
-  style.textContent = `
+style.textContent = `
 /* ============================================================
    نوار متا
    ============================================================ */
@@ -469,7 +460,17 @@ export { renderArticle, init };
   min-width: 0;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
+
+.reading-normal {
+  display: flex;
+  flex-direction: column;
+  transition: opacity .35s ease, transform .35s ease;
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .reading-value {
   display: block;
   width: 100%;
@@ -478,21 +479,38 @@ export { renderArticle, init };
   overflow: hidden;
   text-overflow: ellipsis;
   text-align: start;
-  transition: opacity .3s ease, transform .3s ease;
-  opacity: 1;
-  transform: translateY(0);
+  transition: opacity .35s ease, transform .35s ease;
+  margin-top: 5px;
 }
-.reading-value.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+
+.reading-alt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity .35s ease, transform .35s ease;
+  pointer-events: none;
+  margin-top: 5px;
 }
-.reading-value.is-exit {
+
+/* ===== دسکتاپ: فقط مقدار اسلاید می‌شود، عنوان ثابت می‌ماند ===== */
+.telemetry-item--reading.is-showing-alt .reading-value {
   opacity: 0;
   transform: translateY(-100%);
 }
-.reading-value:not(.is-visible):not(.is-exit) {
-  opacity: 0;
-  transform: translateY(100%);
+.telemetry-item--reading.is-showing-alt .reading-alt {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ============================================================
@@ -505,6 +523,7 @@ export { renderArticle, init };
     flex-direction: row;
     justify-content: space-between;
     gap: 8px;
+    align-items: center;
   }
   .date-switcher__stack {
     height: 22px;
@@ -535,8 +554,6 @@ export { renderArticle, init };
     transform: none;
   }
   .date-switcher .date-switcher__dots { display: none; }
-  .date-switcher { align-items: center; }
-  .date-switcher__slide { align-items: center; }
 
   .date-switcher__slide .date-switcher__label-inner,
   .date-switcher__slide time { line-height: 1; }
@@ -554,12 +571,63 @@ export { renderArticle, init };
     align-items: center;
   }
 
+  /* ----- بخش زمان مطالعه روی موبایل ----- */
+  .telemetry-item--reading {
+    display: block;
+    position: relative;
+    min-height: 22px;      /* ارتفاع ثابت ردیف تا کادر جمع نشود */
+  }
+
+  .reading-normal {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;   /* تراز عمودی */
+    width: 100%;
+    min-height: 22px;      /* هم‌ارتفاع با والد */
+    line-height: 1.2;      /* یکسان‌سازی ارتفاع خط کل ردیف */
+  }
+
+  .reading-normal .eyebrow {
+    flex-shrink: 0;
+    line-height: 1.2;
+    margin: 0;
+  }
+
   .reading-value {
+    text-align: end;
+    margin-inline-start: auto;
+    margin-top: 0;         /* ← حذف فاصله بالایی که تراز را بهم می‌ریخت */
     width: auto;
     max-width: 60%;
-    text-align: end;
+    line-height: 1.2;      /* هم‌تراز با eyebrow */
+  }
+
+  /* روی موبایل کل ردیف اسلاید می‌شود */
+  .telemetry-item--reading.is-showing-alt .reading-normal {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+
+  /* متن معادل: دقیقاً روی همون ردیف، هم‌ارتفاع با reading-normal */
+  .reading-alt {
+    inset: 0;
+    top: 0;
+    bottom: 0;
+    height: 45px;          /* ← هم‌ارتفاع با min-height والد */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 0;
+    line-height: 1.2;
+    transform: translateY(100%);
+  }
+
+  .telemetry-item--reading.is-showing-alt .reading-alt {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
-  `;
+`;
   document.head.appendChild(style);
 })();
