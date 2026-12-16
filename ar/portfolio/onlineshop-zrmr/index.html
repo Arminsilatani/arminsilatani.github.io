@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>----------</title>
+  <meta name="description" content="----------" />
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+  <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icon-32.png" />
+
+  <link rel="stylesheet" href="/assets/src/core/z-index.css" />
+  <link rel="stylesheet" href="/assets/src/core/fonts.css" />
+  <link rel="stylesheet" href="/assets/src/core/base.css" />
+  <link rel="stylesheet" href="/assets/src/core/typography.css" />
+  <link rel="stylesheet" href="/assets/src/core/containers.css" />
+  <link rel="stylesheet" href="/assets/src/core/buttons.css" />
+  <link rel="stylesheet" href="/assets/src/core/animations.css" />
+  <link rel="stylesheet" href="/assets/src/core/cursor.css" />
+  <link rel="stylesheet" href="/assets/src/core/loader.css" />
+  <link rel="stylesheet" href="/assets/src/components/hero.css" />
+  <link rel="stylesheet" href="/assets/src/components/section-divider.css" />
+  <link rel="stylesheet" href="/assets/src/components/terminal-breadcrumb.css" />
+  <link rel="stylesheet" href="/assets/src/styles/portfolio-website.css" />
+
+  <meta property="og:title" content="----------" />
+  <meta property="og:description" content="----------" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://arminsilatani.com/ar/portfolio/onlineshop-zrmr/" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:image" content="/assets/images/arminsilatani/portfolio/onlineshop-zrmr/FeaturedImage.webp" />
+  <meta property="og:image:alt" content="----------" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="----------" />
+  <meta name="twitter:description" content="----------" />
+  <meta name="twitter:image" content="/assets/images/arminsilatani/portfolio/onlineshop-zrmr/FeaturedImage.webp" />
+
+  <link rel="canonical" href="https://arminsilatani.com/ar/portfolio/onlineshop-zrmr/" />
+  <link rel="alternate" hreflang="fa" href="https://arminsilatani.com/portfolio/onlineshop-zrmr/" />
+  <link rel="alternate" hreflang="en" href="https://arminsilatani.com/en/portfolio/onlineshop-zrmr/" />
+  <link rel="alternate" hreflang="ar" href="https://arminsilatani.com/ar/portfolio/onlineshop-zrmr/" />
+  <link rel="alternate" hreflang="tr" href="https://arminsilatani.com/tr/portfolio/onlineshop-zrmr/" />
+  <link rel="alternate" hreflang="de" href="https://arminsilatani.com/de/portfolio/onlineshop-zrmr/" />
+  <link rel="alternate" hreflang="it" href="https://arminsilatani.com/it/portfolio/onlineshop-zrmr/" />
+  <link rel="alternate" hreflang="x-default" href="https://arminsilatani.com/en/portfolio/onlineshop-zrmr/" />
+
+  <!-- :::::::::::::::::::::::::: SCHEMA :::::::::::::::::::::::::: -->
+
+  <script src="/assets/src/core/gsap.min.js" defer></script>
+  <script src="/assets/src/core/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/src/core/lottie_light.min.js" defer></script>
+</head>
+<body>
+  <div id="initial-loader" class="fullpage-loader">
+    <div class="lds-grid">
+      <div></div><div></div><div></div>
+      <div></div><div></div><div></div>
+      <div></div><div></div><div></div>
+    </div>
+  </div>
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <header-component></header-component>
+
+<main class="has-footer-gap">
+    <section class="hero-section">
+      <video class="hero-section__video" autoplay muted loop playsinline preload="metadata">
+        <source src="/assets/images/hero-bg.mp4" type="video/mp4">
+      </video>
+      <div class="hero-section__noise" aria-hidden="true"></div>
+      <div class="hero-section__scanlines" aria-hidden="true"></div>
+      <div class="hero-section__glitch" aria-hidden="true"></div>
+      <div class="hero-container container-1300">
+        <language-component></language-component>
+        <div class="hero-title">
+          <h1>
+            <span class="split-title">تصميم متجر زمرد رخ الإلكتروني</span>
+            <span class="h1_sub reveal-up">رحلة بصرية داخل تصميم متجر زمرد رخ تكشف تنظيم الواجهات والهوية البصرية وتسلسل المحتوى.</span>
+          </h1>
+        </div>
+      </div>
+      <div class="pro-divider">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+          <defs>
+            <filter id="dividerShadow" x="0" y="-30%" width="100%" height="150%">
+              <feDropShadow dx="0" dy="-8" stdDeviation="12" flood-color="rgba(0,0,0,0.55)"/>
+            </filter>
+          </defs>
+          <path filter="url(#dividerShadow)" fill="#0D0D0D"
+                d="M0,0 L0,70 L100,70 L200,110 L1440,110 L1440,160 L0,160 Z"/>
+        </svg>
+      </div>
+      <terminal-breadcrumb></terminal-breadcrumb>
+    </section>
+
+    <!-- 01 · OVERVIEW -->
+    <section class="pw-section pw-overview-section" aria-labelledby="pw-overview-title">
+      <div class="container-1300">
+        <div class="pw-overview">
+          <div class="pw-overview__text">
+            <span class="eyebrow reveal-up">نموذج عمل لتصميم متجر إلكتروني</span>
+            <h2 id="pw-overview-title" class="section-title split-title">مشروع زمرد رخ</h2>
+            <p class="section-desc reveal-up">
+              الزهرا أحد مشاريع تصميم المواقع الإلكترونية التي نفذتها سابقاً، ولم يتبقَّ من صفحاته اليوم سوى الصور المحفوظة في الأرشيف.
+              وبدلاً من عرض مجموعة من لقطات الشاشة الثابتة، وضعت كل صفحة داخل إطار متصفح يتيح لك استكشافها من الأعلى إلى الأسفل كما لو كنت تتصفح الموقع بنفسك.
+              كما تساعدك العلامات التوضيحية الموزعة على الصفحات على فهم الأسباب وراء القرارات التصميمية المتخذة.
+            </p>
+            <p class="section-desc reveal-up">
+              تبدأ الجولة بالقسم الافتتاحي للصفحة الرئيسية، ثم تنتقل إلى صفحات الموقع الرئيسية وصفحات المشاريع وتفاصيل أحد المشاريع، وصولاً إلى صفحتي من نحن والتواصل.
+              الموقع: <a href="https://zrmr.ir?utm_source=chatgpt.com">https://zrmr.ir</a>
+            </p>
+          </div>
+
+          <div class="pw-hero-stage reveal-up">
+            <div class="pw-tilt" data-pw-tilt>
+              <figure class="pw-device pw-device--hero">
+                <div class="pw-device__bar">
+                  <span class="pw-device__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="pw-device__path">https://zrmr.ir</span>
+                </div>
+                <div class="pw-device__screen pw-device__screen--hero">
+                  <img src="/assets/images/arminsilatani/portfolio/onlineshopzrmr/هیرو-صفحه-اصلی-زمرز-رخ.webp"
+                       alt="بخش هیرو صفحه اصلی سایت الزهرا"
+                       data-blurup="true" loading="lazy" decoding="async">
+                  <div class="pw-device__scan" aria-hidden="true"></div>
+                </div>
+              </figure>
+              <div class="pw-tilt__glare" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section-divider></section-divider>
+
+    <!-- 02 · HOME -->
+    <section class="pw-section pw-chapter" id="pw-home" aria-labelledby="pw-home-title">
+      <div class="container-1300">
+        <header class="pw-head">
+          <span class="eyebrow reveal-up">تنظيم الهوية البصرية</span>
+          <h2 id="pw-home-title" class="section-title split-title">الصفحة الرئيسية</h2>
+          <p class="section-desc reveal-up">
+            تمثل الصفحة الرئيسية نقطة الاتصال الأولى بين المشروع والزائر؛ لذلك ينبغي أن توضح خلال ثوانٍ طبيعة الجهة وهويتها، وأن توجه المستخدم نحو استكشاف بقية صفحات الموقع.
+            في هذا المشروع، يمكنك تصفح الصفحة داخل إطار المتصفح المخصص، أو الانتقال مباشرة إلى مواضع محددة من خلال قائمة الشروحات الجانبية، للتعرف على كيفية تنظيم الواجهة وتسلسل عناصرها.
+          </p>
+        </header>
+
+        <div class="pw-stage reveal-up" data-pw-stage>
+          <aside class="pw-notes" aria-label="توضیحات صفحه اصلی">
+            <ol class="pw-notes__list">
+              <li>
+                <button type="button" class="pw-note" data-pw-note aria-expanded="false">
+                  <span class="pw-note__row"><span class="pw-note__idx">01</span><span class="pw-note__title">المدخل السينمائي</span></span>
+                  <span class="pw-note__body"><span>صُمم الجزء العلوي من الصفحة لتكوين الانطباع الأول من خلال تنسيق الصورة والعنوان والدعوة إلى اتخاذ إجراء، مع الحفاظ على توزيع العناصر دون ازدحام بصري.</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="pw-note" data-pw-note aria-expanded="false">
+                  <span class="pw-note__row"><span class="pw-note__idx">02</span><span class="pw-note__title">التعريف المختصر</span></span>
+                  <span class="pw-note__body"><span>يأتي بعد القسم الافتتاحي نص تعريفي قصير تحيط به مساحات فارغة كافية، ما يمنح العين فرصة للراحة ويساعد على إبراز الرسالة الأساسية.</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="pw-note" data-pw-note aria-expanded="false">
+                  <span class="pw-note__row"><span class="pw-note__idx">03</span><span class="pw-note__title">إيقاع الأقسام</span></span>
+                  <span class="pw-note__body"><span>نُظمت الأقسام الوسطى باستخدام نمط متكرر يمنح الصفحة إيقاعاً بصرياً متناسقاً، ويساعد على جعل التصفح العمودي الطويل أقل إرهاقاً.</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="pw-note" data-pw-note aria-expanded="false">
+                  <span class="pw-note__row"><span class="pw-note__idx">04</span><span class="pw-note__title">النهاية بالدعوة إلى اتخاذ إجراء</span></span>
+                  <span class="pw-note__body"><span>تنتهي الصفحة بمسار واضح يوجه الزائر نحو مواصلة التصفح أو التواصل، بدلاً من تركه دون وجهة محددة بعد الوصول إلى نهايتها.</span></span>
+                </button>
+              </li>
+            </ol>
+          </aside>
+
+          <figure class="pw-device" data-pw-device data-end="false">
+            <div class="pw-device__bar">
+              <span class="pw-device__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="pw-device__path">https://zrmr.ir/</span>
+              <span class="pw-device__pct" data-pw-pct>۰٪</span>
+            </div>
+            <div class="pw-device__progress" aria-hidden="true"><span data-pw-bar></span></div>
+            <div class="pw-device__screen">
+              <div class="pw-device__viewport" data-pw-viewport tabindex="0" role="region" aria-label="Home page screenshot; scroll or use arrow keys to navigate">
+                <div class="pw-device__canvas">
+                  <img src="/assets/images/arminsilatani/portfolio/onlineshopzrmr/صفحه-اصلی-زمرد-رخ.webp"
+                       alt="تصویر کامل صفحه اصلی سایت الزهرا"
+                       data-blurup="true" loading="lazy" decoding="async">
+                  <button type="button" class="pw-pin" data-pw-pin data-index="1" style="--at:3;--x:50" aria-label="Pin 1"></button>                  <button type="button" class="pw-pin" data-pw-pin style="--at:25;--x:80" aria-label="نقطه ۲">۲</button>
+                  <button type="button" class="pw-pin" data-pw-pin style="--at:52;--x:20" aria-label="نقطه ۳">۳</button>
+                  <button type="button" class="pw-pin" data-pw-pin style="--at:92;--x:50" aria-label="نقطه ۴">۴</button>
+                </div>
+              </div>
+              <div class="pw-device__scan" aria-hidden="true"></div>
+              <div class="pw-device__fade" aria-hidden="true"><span>Scroll</span></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section-divider></section-divider>
+
+        <!-- 03 · PROJECTS -->
+    <section class="pw-section pw-chapter" id="pw-projects" aria-labelledby="pw-projects-title">
+      <div class="container-1300">
+        <header class="pw-head">
+          <span class="eyebrow reveal-up">تنظيم محتوى المنتج</span>
+          <h2 id="pw-projects-title" class="section-title split-title">صفحة المنتج</h2>
+          <p class="section-desc reveal-up">
+            تُعرض الخصائص والصور والمعلومات الأساسية ضمن تنسيق بسيط يسهل استيعابه واستعراضه بصرياً.
+            ويركز التصميم على ترتيب العناصر وإبراز المعلومات المهمة، بحيث يتمكن المستخدم من التعرف على المحتوى ومقارنته دون الحاجة إلى قراءة كل التفاصيل بالترتيب.
+          </p>
+        </header>
+
+        <div class="pw-stage reveal-up" data-pw-stage>
+          <aside class="pw-notes" aria-label="توضیحات صفحه پروژه‌ها">
+            <ol class="pw-notes__list">
+              <li>
+                <button type="button" class="pw-note" data-pw-note aria-expanded="false">
+                  <span class="pw-note__row"><span class="pw-note__idx">01</span><span class="pw-note__title">بداية الأرشيف</span></span>
+                  <span class="pw-note__body"><span>يساعد العنوان والوصف المختصر في الجزء العلوي من الصفحة على توضيح طبيعة المحتوى، وإعلام الزائر بأنه وصل إلى قائمة الأعمال أو المنتجات المعروضة.</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="pw-note" data-pw-note aria-expanded="false">
+                  <span class="pw-note__row"><span class="pw-note__idx">02</span><span class="pw-note__title">شبكة البطاقات</span></span>
+                  <span class="pw-note__body"><span>تُرتب العناصر ضمن بطاقات متساوية الحجم، ما يسهل المقارنة البصرية بينها ويمنح كل عنصر مساحة متوازنة ضمن تخطيط الصفحة.</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="pw-note" data-pw-note aria-expanded="false">
+                  <span class="pw-note__row"><span class="pw-note__idx">03</span><span class="pw-note__title">التكرار المنتظم</span></span>
+                  <span class="pw-note__body"><span>يساعد تكرار النمط التصميمي نفسه على امتداد الصفحة في جعل تجربة التصفح أكثر قابلية للتوقع والسهولة، إذ يتعرف المستخدم على طريقة عرض العناصر مع استمرار التصفح.</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="pw-note" data-pw-note aria-expanded="false">
+                  <span class="pw-note__row"><span class="pw-note__idx">04</span><span class="pw-note__title">نهاية المسار</span></span>
+                  <span class="pw-note__body"><span>تتضمن نهاية الصفحة مساراً يوجه الزائر نحو الخطوة التالية، بدلاً من أن يصل إلى نهاية المحتوى دون وجود وجهة واضحة لمتابعة التصفح.</span></span>
+                </button>
+              </li>
+            </ol>
+          </aside>
+
+          <figure class="pw-device" data-pw-device data-end="false">
+            <div class="pw-device__bar">
+              <span class="pw-device__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="pw-device__path">https://zrmr.ir/product/engrave/</span>
+              <span class="pw-device__pct" data-pw-pct>۰٪</span>
+            </div>
+            <div class="pw-device__progress" aria-hidden="true"><span data-pw-bar></span></div>
+            <div class="pw-device__screen">
+              <div class="pw-device__viewport" data-pw-viewport tabindex="0" role="region" aria-label="اسکرین‌شات صفحه پروژه‌ها؛ با اسکرول یا کلیدهای جهت‌دار پیمایش کنید">
+                <div class="pw-device__canvas">
+                  <img src="/assets/images/arminsilatani/portfolio/onlineshopzrmr/صفحه-مخصولات-زمرد-رخ-768x1473.webp"
+                       alt="تصویر کامل صفحه پروژه‌های سایت الزهرا"
+                       data-blurup="true" loading="lazy" decoding="async">
+                  <button type="button" class="pw-pin" data-pw-pin data-index="1" style="--at:3;--x:50" aria-label="Pin 1"></button>                  <button type="button" class="pw-pin" data-pw-pin style="--at:25;--x:75" aria-label="نقطه ۲">۲</button>
+                  <button type="button" class="pw-pin" data-pw-pin style="--at:60;--x:25" aria-label="نقطه ۳">۳</button>
+                  <button type="button" class="pw-pin" data-pw-pin style="--at:93;--x:50" aria-label="نقطه ۴">۴</button>
+                </div>
+              </div>
+              <div class="pw-device__scan" aria-hidden="true"></div>
+              <div class="pw-device__fade" aria-hidden="true"><span>Scroll</span></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+        <section-divider></section-divider>
+
+    <!-- 05 · ABOUT -->
+    <section class="pw-section pw-chapter" id="pw-about" aria-labelledby="pw-about-title">
+      <div class="container-1300">
+        <header class="pw-head">
+          <span class="eyebrow reveal-up">التعريف بالفريق والمجموعة</span>
+          <h2 id="pw-about-title" class="section-title split-title">من نحن</h2>
+          <p class="section-desc reveal-up">
+            تُعد صفحة من نحن مساحة للتعريف بالجهة بصورة أكثر إنسانية ومباشرة مقارنة ببقية صفحات الموقع.
+            ويظهر دورها في بناء الثقة من خلال تقديم الهوية والمعلومات التعريفية بأسلوب يجمع بين النصوص والصور، ليساعد الزائر على تكوين تصور أوضح عن الجهة وطبيعة عملها.
+          </p>
+        </header>
+
+        <div class="pw-stage reveal-up" data-pw-stage>
+          <aside class="pw-notes" aria-label="توضیحات صفحه درباره ما">
+            <ol class="pw-notes__list">
+              <li>
+                <button type="button" class="pw-note" data-pw-note aria-expanded="false">
+                  <span class="pw-note__row"><span class="pw-note__idx">01</span><span class="pw-note__title">الترحيب الأول</span></span>
+                  <span class="pw-note__body"><span>تبدأ الصفحة بتعريف واضح ينقل الزائر من الطابع الاستعراضي للصفحات السابقة إلى أسلوب أكثر مباشرة وإنسانية، ويهيئه للتعرف على الجهة.</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="pw-note" data-pw-note aria-expanded="false">
+                  <span class="pw-note__row"><span class="pw-note__idx">02</span><span class="pw-note__title">قصة المؤسسة</span></span>
+                  <span class="pw-note__body"><span>يعتمد الجزء الأوسط من الصفحة على الجمع بين النصوص والصور لتقديم قصة الجهة وقيمها ضمن تكوين بصري متكامل.</span></span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="pw-note" data-pw-note aria-expanded="false">
+                  <span class="pw-note__row"><span class="pw-note__idx">03</span><span class="pw-note__title">تعزيز الثقة</span></span>
+                  <span class="pw-note__body"><span>تنتهي الصفحة بتأكيد هادئ يعزز التواصل مع الزائر ويهيئه للانتقال إلى الخطوة التالية، وهي التواصل مع الجهة.</span></span>
+                </button>
+              </li>
+            </ol>
+          </aside>
+
+          <figure class="pw-device" data-pw-device data-end="false">
+            <div class="pw-device__bar">
+              <span class="pw-device__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="pw-device__path">https://zrmr.ir/about/</span>
+              <span class="pw-device__pct" data-pw-pct>۰٪</span>
+            </div>
+            <div class="pw-device__progress" aria-hidden="true"><span data-pw-bar></span></div>
+            <div class="pw-device__screen">
+              <div class="pw-device__viewport" data-pw-viewport tabindex="0" role="region" aria-label="اسکرین‌شات صفحه درباره ما؛ با اسکرول یا کلیدهای جهت‌دار پیمایش کنید">
+                <div class="pw-device__canvas">
+                  <img src="/assets/images/arminsilatani/portfolio/onlineshopzrmr/درباره-ما-زمرد-رخ.webp"
+                       alt="تصویر کامل صفحه درباره ما در سایت الزهرا"
+                       data-blurup="true" loading="lazy" decoding="async">
+                  <button type="button" class="pw-pin" data-pw-pin style="--at:6;--x:50" aria-label="نقطه ۱">۱</button>
+                  <button type="button" class="pw-pin" data-pw-pin style="--at:45;--x:70" aria-label="نقطه ۲">۲</button>
+                  <button type="button" class="pw-pin" data-pw-pin style="--at:85;--x:30" aria-label="نقطه ۳">۳</button>
+                </div>
+              </div>
+              <div class="pw-device__scan" aria-hidden="true"></div>
+              <div class="pw-device__fade" aria-hidden="true"><span>Scroll</span></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section-divider></section-divider>
+
+    <!-- 07 · CTA -->
+    <section class="portfolio-cta section-dark" aria-labelledby="pw-cta-title">
+      <div class="container-1080">
+        <div class="cta-box reveal-up">
+          <span class="cta-glow" aria-hidden="true"></span>
+          <p class="eyebrow">تحدث معنا عن مشروعك</p>
+          <h2 id="pw-cta-title" class="section-title split-title">مشروعك هو الموقع التالي</h2>
+          <p class="section-desc">
+            إذا كنت ترغب في أن يكون لموقعك حضور بصري يُعرض بهذه الطريقة، أخبرني من أين تود أن نبدأ، أو استكشف المزيد من نماذج الأعمال المنشورة.
+            قد يكون موقعك هو المشروع التالي ضمن معرض الأعمال. ابدأ المحادثة وشارك نقطة البداية التي تفكر فيها، أو انتقل إلى بقية نماذج تصميم المواقع للاطلاع على مشاريع أخرى.
+          </p>
+          <div class="cta-actions">
+            <a class="cta-btn primary-btn" href="/contact/">ابدأ المحادثة</a>
+            <a class="cta-btn secondary-btn" href="/portfolio/#web-projects">جميع نماذج أعمال تصميم المواقع</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer-component></footer-component>
+  <back-to-top></back-to-top>
+
+  <script src="/assets/src/core/i18n.js"></script>
+  <script type="module" src="/assets/src/components/header.js"></script>
+  <script type="module" src="/assets/src/components/language-selector.js"></script>
+  <script src="/assets/src/components/terminal-breadcrumb.js"></script>
+  <script type="module" src="/assets/src/components/footer.js"></script>
+  <script type="module" src="/assets/src/components/back-to-top.js"></script>
+  <script src="/assets/src/core/cursor.js"></script>
+  <script src="/assets/src/core/loader.js"></script>
+  <script src="/assets/src/components/animations.js"></script>
+  <script src="/assets/src/core/animations.js"></script>
+  <script src="/assets/src/core/portfolio-website.js" defer></script>
+</body>
+</html>

@@ -88,27 +88,6 @@
   opacity: 1;
 }
 
-.pw-tag {
-  position: absolute;
-  z-index: var(--z-raised);
-  padding: 6px 12px;
-  background: var(--bg);
-  border: 1px solid var(--border-active);
-  border-radius: var(--radius);
-  color: var(--accent);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transform: translateZ(60px);
-  pointer-events: none;
-  display: none;
-}
-
-.pw-tag--b {
-  inset-block-end: -14px;
-  inset-inline-start: 6%;
-}
-
 /* ---------- Eyebrow spacing ---------- */
 .eyebrow + .section-title,
 .eyebrow + h2 {
@@ -228,7 +207,7 @@
   max-height: clamp(420px, 72vh, 760px);
   overflow-x: hidden;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--accent) var(--bg-secondary);
   outline: none;
@@ -544,10 +523,6 @@
 }
 
 @media (min-width: 768px) {
-  .pw-tag {
-    display: block;
-  }
-
   .pw-pin {
     width: 28px;
     height: 28px;
@@ -741,10 +716,6 @@
 .secondary-btn {
   color: var(--text);
   background: rgba(255, 255, 255, 0.03);
-}
-
-.portfolio-cta {
-  padding-block: clamp(56px, 9vw, 112px);
 }
 
 /* ---------- CTA mobile ---------- */

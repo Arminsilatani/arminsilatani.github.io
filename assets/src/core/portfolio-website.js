@@ -5,9 +5,18 @@
    GSAP / Lottie / cursor / blur-up / i18n are handled by the core engine. */
 (function () {
   'use strict';
-
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var faNum = new Intl.NumberFormat('fa-IR');
+
+function getLocale() {
+  var lang = (document.documentElement.lang || 'en').toLowerCase();
+  var map = { fa: 'fa-IR', ar: 'ar-EG', tr: 'tr-TR', en: 'en-US', de: 'de-DE', it: 'it-IT' };
+  return map[lang] || 'en-US';
+}
+
+function getPercentSuffix() {
+  var lang = (document.documentElement.lang || 'en').toLowerCase();
+  return (lang === 'fa' || lang === 'ar') ? '٪' : '%';
+}
 
 function initDevice(stage) {
   var device = stage.querySelector('[data-pw-device]');
@@ -19,6 +28,11 @@ function initDevice(stage) {
   var pins = Array.prototype.slice.call(device.querySelectorAll('[data-pw-pin]'));
   var notes = Array.prototype.slice.call(stage.querySelectorAll('[data-pw-note]'));
   if (!viewport) return;
+  var nf = new Intl.NumberFormat(getLocale());
+pins.forEach(function (pin, k) {
+  var idx = Number(pin.getAttribute('data-index')) || (k + 1);
+  pin.textContent = nf.format(idx);
+});
 
   var current = -1;
   var ticking = false;
@@ -41,7 +55,7 @@ function initDevice(stage) {
     var p = max > 0 ? viewport.scrollTop / max : 0;
     p = Math.min(1, Math.max(0, p));
     if (bar) bar.style.setProperty('--p', p.toFixed(3));
-    if (pct) pct.textContent = faNum.format(Math.round(p * 100)) + '٪';
+if (pct) pct.textContent = new Intl.NumberFormat(getLocale()).format(Math.round(p * 100)) + getPercentSuffix();
 
     var scrollable = viewport.scrollHeight > viewport.clientHeight + 1;
     device.setAttribute('data-end', p > 0.97 ? 'true' : 'false');
