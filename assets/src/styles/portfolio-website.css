@@ -290,7 +290,7 @@
 /* ---------- Hero device variant (horizontal 16:9) ---------- */
 .pw-device--hero .pw-device__screen--hero {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: auto;         /* نسبت را به تصویر واگذار کنید */
   overflow: hidden;
   background: var(--bg);
 }
@@ -298,9 +298,8 @@
 .pw-device--hero .pw-device__screen--hero img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  height: auto;               /* ارتفاع طبیعی تصویر */
+  object-fit: contain;
 }
 
 .pw-device--hero .pw-device__scan {
