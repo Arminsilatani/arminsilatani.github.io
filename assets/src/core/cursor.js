@@ -579,7 +579,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function handleMouseOver(e) {
       if (scrollModeActive) return;
-
+const isLightboxClose =
+  e.target instanceof Element &&
+  e.target.matches("[data-seo-lightbox].is-open");
       const elements = [];
       if (e.target instanceof Element) elements.push(e.target);
       if (e.composedPath) {
@@ -602,7 +604,7 @@ for (const el of elements) {
 }
       let isDisabled = false, isText = false, isCard = false, isLink = false, isDrag = false;
       let anchorUp = false, anchorDown = false, isDownload = false, isTel = false, isMail = false, isSend = false;
-      let isToggleOpen = false, isToggleClosed = false, isBtt = false;
+     let isToggleOpen = false, isToggleClosed = false, isSeoCard = false, isBtt = false;
 
       for (const el of elements) {
         if (el.tagName === 'BACK-TO-TOP' || (el.matches && el.matches('back-to-top'))) {
@@ -621,7 +623,9 @@ for (const el of elements) {
           isMail = true;
         } else if (isSendElement(el)) {
           isSend = true;
-        } else if (el.matches("[aria-expanded], .process-box, .faq-question, [data-cursor='toggle'], [data-toggle]")) {
+          } else if (el.matches("[data-seo-card]")) {
+  isSeoCard = true;
+} else if (el.matches("[aria-expanded], .process-box, .faq-question, [data-cursor='toggle'], [data-toggle]")) {
           const state = getToggleState(el);
           if (state === 'open') isToggleOpen = true;
           else if (state === 'closed') isToggleClosed = true;
@@ -640,6 +644,7 @@ for (const el of elements) {
 
 let newState = "default";
 if (isEmpty) newState = "empty";
+else if (isLightboxClose) newState = "toggle-open";
 else if (isDisabled) newState = "disabled";
 else if (isText) newState = "text";
 else if (isDownload) newState = "download";
@@ -648,6 +653,7 @@ else if (isMail) newState = "mail";
 else if (isSend) newState = "send";
 else if (isToggleOpen) newState = "toggle-open";
 else if (isToggleClosed) newState = "toggle-closed";
+else if (isSeoCard) newState = "toggle-closed";
 else if (isBtt) newState = "btt";
 else if (anchorUp) newState = "scroll-up";
 else if (anchorDown) newState = "scroll-down";

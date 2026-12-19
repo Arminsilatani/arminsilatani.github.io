@@ -40,22 +40,17 @@
         img.setAttribute('data-blurup', 'true');
     }
 
-    /**
-     * Transitions the image out of the blurred state.
-     * Safe to call multiple times (idempotent).
-     */
-    function applyLoaded(img) {
-        if (img.classList.contains('blurup-loaded')) return;
+function applyLoaded(img) {
+    if (img.classList.contains('blurup-loaded')) return;
 
-        img.style.filter = 'blur(0px)';
-        img.classList.add('blurup-loaded');
+    img.style.filter = 'blur(0px)';
+    img.classList.add('blurup-loaded');
 
-        /* Drop will-change shortly after the transition ends,
-           so the browser can free the GPU layer. */
-        setTimeout(function () {
-            img.style.willChange = '';
-        }, DURATION_MS + 80);
-    }
+    setTimeout(function () {
+        img.style.removeProperty('filter');
+        img.style.willChange = '';
+    }, DURATION_MS + 80);
+}
 
     /* ---------- Load detection ---------- */
 
