@@ -7,6 +7,8 @@
    - Mobile: center active tab (except first/last)
    - Stats counter (auto targets from cards)
    - KD + Volume level coloring (auto from <bdi>)
+   - Language badge normalization + translation auto-fill
+   - Translation badge hidden when card lang === page lang
    - Lightbox for screenshots
    - Scroll reveal
    - RTL-aware keyboard navigation
@@ -35,20 +37,20 @@
 
   var FA_DIGITS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
 
-var getPageLang = function () {
-  var lang = (document.documentElement.lang || "").toLowerCase().trim();
-  if (lang) return lang.split("-")[0];
-  var m = window.location.pathname.match(/^\/(fa|en|ar|tr|de|it)(\/|$)/i);
-  return m ? m[1].toLowerCase() : "en";
-};
+  var getPageLang = function () {
+    var lang = (document.documentElement.lang || "").toLowerCase().trim();
+    if (lang) return lang.split("-")[0];
+    var m = window.location.pathname.match(/^\/(fa|en|ar|tr|de|it)(\/|$)/i);
+    return m ? m[1].toLowerCase() : "en";
+  };
 
-var toFaDigits = function (value) {
-  var str = String(value);
-  if (getPageLang() !== "fa") return str;
-  return str.replace(/\d/g, function (digit) {
-    return FA_DIGITS[Number(digit)];
-  });
-};
+  var toFaDigits = function (value) {
+    var str = String(value);
+    if (getPageLang() !== "fa") return str;
+    return str.replace(/\d/g, function (digit) {
+      return FA_DIGITS[Number(digit)];
+    });
+  };
 
   // "۳۲۰" → 320 | "۲.۴K" → 2400 | "--" → NaN
   var parseFaNumber = function (text) {
@@ -106,6 +108,69 @@ var toFaDigits = function (value) {
 
     apply(".seo-card__stat--kd", kdLevel);
     apply(".seo-card__stat--vol", volLevel);
+  };
+
+  /* ---------------------------------------------------------------
+     1b. Language badge + Translation badge
+     - Normalizes lang code to UPPERCASE inside <bdi>
+     - Fills translation <bdi> from data-trans (badge or card) if empty
+  --------------------------------------------------------------- */
+
+  var initLangBadges = function () {
+    // Language badge — uppercase code
+    document.querySelectorAll(".seo-card__stat--lang").forEach(function (el) {
+      var lang = (el.dataset.lang || "").trim().toLowerCase();
+      if (!lang) return;
+      el.dataset.lang = lang;
+
+      var bdi = el.querySelector("bdi");
+      if (bdi) bdi.textContent = lang.toUpperCase();
+    });
+
+    // Translation badge — fill from data-trans if empty
+    document.querySelectorAll(".seo-card__stat--trans").forEach(function (el) {
+      var card = el.closest("[data-seo-card]");
+      var bdi = el.querySelector("bdi");
+      if (!bdi) return;
+
+      var trans =
+        el.dataset.trans || (card && card.dataset.trans) || "";
+
+      if (trans && !bdi.textContent.trim()) {
+        bdi.textContent = trans;
+      }
+    });
+  };
+
+  /* ---------------------------------------------------------------
+     1c. Translation visibility
+     - If card lang === page lang → hide translation badge completely
+     - Otherwise → show it
+     - Uses both `hidden` attribute and inline display:none
+  --------------------------------------------------------------- */
+
+  var initTranslationVisibility = function () {
+    var pageLang = getPageLang();
+
+    document.querySelectorAll("[data-seo-card]").forEach(function (card) {
+      var langBadge = card.querySelector(".seo-card__stat--lang");
+      var transBadge = card.querySelector(".seo-card__stat--trans");
+
+      if (!langBadge || !transBadge) return;
+
+      var cardLang = (langBadge.dataset.lang || "").trim().toLowerCase();
+      if (!cardLang) return;
+
+      var isSameLang = cardLang === pageLang;
+
+      if (isSameLang) {
+        transBadge.setAttribute("hidden", "");
+        transBadge.style.display = "none";
+      } else {
+        transBadge.removeAttribute("hidden");
+        transBadge.style.display = "";
+      }
+    });
   };
 
   /* ---------------------------------------------------------------
@@ -218,92 +283,100 @@ var toFaDigits = function (value) {
     window.scrollTo({ top: y, behavior: "smooth" });
   };
 
-var initTabsDrag = function (tabsList) {
-  if (!tabsList) return;
+  /* ---------------------------------------------------------------
+     3b. Tabs drag-to-scroll (desktop)
+  --------------------------------------------------------------- */
 
-  var scroller = tabsList;
+  var initTabsDrag = function (tabsList) {
+    if (!tabsList) return;
 
-  var isDown = false;
-  var startX = 0;
-  var scrollLeft = 0;
-  var moved = false;
+    var scroller = tabsList;
 
-  scroller.addEventListener("mousedown", function (e) {
-    if (e.button !== 0) return;
-    isDown = true;
-    moved = false;
-    startX = e.pageX - scroller.offsetLeft;
-    scrollLeft = scroller.scrollLeft;
-    scroller.style.cursor = "grabbing";
-  });
+    var isDown = false;
+    var startX = 0;
+    var scrollLeft = 0;
+    var moved = false;
 
-  scroller.addEventListener("mouseleave", function () {
-    isDown = false;
-    scroller.style.cursor = "";
-  });
-
-  scroller.addEventListener("mouseup", function () {
-    isDown = false;
-    scroller.style.cursor = "";
-  });
-
-  scroller.addEventListener("mousemove", function (e) {
-    if (!isDown) return;
-    e.preventDefault();
-    var x = e.pageX - scroller.offsetLeft;
-    var walk = x - startX;
-    if (Math.abs(walk) > 3) moved = true;
-    scroller.scrollLeft = scrollLeft - walk;
-  });
-
-  scroller.addEventListener("click", function (e) {
-    if (moved) {
-      e.preventDefault();
-      e.stopPropagation();
+    scroller.addEventListener("mousedown", function (e) {
+      if (e.button !== 0) return;
+      isDown = true;
       moved = false;
-    }
-  }, true);
-};
+      startX = e.pageX - scroller.offsetLeft;
+      scrollLeft = scroller.scrollLeft;
+      scroller.style.cursor = "grabbing";
+    });
+
+    scroller.addEventListener("mouseleave", function () {
+      isDown = false;
+      scroller.style.cursor = "";
+    });
+
+    scroller.addEventListener("mouseup", function () {
+      isDown = false;
+      scroller.style.cursor = "";
+    });
+
+    scroller.addEventListener("mousemove", function (e) {
+      if (!isDown) return;
+      e.preventDefault();
+      var x = e.pageX - scroller.offsetLeft;
+      var walk = x - startX;
+      if (Math.abs(walk) > 3) moved = true;
+      scroller.scrollLeft = scrollLeft - walk;
+    });
+
+    scroller.addEventListener(
+      "click",
+      function (e) {
+        if (moved) {
+          e.preventDefault();
+          e.stopPropagation();
+          moved = false;
+        }
+      },
+      true
+    );
+  };
 
   /* ---------------------------------------------------------------
      4. Mobile: center the active tab
      - Skips first and last tabs
   --------------------------------------------------------------- */
 
-var centerActiveTab = function (tabsList, tabs) {
-  if (!tabsList) return;
+  var centerActiveTab = function (tabsList, tabs) {
+    if (!tabsList) return;
 
-  var scroller = tabsList;
-  var active = tabsList.querySelector(".seo-tab.is-active");
-  if (!active) return;
+    var scroller = tabsList;
+    var active = tabsList.querySelector(".seo-tab.is-active");
+    if (!active) return;
 
-  var index = tabs.indexOf(active);
+    var index = tabs.indexOf(active);
 
-  // تب اول → برگرد به ابتدا
-  if (index === 0) {
-    scroller.scrollTo({ left: 0, behavior: "smooth" });
-    return;
-  }
+    // تب اول → برگرد به ابتدا
+    if (index === 0) {
+      scroller.scrollTo({ left: 0, behavior: "smooth" });
+      return;
+    }
 
-  // تب آخر → برگرد به انتها
-  if (index === tabs.length - 1) {
-    scroller.scrollTo({ left: scroller.scrollWidth, behavior: "smooth" });
-    return;
-  }
+    // تب آخر → برگرد به انتها
+    if (index === tabs.length - 1) {
+      scroller.scrollTo({ left: scroller.scrollWidth, behavior: "smooth" });
+      return;
+    }
 
-  // فقط در موبایل وسط‌چین کن
-  if (!isMobile()) return;
+    // فقط در موبایل وسط‌چین کن
+    if (!isMobile()) return;
 
-  var tabRect = active.getBoundingClientRect();
-  var listRect = tabsList.getBoundingClientRect();
+    var tabRect = active.getBoundingClientRect();
+    var listRect = tabsList.getBoundingClientRect();
 
-  var target =
-    scroller.scrollLeft +
-    (tabRect.left - listRect.left) -
-    (listRect.width - tabRect.width) / 2;
+    var target =
+      scroller.scrollLeft +
+      (tabRect.left - listRect.left) -
+      (listRect.width - tabRect.width) / 2;
 
-  scroller.scrollTo({ left: target, behavior: "smooth" });
-};
+    scroller.scrollTo({ left: target, behavior: "smooth" });
+  };
 
   /* ---------------------------------------------------------------
      5. Rank filtering
@@ -316,9 +389,12 @@ var centerActiveTab = function (tabsList, tabs) {
     var root = document.querySelector("[data-seo-root]") || document;
     var tabsList = root.querySelector(".seo-tabs");
     var pageLang = getPageLang();
-var isRtlLang = pageLang === "fa" || pageLang === "ar";
-tabsList.style.direction = isRtlLang ? "rtl" : "ltr";
-initTabsDrag(tabsList);
+    var isRtlLang = pageLang === "fa" || pageLang === "ar";
+
+    if (tabsList) {
+      tabsList.style.direction = isRtlLang ? "rtl" : "ltr";
+      initTabsDrag(tabsList);
+    }
 
     var allTabs = Array.prototype.slice.call(
       root.querySelectorAll("[data-seo-tab]")
@@ -358,35 +434,35 @@ initTabsDrag(tabsList);
       var count = countByRank[rank] || 0;
 
       // Update count display
-var countEl = tab.querySelector(".seo-tab__count");
-if (countEl) {
-  var numEl = countEl.querySelector(".seo-tab__num");
-  var unitEl = countEl.querySelector(".seo-tab__unit");
+      var countEl = tab.querySelector(".seo-tab__count");
+      if (countEl) {
+        var numEl = countEl.querySelector(".seo-tab__num");
+        var unitEl = countEl.querySelector(".seo-tab__unit");
 
-  if (numEl) {
-    numEl.textContent = toFaDigits(count);
-  } else {
-    countEl.textContent = toFaDigits(count);
-  }
+        if (numEl) {
+          numEl.textContent = toFaDigits(count);
+        } else {
+          countEl.textContent = toFaDigits(count);
+        }
 
-  if (unitEl) {
-    var lang = getPageLang();
-    if (lang === "en") {
-      unitEl.textContent = count === 1 ? "result" : "results";
-    } else if (lang === "de") {
-      unitEl.textContent = count === 1 ? "Ergebnis" : "Ergebnisse";
-    } else if (lang === "it") {
-      unitEl.textContent = count === 1 ? "risultato" : "risultati";
-    } else if (lang === "tr") {
-      unitEl.textContent = count === 1 ? "sonuç" : "sonuç";
-    } else if (lang === "ar") {
-      unitEl.textContent = count === 1 ? "نتيجة" : "نتائج";
-    } else {
-      // fa
-      unitEl.textContent = count === 1 ? "نتیجه" : "نتیجه";
-    }
-  }
-}
+        if (unitEl) {
+          var lang = getPageLang();
+          if (lang === "en") {
+            unitEl.textContent = count === 1 ? "result" : "results";
+          } else if (lang === "de") {
+            unitEl.textContent = count === 1 ? "Ergebnis" : "Ergebnisse";
+          } else if (lang === "it") {
+            unitEl.textContent = count === 1 ? "risultato" : "risultati";
+          } else if (lang === "tr") {
+            unitEl.textContent = count === 1 ? "sonuç" : "sonuç";
+          } else if (lang === "ar") {
+            unitEl.textContent = count === 1 ? "نتيجة" : "نتائج";
+          } else {
+            // fa
+            unitEl.textContent = count === 1 ? "نتیجه" : "نتیجه";
+          }
+        }
+      }
 
       // Hide empty tab completely
       var li = tab.closest("li");
@@ -461,18 +537,19 @@ if (countEl) {
     };
 
     /* --- User-driven filter change (click / keyboard) --- */
-var userSelect = function (rank) {
-  applyFilter(rank);
-  smoothScrollToFirstResult(cards, getStickyTop());
-  centerActiveTab(tabsList, tabs);
+    var userSelect = function (rank) {
+      applyFilter(rank);
+      smoothScrollToFirstResult(cards, getStickyTop());
+      centerActiveTab(tabsList, tabs);
 
-  // اگر تب اول انتخاب شد، اسکرول افقی را به ابتدا برگردان
-  var scroller = tabsList;
-  var activeTab = tabsList.querySelector(".seo-tab.is-active");
-  if (activeTab && tabs.indexOf(activeTab) === 0) {
-    scroller.scrollTo({ left: 0, behavior: "smooth" });
-  }
-};
+      // اگر تب اول انتخاب شد، اسکرول افقی را به ابتدا برگردان
+      if (tabsList) {
+        var activeTab = tabsList.querySelector(".seo-tab.is-active");
+        if (activeTab && tabs.indexOf(activeTab) === 0) {
+          tabsList.scrollTo({ left: 0, behavior: "smooth" });
+        }
+      }
+    };
 
     /* --- Click + keyboard navigation --- */
     tabs.forEach(function (tab) {
@@ -514,10 +591,9 @@ var userSelect = function (rank) {
     var initial =
       (defaultTab && defaultTab.dataset.seoTab) || tabs[0].dataset.seoTab;
 
-    applyFilter(initial); // بدون اسکرول
-applyFilter(initial);
+    applyFilter(initial);
 
-tabsList.scrollLeft = 0;
+    if (tabsList) tabsList.scrollLeft = 0;
 
     /* --- Mobile: reset scroll + center initial (if needed) --- */
     if (tabsList && isMobile()) {
@@ -691,14 +767,14 @@ tabsList.scrollLeft = 0;
 
   var boot = function () {
     try {
-
-      initCardLevels();   // 1) رنگ بج‌ها
-      initCounters();     // 2) شمارنده‌ها
-      initStickyTabs();   // 3) پیل چسبان (قبل از فیلترها)
-      initFilters();      // 4) تب‌ها + اسکرول نرم + وسط‌چین موبایل
-      initLightbox();     // 5) لایت‌باکس
-      initReveal();       // 6) انیمیشن ورود
-
+      initCardLevels();              // 1) رنگ بج‌های KD + Volume
+      initLangBadges();              // 1b) نرمال‌سازی بج زبان + پر کردن ترجمه
+      initTranslationVisibility();   // 1c) مخفی‌کردن ترجمه وقتی زبان یکسانه
+      initCounters();                // 2) شمارنده‌ها
+      initStickyTabs();              // 3) پیل چسبان (قبل از فیلترها)
+      initFilters();                 // 4) تب‌ها + اسکرول نرم + وسط‌چین موبایل
+      initLightbox();                // 5) لایت‌باکس
+      initReveal();                  // 6) انیمیشن ورود
     } catch (error) {
       console.error(LOG_PREFIX, "Boot failed:", error);
     }

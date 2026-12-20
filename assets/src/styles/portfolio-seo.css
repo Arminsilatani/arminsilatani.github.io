@@ -2,8 +2,8 @@
    /assets/src/styles/portfolio-seo.css
    Portfolio · SEO results case studies
    - Overview (text + stats)
-   - Rank tabs
-   - Results grid (3:4 vertical cards, query + KD + volume)
+   - Rank tabs (sticky Dynamic Island)
+   - Results grid (3:4 vertical cards: query + KD + volume + lang + trans)
    - Lightbox
    - CTA block
    Card stat levels: high | mid | low | none
@@ -41,7 +41,7 @@
   align-content: start;
 }
 
-/* ---------- Stat rows ---------- */
+/* ---------- Stat rows (overview counters) ---------- */
 .seo-overview__stats {
   display: grid;
   grid-template-columns: 1fr;
@@ -144,7 +144,7 @@
   margin-block-end: 8px;
 }
 
-/* ---------- Rank tabs ---------- */
+/* ---------- Rank tabs (base) ---------- */
 .seo-tabs {
   position: relative;
   display: flex;
@@ -311,52 +311,119 @@
   overflow: hidden;
   text-overflow: ellipsis;
 
-  /* خط‌های قبلی را حذف کن */
   display: block;
   -webkit-line-clamp: unset;
   -webkit-box-orient: unset;
 }
-/* ---------- Card stats ---------- */
+
+/* ==========================================================================
+   Card stats — 4 badges (KD · Volume · Language · Translation)
+   --------------------------------------------------------------------------
+   - Same height for all badges (min-height + stretch)
+   - Same font-size / weight for all badges + their <bdi>
+   - KD + Volume are colored by data-level; Language + Translation are neutral
+   ========================================================================== */
+/* ==========================================================================
+   Translation badge — overlay at bottom of media
+   ========================================================================== */
+
+/* ==========================================================================
+   Translation badge — overlay at bottom of media (FIXED: no text clipping)
+   ========================================================================== */
+
+.seo-card__media .seo-card__stat--overlay {
+  position: absolute;
+  inset-inline: 8px;
+  inset-block-end: 8px;
+  z-index: 2;
+  pointer-events: auto;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  min-height: 26px;
+  box-sizing: border-box;
+
+  background: rgba(13, 13, 13, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius);
+  color: var(--text-soft, #b8b8b8);
+
+  font-size: 0.52rem;
+  font-weight: 400;
+  line-height: 1.6;
+  white-space: nowrap;
+
+  max-width: calc(100% - 16px);
+  overflow: visible;   /* ← مهم: visible تا متن برش نخوره */
+}
+
+.seo-card__media .seo-card__stat--overlay bdi {
+  display: inline-block;      /* ← مهم: inline-block */
+  max-width: 100%;
+  overflow: hidden;           /* ← hidden برای ellipsis */
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;     /* ← از bottom به middle */
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1.6;           /* ← مهم: 1.6 نه 1 */
+  padding: 2px 0;             /* ← مهم: فضای اضافه بالا/پایین */
+  height: auto;
+  min-height: 14px;
+  box-sizing: border-box;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
 .seo-card__stats {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  align-items: stretch;        /* ← همه بج‌ها هم‌ارتفاع کشیده بشن */
+  gap: 6px 8px;
   margin-block-start: 2px;
 }
 
 .seo-card__stat {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   padding: 2px 8px;
+
+  /* ارتفاع یکسان برای همه */
+  min-height: 22px;
+  box-sizing: border-box;
+
   background: var(--bg-secondary);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   color: var(--text-muted);
+
+  /* فونت پایه — همه از این ارث می‌برن */
   font-size: 0.52rem;
   font-weight: 400;
-  white-space: nowrap;
   line-height: 1.6;
+  white-space: nowrap;
+
   transition:
     color 0.25s ease,
     background 0.25s ease,
     border-color 0.25s ease;
 }
 
+/* همه‌ی bdiها دقیقاً هم‌فونت با والد */
 .seo-card__stat bdi {
+  font-size: inherit;
   font-weight: 400;
+  line-height: 1;
   direction: ltr;
   unicode-bidi: isolate;
 }
 
-/* ==========================================================================
-   Card stat levels — shared for KD + Volume
-   high  → #ff6b6b (red)
-   mid   → #ffe76d (yellow)
-   low   → #4ecdc4 (teal)
-   none  → #7a7a7a (gray)
-   ========================================================================== */
-
+/* ---------- KD + Volume level colors ---------- */
 .seo-card__stat--kd[data-level="high"],
 .seo-card__stat--vol[data-level="high"] {
   color: #ff6b6b;
@@ -383,6 +450,53 @@
   color: #7a7a7a;
   background: rgba(122, 122, 122, 0.12);
   border-color: rgba(122, 122, 122, 0.35);
+}
+
+/* ---------- Language badge (neutral, no color) ---------- */
+.seo-card__stat--lang {
+  /* همه‌چیز از .seo-card__stat ارث می‌بره */
+  font-weight: 400;
+  color: var(--text-soft, #b8b8b8);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.seo-card__stat--lang bdi {
+  /* دقیقاً هم‌فونت با بقیه bdiها */
+  font-size: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* ---------- Translation badge (neutral, no color) ---------- */
+.seo-card__stat--trans {
+  color: var(--text-soft, #b8b8b8);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.18);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.seo-card__stat--trans bdi {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+/* در کارت‌های کوچک، متن ترجمه مخفی و فقط برچسب نمایش داده شود */
+@media (max-width: 480px) {
+  .seo-card__stat--trans bdi {
+    display: none;
+  }
+
+  .seo-card__stat--trans::after {
+    content: "…";
+    margin-inline-start: 2px;
+    opacity: 0.6;
+  }
 }
 
 /* ---------- Empty state ---------- */
@@ -636,6 +750,9 @@
   }
 }
 
+/* ==========================================================================
+   Sticky Dynamic Island tabs
+   ========================================================================== */
 
 .seo-tabs-sticky-wrap {
   position: sticky;
@@ -680,8 +797,9 @@
 .seo-tabs-sticky-wrap.is-stuck .seo-tabs {
   padding: 4px;
   background: rgba(13, 13, 13, 0.85);
-  box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.75),
-              0 0 24px -6px var(--accent-glow);
+  box-shadow:
+    0 12px 40px -10px rgba(0, 0, 0, 0.75),
+    0 0 24px -6px var(--accent-glow);
 }
 
 .seo-tabs-sticky-wrap .seo-tab {
@@ -698,7 +816,6 @@
 .seo-tabs-sticky-wrap .seo-tab.is-active {
   background: rgba(78, 205, 196, 0.14);
 }
-
 
 /* ==========================================================================
    Responsive
