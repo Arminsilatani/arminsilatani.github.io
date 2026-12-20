@@ -2,6 +2,9 @@
    /assets/src/core/portfolio-seo.js
    Portfolio · SEO results interactions
    - Rank tab filtering (default: rank 0, hides empty tabs)
+   - Smooth scroll to first result on tab change
+   - Sticky Dynamic Island tabs
+   - Mobile: center active tab (except first/last)
    - Stats counter (auto targets from cards)
    - KD + Volume level coloring (auto from <bdi>)
    - Lightbox for screenshots
@@ -32,11 +35,20 @@
 
   var FA_DIGITS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
 
-  var toFaDigits = function (value) {
-    return String(value).replace(/\d/g, function (digit) {
-      return FA_DIGITS[Number(digit)];
-    });
-  };
+var getPageLang = function () {
+  var lang = (document.documentElement.lang || "").toLowerCase().trim();
+  if (lang) return lang.split("-")[0];
+  var m = window.location.pathname.match(/^\/(fa|en|ar|tr|de|it)(\/|$)/i);
+  return m ? m[1].toLowerCase() : "en";
+};
+
+var toFaDigits = function (value) {
+  var str = String(value);
+  if (getPageLang() !== "fa") return str;
+  return str.replace(/\d/g, function (digit) {
+    return FA_DIGITS[Number(digit)];
+  });
+};
 
   // "۳۲۰" → 320 | "۲.۴K" → 2400 | "--" → NaN
   var parseFaNumber = function (text) {
@@ -53,6 +65,14 @@
     if (normalized === "" || normalized === "--") return NaN;
 
     return parseInt(normalized, 10);
+  };
+
+  var isMobile = function () {
+    return window.matchMedia("(max-width: 767px)").matches;
+  };
+
+  var getStickyTop = function () {
+    return isMobile() ? 8 : 16;
   };
 
   /* ---------------------------------------------------------------
@@ -173,14 +193,132 @@
   };
 
   /* ---------------------------------------------------------------
-     3. Rank filtering
+     3. Smooth scroll helper
+     - Scrolls to first visible result card, leaving room for the pill
+  --------------------------------------------------------------- */
+
+  var smoothScrollToFirstResult = function (cards, stickyTop) {
+    if (prefersReducedMotion) return;
+
+    var firstCard = null;
+    for (var i = 0; i < cards.length; i++) {
+      if (!cards[i].hasAttribute("hidden")) {
+        firstCard = cards[i];
+        break;
+      }
+    }
+    if (!firstCard) return;
+
+    var offset = stickyTop + 150; // پیل + فاصله
+    var y =
+      firstCard.getBoundingClientRect().top + window.pageYOffset - offset;
+
+    if (y < 0) y = 0;
+
+    window.scrollTo({ top: y, behavior: "smooth" });
+  };
+
+var initTabsDrag = function (tabsList) {
+  if (!tabsList) return;
+
+  var scroller = tabsList;
+
+  var isDown = false;
+  var startX = 0;
+  var scrollLeft = 0;
+  var moved = false;
+
+  scroller.addEventListener("mousedown", function (e) {
+    if (e.button !== 0) return;
+    isDown = true;
+    moved = false;
+    startX = e.pageX - scroller.offsetLeft;
+    scrollLeft = scroller.scrollLeft;
+    scroller.style.cursor = "grabbing";
+  });
+
+  scroller.addEventListener("mouseleave", function () {
+    isDown = false;
+    scroller.style.cursor = "";
+  });
+
+  scroller.addEventListener("mouseup", function () {
+    isDown = false;
+    scroller.style.cursor = "";
+  });
+
+  scroller.addEventListener("mousemove", function (e) {
+    if (!isDown) return;
+    e.preventDefault();
+    var x = e.pageX - scroller.offsetLeft;
+    var walk = x - startX;
+    if (Math.abs(walk) > 3) moved = true;
+    scroller.scrollLeft = scrollLeft - walk;
+  });
+
+  scroller.addEventListener("click", function (e) {
+    if (moved) {
+      e.preventDefault();
+      e.stopPropagation();
+      moved = false;
+    }
+  }, true);
+};
+
+  /* ---------------------------------------------------------------
+     4. Mobile: center the active tab
+     - Skips first and last tabs
+  --------------------------------------------------------------- */
+
+var centerActiveTab = function (tabsList, tabs) {
+  if (!tabsList) return;
+
+  var scroller = tabsList;
+  var active = tabsList.querySelector(".seo-tab.is-active");
+  if (!active) return;
+
+  var index = tabs.indexOf(active);
+
+  // تب اول → برگرد به ابتدا
+  if (index === 0) {
+    scroller.scrollTo({ left: 0, behavior: "smooth" });
+    return;
+  }
+
+  // تب آخر → برگرد به انتها
+  if (index === tabs.length - 1) {
+    scroller.scrollTo({ left: scroller.scrollWidth, behavior: "smooth" });
+    return;
+  }
+
+  // فقط در موبایل وسط‌چین کن
+  if (!isMobile()) return;
+
+  var tabRect = active.getBoundingClientRect();
+  var listRect = tabsList.getBoundingClientRect();
+
+  var target =
+    scroller.scrollLeft +
+    (tabRect.left - listRect.left) -
+    (listRect.width - tabRect.width) / 2;
+
+  scroller.scrollTo({ left: target, behavior: "smooth" });
+};
+
+  /* ---------------------------------------------------------------
+     5. Rank filtering
      - Empty tabs are hidden completely (removed from tab order).
      - Default tab falls back to the first visible tab.
+     - On user tab change: smooth scroll to first result + center tab.
   --------------------------------------------------------------- */
 
   var initFilters = function () {
     var root = document.querySelector("[data-seo-root]") || document;
     var tabsList = root.querySelector(".seo-tabs");
+    var pageLang = getPageLang();
+var isRtlLang = pageLang === "fa" || pageLang === "ar";
+tabsList.style.direction = isRtlLang ? "rtl" : "ltr";
+initTabsDrag(tabsList);
 
     var allTabs = Array.prototype.slice.call(
       root.querySelectorAll("[data-seo-tab]")
@@ -220,15 +358,35 @@
       var count = countByRank[rank] || 0;
 
       // Update count display
-      var countEl = tab.querySelector(".seo-tab__count");
-      if (countEl) {
-        var numEl = countEl.querySelector(".seo-tab__num");
-        if (numEl) {
-          numEl.textContent = toFaDigits(count);
-        } else {
-          countEl.textContent = toFaDigits(count);
-        }
-      }
+var countEl = tab.querySelector(".seo-tab__count");
+if (countEl) {
+  var numEl = countEl.querySelector(".seo-tab__num");
+  var unitEl = countEl.querySelector(".seo-tab__unit");
+
+  if (numEl) {
+    numEl.textContent = toFaDigits(count);
+  } else {
+    countEl.textContent = toFaDigits(count);
+  }
+
+  if (unitEl) {
+    var lang = getPageLang();
+    if (lang === "en") {
+      unitEl.textContent = count === 1 ? "result" : "results";
+    } else if (lang === "de") {
+      unitEl.textContent = count === 1 ? "Ergebnis" : "Ergebnisse";
+    } else if (lang === "it") {
+      unitEl.textContent = count === 1 ? "risultato" : "risultati";
+    } else if (lang === "tr") {
+      unitEl.textContent = count === 1 ? "sonuç" : "sonuç";
+    } else if (lang === "ar") {
+      unitEl.textContent = count === 1 ? "نتيجة" : "نتائج";
+    } else {
+      // fa
+      unitEl.textContent = count === 1 ? "نتیجه" : "نتیجه";
+    }
+  }
+}
 
       // Hide empty tab completely
       var li = tab.closest("li");
@@ -302,11 +460,25 @@
       }
     };
 
+    /* --- User-driven filter change (click / keyboard) --- */
+var userSelect = function (rank) {
+  applyFilter(rank);
+  smoothScrollToFirstResult(cards, getStickyTop());
+  centerActiveTab(tabsList, tabs);
+
+  // اگر تب اول انتخاب شد، اسکرول افقی را به ابتدا برگردان
+  var scroller = tabsList;
+  var activeTab = tabsList.querySelector(".seo-tab.is-active");
+  if (activeTab && tabs.indexOf(activeTab) === 0) {
+    scroller.scrollTo({ left: 0, behavior: "smooth" });
+  }
+};
+
     /* --- Click + keyboard navigation --- */
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function (event) {
         event.preventDefault();
-        applyFilter(tab.dataset.seoTab);
+        userSelect(tab.dataset.seoTab);
       });
 
       tab.addEventListener("keydown", function (event) {
@@ -342,18 +514,60 @@
     var initial =
       (defaultTab && defaultTab.dataset.seoTab) || tabs[0].dataset.seoTab;
 
-    applyFilter(initial);
+    applyFilter(initial); // بدون اسکرول
+applyFilter(initial);
 
-    /* --- Mobile scroll reset --- */
-    if (tabsList && window.matchMedia("(max-width: 767px)").matches) {
+tabsList.scrollLeft = 0;
+
+    /* --- Mobile: reset scroll + center initial (if needed) --- */
+    if (tabsList && isMobile()) {
       requestAnimationFrame(function () {
         tabsList.scrollLeft = 0;
+        centerActiveTab(tabsList, tabs);
       });
     }
   };
 
   /* ---------------------------------------------------------------
-     4. Lightbox
+     6. Sticky island state
+     - Wraps ul.seo-tabs in [data-seo-tabs-wrap] if not already
+     - Adds .is-stuck when the pill is pinned to the top
+  --------------------------------------------------------------- */
+
+  var initStickyTabs = function () {
+    var tabsList = document.querySelector(".seo-tabs");
+    if (!tabsList) return;
+
+    var wrap = document.querySelector("[data-seo-tabs-wrap]");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.className = "seo-tabs-sticky-wrap";
+      wrap.setAttribute("data-seo-tabs-wrap", "");
+      tabsList.parentElement.insertBefore(wrap, tabsList);
+    }
+    if (tabsList.parentElement !== wrap) {
+      wrap.appendChild(tabsList);
+    }
+
+    var ticking = false;
+    var update = function () {
+      var rect = wrap.getBoundingClientRect();
+      wrap.classList.toggle("is-stuck", rect.top <= getStickyTop() + 1);
+      ticking = false;
+    };
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    update();
+  };
+
+  /* ---------------------------------------------------------------
+     7. Lightbox
   --------------------------------------------------------------- */
 
   var initLightbox = function () {
@@ -441,7 +655,7 @@
   };
 
   /* ---------------------------------------------------------------
-     5. Scroll reveal
+     8. Scroll reveal
   --------------------------------------------------------------- */
 
   var initReveal = function () {
@@ -477,15 +691,14 @@
 
   var boot = function () {
     try {
-      log("Booting...");
 
       initCardLevels();   // 1) رنگ بج‌ها
-      initCounters();     // 2) شمارنده‌ها (با هدف‌های خودکار)
-      initFilters();      // 3) تب‌ها (تب‌های خالی مخفی می‌شوند)
-      initLightbox();     // 4) لایت‌باکس
-      initReveal();       // 5) انیمیشن ورود
+      initCounters();     // 2) شمارنده‌ها
+      initStickyTabs();   // 3) پیل چسبان (قبل از فیلترها)
+      initFilters();      // 4) تب‌ها + اسکرول نرم + وسط‌چین موبایل
+      initLightbox();     // 5) لایت‌باکس
+      initReveal();       // 6) انیمیشن ورود
 
-      log("Boot complete");
     } catch (error) {
       console.error(LOG_PREFIX, "Boot failed:", error);
     }
