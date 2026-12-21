@@ -174,6 +174,81 @@
   };
 
   /* ---------------------------------------------------------------
+   1d. مرتب‌سازی کارت‌ها
+   - اولویت ۱: هم‌زبانی با صفحه (زبان کارت === زبان صفحه) → اول
+   - اولویت ۲: تعداد کلمه‌ی کمتر در کلمه کلیدی → اول
+   - اولویت ۳: rank کمتر (به‌عنوان tie-breaker)
+--------------------------------------------------------------- */
+
+var initCardSorting = function () {
+  var pageLang = getPageLang();
+
+  // پیدا کردن گرید
+  var grid = document.querySelector(".seo-grid");
+  if (!grid) return;
+
+  // گرفتن همه‌ی کارت‌ها
+  var cards = Array.prototype.slice.call(
+    grid.querySelectorAll("[data-seo-card]")
+  );
+  if (!cards.length) return;
+
+  // تابع شمارش کلمات (با پشتیبانی از فارسی/عربی/انگلیسی)
+  var countWords = function (text) {
+    if (!text) return 0;
+    var trimmed = String(text).trim();
+    if (!trimmed) return 0;
+    // جدا کردن بر اساس فاصله، نیم‌فاصله (ZWNJ)، و کاراکترهای جداکننده
+    return trimmed
+      .replace(/[\u200c\u200d]/g, " ")   // نیم‌فاصله → فاصله
+      .split(/\s+/)
+      .filter(function (w) {
+        return w.length > 0;
+      }).length;
+  };
+
+  // محاسبه‌ی کلید مرتب‌سازی برای هر کارت
+  var getSortKey = function (card) {
+    var langBadge = card.querySelector(".seo-card__stat--lang");
+    var cardLang = langBadge
+      ? (langBadge.dataset.lang || "").trim().toLowerCase()
+      : "";
+
+    var queryEl = card.querySelector(".seo-card__query");
+    var queryText = queryEl ? queryEl.textContent.trim() : "";
+
+    var rank = parseInt(card.dataset.rank, 10);
+    if (isNaN(rank)) rank = 999;
+
+    return {
+      sameLang: cardLang === pageLang ? 0 : 1,   // 0 = هم‌زبان (اول)
+      wordCount: countWords(queryText),           // کمتر = اول
+      rank: rank,                                 // tie-breaker
+      el: card
+    };
+  };
+
+  // مرتب‌سازی
+  var sorted = cards.map(getSortKey).sort(function (a, b) {
+    // اولویت ۱: هم‌زبانی
+    if (a.sameLang !== b.sameLang) return a.sameLang - b.sameLang;
+    // اولویت ۲: تعداد کلمه کمتر
+    if (a.wordCount !== b.wordCount) return a.wordCount - b.wordCount;
+    // اولویت ۳: rank کمتر
+    return a.rank - b.rank;
+  });
+
+  // اعمال ترتیب جدید به DOM
+  var fragment = document.createDocumentFragment();
+  sorted.forEach(function (item) {
+    fragment.appendChild(item.el);
+  });
+  grid.appendChild(fragment);
+
+  log("Cards sorted:", sorted.length);
+};
+
+  /* ---------------------------------------------------------------
      2. Stats counter (animated count-up on reveal)
      Targets are computed from actual cards, not hardcoded.
   --------------------------------------------------------------- */
@@ -765,20 +840,21 @@
      Boot
   --------------------------------------------------------------- */
 
-  var boot = function () {
-    try {
-      initCardLevels();              // 1) رنگ بج‌های KD + Volume
-      initLangBadges();              // 1b) نرمال‌سازی بج زبان + پر کردن ترجمه
-      initTranslationVisibility();   // 1c) مخفی‌کردن ترجمه وقتی زبان یکسانه
-      initCounters();                // 2) شمارنده‌ها
-      initStickyTabs();              // 3) پیل چسبان (قبل از فیلترها)
-      initFilters();                 // 4) تب‌ها + اسکرول نرم + وسط‌چین موبایل
-      initLightbox();                // 5) لایت‌باکس
-      initReveal();                  // 6) انیمیشن ورود
-    } catch (error) {
-      console.error(LOG_PREFIX, "Boot failed:", error);
-    }
-  };
+var boot = function () {
+  try {
+    initCardLevels();              // 1) رنگ بج‌های KD + Volume
+    initLangBadges();              // 1b) نرمال‌سازی بج زبان + پر کردن ترجمه
+    initTranslationVisibility();   // 1c) مخفی‌کردن ترجمه وقتی زبان یکسانه
+    initCardSorting();             // 1d) مرتب‌سازی کارت‌ها
+    initCounters();                // 2) شمارنده‌ها
+    initStickyTabs();              // 3) پیل چسبان
+    initFilters();                 // 4) تب‌ها
+    initLightbox();                // 5) لایت‌باکس
+    initReveal();                  // 6) انیمیشن ورود
+  } catch (error) {
+    console.error(LOG_PREFIX, "Boot failed:", error);
+  }
+};
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot, { once: true });
