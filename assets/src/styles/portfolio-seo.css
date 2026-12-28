@@ -237,6 +237,31 @@
   transform: translateX(0) scale(1);
 }
 
+/* ---------- Disabled tab (rank has no results) ---------- */
+.seo-tab.is-disabled {
+  color: var(--text-muted);
+  opacity: 0.35;
+  cursor: not-allowed;
+  font-weight: 400;
+}
+
+.seo-tab.is-disabled:hover {
+  color: var(--text-muted);
+}
+
+/* Don't show focus ring on a "dead" tab */
+.seo-tab.is-disabled:focus,
+.seo-tab.is-disabled:focus-visible {
+  outline: none;
+}
+
+/* Keep the count chip collapsed on disabled tabs */
+.seo-tab.is-disabled .seo-tab__count {
+  opacity: 0;
+  max-width: 0;
+  transform: translateX(5px) scale(0.92);
+}
+
 /* ---------- Results grid ---------- */
 .seo-grid {
   display: grid;

@@ -502,67 +502,74 @@ var initCardSorting = function () {
     });
 
     /* --- Fill tab counts + hide empty tabs --- */
-    var tabs = [];
+/* --- Fill tab counts + mark empty tabs as disabled (visible but off) --- */
+var tabs = [];
 
-    allTabs.forEach(function (tab) {
-      var rank = tab.dataset.seoTab;
-      var count = countByRank[rank] || 0;
+allTabs.forEach(function (tab) {
+  var rank = tab.dataset.seoTab;
+  var count = countByRank[rank] || 0;
 
-      // Update count display
-      var countEl = tab.querySelector(".seo-tab__count");
-      if (countEl) {
-        var numEl = countEl.querySelector(".seo-tab__num");
-        var unitEl = countEl.querySelector(".seo-tab__unit");
+  // Update count display (unchanged)
+  var countEl = tab.querySelector(".seo-tab__count");
+  if (countEl) {
+    var numEl = countEl.querySelector(".seo-tab__num");
+    var unitEl = countEl.querySelector(".seo-tab__unit");
 
-        if (numEl) {
-          numEl.textContent = toFaDigits(count);
-        } else {
-          countEl.textContent = toFaDigits(count);
-        }
+    if (numEl) {
+      numEl.textContent = toFaDigits(count);
+    } else {
+      countEl.textContent = toFaDigits(count);
+    }
 
-        if (unitEl) {
-          var lang = getPageLang();
-          if (lang === "en") {
-            unitEl.textContent = count === 1 ? "result" : "results";
-          } else if (lang === "de") {
-            unitEl.textContent = count === 1 ? "Ergebnis" : "Ergebnisse";
-          } else if (lang === "it") {
-            unitEl.textContent = count === 1 ? "risultato" : "risultati";
-          } else if (lang === "tr") {
-            unitEl.textContent = count === 1 ? "sonuç" : "sonuç";
-          } else if (lang === "ar") {
-            unitEl.textContent = count === 1 ? "نتيجة" : "نتائج";
-          } else {
-            // fa
-            unitEl.textContent = count === 1 ? "نتیجه" : "نتیجه";
-          }
-        }
-      }
-
-      // Hide empty tab completely
-      var li = tab.closest("li");
-      if (count === 0) {
-        if (li) {
-          li.setAttribute("hidden", "");
-          li.style.display = "none";
-        } else {
-          tab.setAttribute("hidden", "");
-          tab.style.display = "none";
-        }
-        return; // don't include in active tabs
-      }
-
-      // Ensure visible
-      if (li) {
-        li.removeAttribute("hidden");
-        li.style.display = "";
+    if (unitEl) {
+      var lang = getPageLang();
+      if (lang === "en") {
+        unitEl.textContent = count === 1 ? "result" : "results";
+      } else if (lang === "de") {
+        unitEl.textContent = count === 1 ? "Ergebnis" : "Ergebnisse";
+      } else if (lang === "it") {
+        unitEl.textContent = count === 1 ? "risultato" : "risultati";
+      } else if (lang === "tr") {
+        unitEl.textContent = count === 1 ? "sonuç" : "sonuç";
+      } else if (lang === "ar") {
+        unitEl.textContent = count === 1 ? "نتيجة" : "نتائج";
       } else {
-        tab.removeAttribute("hidden");
-        tab.style.display = "";
+        unitEl.textContent = count === 1 ? "نتیجه" : "نتیجه";
       }
+    }
+  }
 
-      tabs.push(tab);
+  // Always keep the tab visible (never hide it)
+  var li = tab.closest("li");
+  if (li) {
+    li.removeAttribute("hidden");
+    li.style.display = "";
+  }
+  tab.removeAttribute("hidden");
+  tab.style.display = "";
+
+  // Empty tab → show as disabled (dimmed, non-interactive)
+  if (count === 0) {
+    tab.classList.add("is-disabled");
+    tab.classList.remove("is-active");
+    tab.setAttribute("aria-disabled", "true");
+    tab.setAttribute("aria-selected", "false");
+    tab.setAttribute("tabindex", "-1");
+
+    // Prevent focus on click (so it visually stays "off").
+    // Note: we do NOT use the `disabled` attribute — that would
+    // swallow mousedown/touchstart and break drag-to-scroll.
+    tab.addEventListener("mousedown", function (e) {
+      e.preventDefault();
     });
+    return; // don't include in interactive tabs
+  }
+
+  // Enabled tab → clear any previous disabled state
+  tab.classList.remove("is-disabled");
+  tab.removeAttribute("aria-disabled");
+  tabs.push(tab);
+});
 
     if (!tabs.length) {
       warn("All tabs are empty — nothing to show.");
