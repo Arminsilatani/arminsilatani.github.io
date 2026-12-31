@@ -473,7 +473,7 @@ equivalents: {
         menu: {
             home: "الرئيسية",
             services: "الخدمات",
-            about: "من أنا",
+            about: "H1",
             contact: "تواصل معي",
             tariff: "الأسعار",
             portfolio: "أعمالي",

@@ -4,7 +4,7 @@
     position: absolute;
     top: var(--lang-top, 14px);
     right: var(--lang-side, 0);
-    z-index: var(--z-content);
+    z-index: var(--z-language);
     display: flex;
     flex-direction: column;
     align-items: flex-end;
@@ -18,10 +18,15 @@
 }
 
 .language {
-    color: #0D0D0D;
+    color: #F5F5F5;
     font-size: 16px;
     padding: 1px 10px;
     font-weight: 500;
+    transition: color 0.25s ease;
+}
+
+.language:hover {
+    color: #4ECDC4;
 }
 
 .language-dropdown {
@@ -33,14 +38,8 @@
     top: 100%;
     right: calc(10px - var(--fade-r));
     flex-direction: column;
-    background: linear-gradient(
-        to bottom,
-        rgba(245, 245, 245, 0.04) 0%,
-        rgba(245, 245, 245, 0) 100%
-    );
+    background: transparent;
     opacity: 0;
-    backdrop-filter: blur(0px);
-    -webkit-backdrop-filter: blur(0px);
     -webkit-mask-image:
         linear-gradient(to right, transparent 0%, black var(--fade-l), black calc(100% - var(--fade-r)), transparent 100%),
         linear-gradient(to bottom, black 0%, black calc(100% - var(--fade-b)), transparent 100%);
@@ -55,24 +54,22 @@
     box-shadow: none;
     border: none;
     border-radius: 8px;
-    z-index: var(--z-raised);
+    z-index: var(--z-dropdown);
     direction: rtl;
     min-width: 140px;
     overflow: hidden;
-    transition: opacity 0.4s ease, backdrop-filter 0.4s ease, -webkit-backdrop-filter 0.4s ease;
+    transition: opacity 0.4s ease;
 }
 
 .language-dropdown.open {
     opacity: 1;
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
 }
 
 .language-dropdown-item {
     display: block;
     padding: 12px 15px;
     margin: 0;
-    color: #54595F;
+    color: #A0A0A0;
     text-decoration: none;
     cursor: pointer;
     transition: color 0.25s ease;
@@ -82,7 +79,7 @@
 
 .language-dropdown-item:hover,
 .language-dropdown-item:active {
-    color: #0D0D0D;
+    color: #F5F5F5;
 }
 
 @keyframes fadeInDown {

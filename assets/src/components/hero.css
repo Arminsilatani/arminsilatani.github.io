@@ -11,7 +11,7 @@
     overflow: hidden;
     margin-bottom: 70px;
     box-sizing: border-box;
-    background: #F5F5F5;
+    background: #0D0D0D;
 }
 
 .hero-container {
@@ -22,72 +22,42 @@
 }
 
 
-/* :::::::::::::::::::::::::: VIDEO :::::::::::::::::::::::::: */
-
-.hero-section__video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    z-index: var(--z-hero-bg);
-    pointer-events: none;
-    animation-name: heroVideoShift, heroVideoColor;
-    animation-duration: 12s;
-    animation-timing-function: steps(1);
-    animation-iteration-count: infinite;
-}
-
-[dir="ltr"] .hero-section__video {
-    transform: scaleX(-1);
-}
-
-
-/* :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: */
-
-.hero-section::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 220px;
-    z-index: var(--z-hero-shadow);
-    pointer-events: none;
-    background: linear-gradient(
-        to top,
-        rgba(0, 0, 0, 0.75) 0%,
-        rgba(0, 0, 0, 0.50) 15%,
-        rgba(0, 0, 0, 0.25) 40%,
-        rgba(0, 0, 0, 0.08) 70%,
-        transparent 100%
-    );
-}
+/* :::::::::::::::::::::::::: HERO TITLE :::::::::::::::::::::::::: */
 
 .hero-section .hero-title {
     position: relative;
     z-index: var(--z-content);
     width: 100%;
     max-width: 100%;
-    margin: 0;
-    align-self: stretch;
-    text-align: start;
-    --title-fg: #0D0D0D;
-    --title-stroke: rgba(245, 245, 245, 0.3);
+    margin: 0 auto;
+    align-self: center;
+    text-align: center;
+    --title-fg: #F5F5F5;
+    --title-stroke: rgba(13, 13, 13, 0.3);
 }
 
 .hero-section .hero-title h1 {
     width: 100%;
-    display: block;
-    text-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-section .hero-title .split-title,
+.hero-section .hero-title .h1_sub {
+    width: auto;
+    max-width: 100%;
+    text-align: center;
+    text-align-last: center;
 }
 
 .hero-section .hero-title__main,
 .hero-section .hero-title__sub {
     width: 100%;
     display: block;
-    text-align: start;
+    text-align: center;
     margin-left: 0;
     margin-right: 0;
 }
@@ -97,7 +67,7 @@
 [dir="rtl"] .hero-section .hero-title__main,
 [dir="rtl"] .hero-section .hero-title__sub {
     direction: rtl;
-    text-align: right;
+    text-align: center;
 }
 
 [dir="ltr"] .hero-section .hero-title,
@@ -105,7 +75,7 @@
 [dir="ltr"] .hero-section .hero-title__main,
 [dir="ltr"] .hero-section .hero-title__sub {
     direction: ltr;
-    text-align: left;
+    text-align: center;
 }
 
 .hero-section .hero-title.is-light {
@@ -135,6 +105,9 @@
     text-shadow: none;
 }
 
+
+/* :::::::::::::::::::::::::: HERO VISUALS :::::::::::::::::::::::::: */
+
 .hero-left img {
     width: 100%;
     max-width: 520px;
@@ -163,86 +136,6 @@
     border-radius: 60% 40% 70% 30% / 40% 60% 40% 60%;
     opacity: 0.9;
     z-index: var(--z-hero-bg);
-    animation: blobMorph 7s ease-in-out infinite;
-}
-
-
-/* :::::::::::::::::::::::::: DECORATIONS :::::::::::::::::::::::::: */
-
-.hero-section__noise {
-    position: absolute;
-    inset: 0;
-    z-index: var(--z-hero-overlay);
-    pointer-events: none;
-    opacity: 0.35;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 200px 200px;
-    animation: tvNoise 0.4s steps(6) infinite;
-}
-
-.hero-section__scanlines {
-    position: absolute;
-    inset: 0;
-    z-index: var(--z-hero-overlay);
-    pointer-events: none;
-    overflow: hidden;
-    mix-blend-mode: multiply;
-    opacity: 0.6;
-}
-
-.hero-section__scanlines::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: calc(100% + 3px);
-    background: repeating-linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.08) 0px,
-        rgba(0, 0, 0, 0.08) 1px,
-        transparent 1px,
-        transparent 3px
-    );
-    animation: scanMove 0.6s linear infinite;
-}
-
-.hero-section__glitch {
-    position: absolute;
-    inset: 0;
-    z-index: var(--z-hero-overlay);
-    pointer-events: none;
-    mix-blend-mode: normal;
-    background: #0D0D0D;
-    opacity: 0;
-    animation: glitchBands 6s steps(1) infinite;
-}
-
-.pro-divider {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 160px;
-    z-index: var(--z-content);
-    pointer-events: none;
-    background: #0D0D0D;
-    clip-path: polygon(
-        100% 0,
-        100% 70px,
-        90% 70px,
-        calc(90% - 40px) 110px,
-        0 110px,
-        0 100%,
-        100% 100%
-    );
-    filter: drop-shadow(0 -16px 12px rgba(0, 0, 0, 0.55));
-}
-
-.pro-divider svg {
-    display: none;
 }
 
 
@@ -258,311 +151,305 @@
     pointer-events: none;
 }
 
+/* :::::::::::::::::::::::::: HERO AURORA (سایه‌های متحرک اکسنت) :::::::::::::::::::::::::: */
 
+.hero-aurora {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-hero-bg, 0);
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.hero-aurora__blob {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 30%,
+        var(--accent, #4ECDC4) 0%,
+        rgba(78, 205, 196, 0.6) 35%,
+        transparent 70%
+    );
+    filter: blur(50px);
+    opacity: 0.5;
+    will-change: transform, opacity;
+    mix-blend-mode: screen;
+}
+
+
+/* ============================================================
+   گروه ۱: گوشه بالا-چپ (۵ blob) — فضای بازتر
+   ============================================================ */
+
+/* --- blob 1: بزرگ، خیلی نزدیک گوشه، orbit --- */
+.hero-aurora__blob--1 {
+    width: 480px;
+    height: 480px;
+    top: -240px;
+    left: -200px;
+    filter: blur(70px);
+    opacity: 0.55;
+    animation: auroraOrbit1 26s ease-in-out infinite;
+}
+
+/* --- blob 2: متوسط، دورتر از گوشه (وسط‌تر) --- */
+.hero-aurora__blob--2 {
+    width: 240px;
+    height: 240px;
+    top: -100px;
+    left: 18%;
+    animation: auroraDrift2 20s ease-in-out infinite;
+}
+
+/* --- blob 3: کوچک، پایین‌تر از گوشه، نزدیک لبه چپ --- */
+.hero-aurora__blob--3 {
+    width: 150px;
+    height: 150px;
+    top: 28%;
+    left: -60px;
+    opacity: 0.45;
+    animation: auroraPulse3 12s ease-in-out infinite;
+}
+
+/* --- blob 4: ریز، بالا ولی دورتر از blob 1 --- */
+.hero-aurora__blob--4 {
+    width: 110px;
+    height: 110px;
+    top: -20px;
+    left: 34%;
+    opacity: 0.4;
+    filter: blur(35px);
+    animation: auroraBob4 15s ease-in-out infinite;
+}
+
+/* --- blob 5: متوسط، پایین‌تر و راست‌تر --- */
+.hero-aurora__blob--5 {
+    width: 200px;
+    height: 200px;
+    top: 40%;
+    left: 12%;
+    opacity: 0.35;
+    animation: auroraDiagonal5 22s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   گروه ۲: گوشه بالا-راست (۴ blob) — فضای بازتر
+   ============================================================ */
+
+/* --- blob 6: بزرگ، خیلی نزدیک گوشه، orbit معکوس --- */
+.hero-aurora__blob--6 {
+    width: 460px;
+    height: 460px;
+    top: -230px;
+    right: -200px;
+    filter: blur(70px);
+    opacity: 0.55;
+    animation: auroraOrbit6 28s ease-in-out infinite;
+}
+
+/* --- blob 7: متوسط، دورتر از گوشه --- */
+.hero-aurora__blob--7 {
+    width: 230px;
+    height: 230px;
+    top: -90px;
+    right: 16%;
+    animation: auroraDrift7 19s ease-in-out infinite;
+}
+
+/* --- blob 8: کوچک، پایین‌تر، لبه راست --- */
+.hero-aurora__blob--8 {
+    width: 140px;
+    height: 140px;
+    top: 30%;
+    right: -55px;
+    opacity: 0.45;
+    animation: auroraPulse8 13s ease-in-out infinite;
+}
+
+/* --- blob 9: ریز، بالا ولی دورتر از blob 6 --- */
+.hero-aurora__blob--9 {
+    width: 120px;
+    height: 120px;
+    top: -25px;
+    right: 34%;
+    opacity: 0.4;
+    filter: blur(35px);
+    animation: auroraBob9 16s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   گروه ۳: پخش‌شده در هیرو (۳ blob — ۲۵٪)
+   ============================================================ */
+
+/* --- blob 10: وسط-چپ، حرکت آزاد --- */
+.hero-aurora__blob--10 {
+    width: 180px;
+    height: 180px;
+    top: 48%;
+    left: 28%;
+    opacity: 0.3;
+    filter: blur(60px);
+    animation: auroraRoam10 24s ease-in-out infinite;
+}
+
+/* --- blob 11: وسط-راست، حرکت آزاد --- */
+.hero-aurora__blob--11 {
+    width: 170px;
+    height: 170px;
+    top: 58%;
+    right: 22%;
+    opacity: 0.3;
+    filter: blur(60px);
+    animation: auroraRoam11 26s ease-in-out infinite;
+}
+
+/* --- blob 12: پایین-وسط، خیلی آروم --- */
+.hero-aurora__blob--12 {
+    width: 140px;
+    height: 140px;
+    bottom: 6%;
+    left: 52%;
+    opacity: 0.25;
+    filter: blur(55px);
+    animation: auroraRoam12 30s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   KEYFRAMES — هر blob رفتار متفاوت
+   ============================================================ */
+
+/* orbit: مسیر دایره‌ای (چرخش دور نقطه) */
+@keyframes auroraOrbit1 {
+    0%   { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.55; }
+    25%  { transform: translate(80px, 60px) scale(1.15) rotate(90deg); opacity: 0.7; }
+    50%  { transform: translate(20px, 110px) scale(0.95) rotate(180deg); opacity: 0.5; }
+    75%  { transform: translate(-50px, 40px) scale(1.1) rotate(270deg); opacity: 0.65; }
+    100% { transform: translate(0, 0) scale(1) rotate(360deg); opacity: 0.55; }
+}
+
+@keyframes auroraOrbit6 {
+    0%   { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.55; }
+    25%  { transform: translate(-85px, 55px) scale(1.15) rotate(-90deg); opacity: 0.7; }
+    50%  { transform: translate(-25px, 115px) scale(0.95) rotate(-180deg); opacity: 0.5; }
+    75%  { transform: translate(45px, 45px) scale(1.1) rotate(-270deg); opacity: 0.65; }
+    100% { transform: translate(0, 0) scale(1) rotate(-360deg); opacity: 0.55; }
+}
+
+/* drift: دور شدن و نزدیک شدن افقی */
+@keyframes auroraDrift2 {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+    35%      { transform: translate(90px, 50px) scale(1.25); opacity: 0.7; }
+    70%      { transform: translate(-40px, 80px) scale(0.85); opacity: 0.4; }
+}
+
+@keyframes auroraDrift7 {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+    40%      { transform: translate(-100px, 60px) scale(1.3); opacity: 0.7; }
+    75%      { transform: translate(50px, 40px) scale(0.9); opacity: 0.45; }
+}
+
+/* pulse: فقط بزرگ/کوچک می‌شه */
+@keyframes auroraPulse3 {
+    0%, 100% { transform: scale(1); opacity: 0.45; }
+    50%      { transform: scale(1.4); opacity: 0.7; }
+}
+
+@keyframes auroraPulse8 {
+    0%, 100% { transform: scale(1); opacity: 0.45; }
+    50%      { transform: scale(1.35); opacity: 0.65; }
+}
+
+/* bob: بالا-پایین */
+@keyframes auroraBob4 {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.4; }
+    50%      { transform: translateY(70px) scale(1.2); opacity: 0.6; }
+}
+
+@keyframes auroraBob9 {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.4; }
+    50%      { transform: translateY(65px) scale(1.15); opacity: 0.55; }
+}
+
+/* diagonal: حرکت مورب */
+@keyframes auroraDiagonal5 {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+    33%      { transform: translate(70px, 90px) scale(1.2); opacity: 0.55; }
+    66%      { transform: translate(-50px, 50px) scale(0.9); opacity: 0.4; }
+}
+
+/* roam: پرسه‌زنی آزاد در کل فضا */
+@keyframes auroraRoam10 {
+    0%   { transform: translate(0, 0) scale(1); opacity: 0.3; }
+    20%  { transform: translate(120px, -60px) scale(1.3); opacity: 0.5; }
+    45%  { transform: translate(-80px, 80px) scale(0.9); opacity: 0.35; }
+    70%  { transform: translate(60px, 120px) scale(1.15); opacity: 0.45; }
+    100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+}
+
+@keyframes auroraRoam11 {
+    0%   { transform: translate(0, 0) scale(1); opacity: 0.3; }
+    25%  { transform: translate(-110px, -70px) scale(1.25); opacity: 0.5; }
+    50%  { transform: translate(90px, 60px) scale(0.85); opacity: 0.35; }
+    75%  { transform: translate(-50px, 100px) scale(1.15); opacity: 0.45; }
+    100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+}
+
+@keyframes auroraRoam12 {
+    0%   { transform: translate(0, 0) scale(1); opacity: 0.25; }
+    33%  { transform: translate(-80px, -50px) scale(1.2); opacity: 0.4; }
+    66%  { transform: translate(70px, -30px) scale(0.9); opacity: 0.3; }
+    100% { transform: translate(0, 0) scale(1); opacity: 0.25; }
+}
+
+
+/* ============================================================
+   ریسپانسیو — موبایل: ۶ blob (۴ گوشه + ۲ پخش)
+   ============================================================ */
+
+@media (max-width: 767px) {
+    .hero-aurora__blob--1 { width: 300px; height: 300px; top: -160px; left: -110px; }
+    .hero-aurora__blob--2 { width: 160px; height: 160px; top: -70px; left: 14%; }
+    .hero-aurora__blob--6 { width: 290px; height: 290px; top: -160px; right: -110px; }
+    .hero-aurora__blob--7 { width: 150px; height: 150px; top: -65px; right: 12%; }
+
+    /* دو blob پخش‌شده در موبایل */
+    .hero-aurora__blob--10 { width: 120px; height: 120px; top: 42%; left: 22%; }
+    .hero-aurora__blob--11 { width: 110px; height: 110px; top: 62%; right: 18%; }
+
+    .hero-aurora__blob--3,
+    .hero-aurora__blob--4,
+    .hero-aurora__blob--5,
+    .hero-aurora__blob--8,
+    .hero-aurora__blob--9,
+    .hero-aurora__blob--12 {
+        display: none;
+    }
+
+    .hero-aurora__blob { filter: blur(40px); }
+}
+
+
+/* ============================================================
+   احترام به prefers-reduced-motion
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-aurora__blob {
+        animation: none;
+    }
+}
 /* :::::::::::::::::::::::::: REDUCED MOTION :::::::::::::::::::::::::: */
 
 @media (prefers-reduced-motion: reduce) {
-    .hero-section__noise,
-    .hero-section__glitch {
-        animation: none;
-    }
-
-    .hero-section__glitch {
-        opacity: 0;
-    }
-
     .hero-section .hero-title h1,
     .hero-section .hero-title h1 * {
         animation: none;
         text-shadow: none;
         transform: none;
         clip-path: none;
-    }
-
-    .hero-section__video {
-        animation: none;
-    }
-}
-
-
-/* :::::::::::::::::::::::::: ANIMATIONS :::::::::::::::::::::::::: */
-
-.hero-section .hero-title h1,
-.hero-section .hero-title h1 * {
-    animation-name: heroGlitchColor;
-    animation-duration: 12s;
-    animation-timing-function: steps(1);
-    animation-iteration-count: infinite;
-}
-
-.hero-section .hero-title h1 .split-title,
-.hero-section .hero-title h1 .h1_sub {
-    animation-name: heroGlitchShift, heroGlitchColor;
-}
-
-@keyframes heroGlitchColor {
-    0%, 41.9%, 43.5%, 77.9%, 79.7%, 100% {
-        text-shadow: none;
-    }
-
-    42.0% {
-        text-shadow: -2.0px 0 rgba(255, 107, 107, 0.55), 2.0px 0 rgba(78, 205, 196, 0.55);
-    }
-
-    42.3% {
-        text-shadow: 2.0px 0 rgba(255, 107, 107, 0.55), -2.0px 0 rgba(78, 205, 196, 0.55);
-    }
-
-    42.6% {
-        text-shadow: -1.0px 0 rgba(255, 107, 107, 0.45), 1.0px 0 rgba(78, 205, 196, 0.45);
-    }
-
-    42.9% {
-        text-shadow: 1.5px 0 rgba(255, 107, 107, 0.40), -1.5px 0 rgba(78, 205, 196, 0.40);
-    }
-
-    78.0% {
-        text-shadow: -3.0px 0 rgba(255, 107, 107, 0.65), 3.0px 0 rgba(78, 205, 196, 0.65);
-    }
-
-    78.4% {
-        text-shadow: 2.5px 0 rgba(255, 107, 107, 0.60), -2.5px 0 rgba(78, 205, 196, 0.60);
-    }
-
-    78.8% {
-        text-shadow: -2.0px 0 rgba(255, 107, 107, 0.55), 2.0px 0 rgba(78, 205, 196, 0.55);
-    }
-
-    79.2% {
-        text-shadow: 1.0px 0 rgba(255, 107, 107, 0.45), -1.0px 0 rgba(78, 205, 196, 0.45);
-    }
-}
-
-@keyframes heroGlitchShift {
-    0%, 41.9%, 43.5%, 77.9%, 79.7%, 100% {
-        transform: none;
-        clip-path: none;
-    }
-
-    42.0% {
-        transform: translate(-2px, 0) skewX(-1deg);
-        clip-path: none;
-    }
-
-    42.3% {
-        transform: translate(3px, 0) skewX(1deg);
-        clip-path: inset(35% 0 25% 0);
-    }
-
-    42.6% {
-        transform: translate(-2px, 0) skewX(-0.5deg);
-        clip-path: none;
-    }
-
-    42.9% {
-        transform: translate(1px, 0) skewX(0.5deg);
-        clip-path: inset(60% 0 0 0);
-    }
-
-    78.0% {
-        transform: translate(-3px, 0) skewX(-1.5deg);
-        clip-path: none;
-    }
-
-    78.4% {
-        transform: translate(4px, 0) skewX(1.5deg);
-        clip-path: inset(20% 0 45% 0);
-    }
-
-    78.8% {
-        transform: translate(-2px, 0) skewX(-1deg);
-        clip-path: none;
-    }
-
-    79.2% {
-        transform: translate(2px, 0) skewX(1deg);
-        clip-path: inset(55% 0 20% 0);
-    }
-
-    79.6% {
-        transform: translate(-1px, 0) skewX(-0.5deg);
-        clip-path: none;
-    }
-}
-
-@keyframes heroVideoShift {
-    0%, 41.9%, 43.5%, 77.9%, 79.7%, 100% {
-        translate: 0 0;
-        clip-path: none;
-    }
-
-    42.0% {
-        translate: -6px 0;
-        clip-path: none;
-    }
-
-    42.3% {
-        translate: 8px 0;
-        clip-path: inset(30% 0 50% 0);
-    }
-
-    42.6% {
-        translate: -5px 0;
-        clip-path: none;
-    }
-
-    42.9% {
-        translate: 3px 0;
-        clip-path: inset(65% 0 5% 0);
-    }
-
-    78.0% {
-        translate: -9px 0;
-        clip-path: none;
-    }
-
-    78.4% {
-        translate: 12px 0;
-        clip-path: inset(15% 0 55% 0);
-    }
-
-    78.8% {
-        translate: -6px 0;
-        clip-path: none;
-    }
-
-    79.2% {
-        translate: 5px 0;
-        clip-path: inset(50% 0 25% 0);
-    }
-
-    79.6% {
-        translate: -2px 0;
-        clip-path: none;
-    }
-}
-
-@keyframes heroVideoColor {
-    0%, 41.9%, 43.5%, 77.9%, 79.7%, 100% {
-        filter: none;
-    }
-
-    42.0% {
-        filter: brightness(1.15) contrast(1.20) saturate(1.4) hue-rotate(-8deg);
-    }
-
-    42.3% {
-        filter: brightness(0.90) contrast(1.35) saturate(1.6) hue-rotate(10deg);
-    }
-
-    42.6% {
-        filter: brightness(1.05) contrast(1.15) saturate(1.2) hue-rotate(-4deg);
-    }
-
-    42.9% {
-        filter: none;
-    }
-
-    78.0% {
-        filter: brightness(0.85) contrast(1.40) saturate(1.8) hue-rotate(14deg);
-    }
-
-    78.4% {
-        filter: brightness(1.20) contrast(1.30) saturate(1.5) hue-rotate(-12deg);
-    }
-
-    78.8% {
-        filter: brightness(0.95) contrast(1.20) saturate(1.3) hue-rotate(6deg);
-    }
-
-    79.2% {
-        filter: none;
-    }
-}
-
-@keyframes tvNoise {
-    0% {
-        background-position: 0 0;
-    }
-
-    20% {
-        background-position: -30px 15px;
-    }
-
-    40% {
-        background-position: 20px -25px;
-    }
-
-    60% {
-        background-position: -25px -20px;
-    }
-
-    80% {
-        background-position: 30px 25px;
-    }
-
-    100% {
-        background-position: -15px 10px;
-    }
-}
-
-@keyframes scanMove {
-    from {
-        transform: translateY(0);
-    }
-
-    to {
-        transform: translateY(3px);
-    }
-}
-
-@keyframes glitchBands {
-    0%, 87%, 100% {
-        opacity: 0;
-        clip-path: inset(0 0 100% 0);
-        transform: translate(0, 0);
-    }
-
-    88% {
-        opacity: 0.85;
-        clip-path: inset(12% 0 70% 0);
-        transform: translate(-8px, 0);
-    }
-
-    88.5% {
-        opacity: 0.85;
-        clip-path: inset(12% 0 70% 0);
-        transform: translate(10px, 0);
-    }
-
-    90% {
-        opacity: 0.7;
-        clip-path: inset(42% 0 45% 0);
-        transform: translate(-5px, 0);
-    }
-
-    90.5% {
-        opacity: 0;
-    }
-
-    93% {
-        opacity: 0.8;
-        clip-path: inset(72% 0 15% 0);
-        transform: translate(6px, 0);
-    }
-
-    93.5% {
-        opacity: 0;
-    }
-
-    96% {
-        opacity: 0.55;
-        clip-path: inset(28% 0 62% 0);
-        transform: translate(-3px, 0);
-    }
-
-    96.3% {
-        opacity: 0;
     }
 }
 
@@ -604,19 +491,6 @@
         .blob {
             width: 210px;
             height: 210px;
-        }
-
-        .hero-section__video {
-            object-position: 28% center;
-        }
-
-        .hero-section__noise {
-            opacity: 0.25;
-            animation-duration: 0.6s;
-        }
-
-        .hero-section__scanlines {
-            opacity: 0.4;
         }
 
         body.portfolio-page .hero-section {
@@ -691,10 +565,6 @@
     .hero-section .hero-title h1 .split-title,
     .hero-section .hero-title h1 .h1_sub {
         text-align: center;
-    }
-
-    .hero-section__video {
-        object-position: 25% center;
     }
 
     [dir="rtl"] .hero-section .hero-title h1 .h1_sub,

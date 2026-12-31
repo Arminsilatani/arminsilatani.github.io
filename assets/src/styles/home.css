@@ -258,14 +258,6 @@
 
 /* :::::::::::::::::::::::::: HERO :::::::::::::::::::::::::: */
 
-.hero-section {
-    background: #F5F5F5;
-}
-
-.hero-section::before {
-    display: none;
-}
-
 @media (orientation: portrait) {
 
     .about-image {
