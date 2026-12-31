@@ -343,7 +343,45 @@ function renderArticle(article) {
     categoryHtml
   });
 
-  mount.replaceWith(bar);
+  mount.innerHTML = '';
+  mount.appendChild(bar);
+
+  /* ---------- تنظیم min-width کپسول زمان مطالعه ---------- */
+  const reading = bar.querySelector('.telemetry-item--reading');
+  if (reading) {
+    const alt = reading.querySelector('.reading-alt');
+    const normal = reading.querySelector('.reading-normal');
+
+    if (alt && normal) {
+      // عرض فعلی normal (متن اصلی)
+      const normalWidth = normal.scrollWidth;
+
+      // عرض متن‌های آلترناتیو (همه EQUIVALENTS)
+      let maxAltWidth = 0;
+      const originalAltText = alt.textContent;
+
+      EQUIVALENTS.forEach((item) => {
+        const x = readingMinutes ? calcX(readingMinutes, item) : 1;
+        const xFormatted = formatNumber(x);
+        const key = x === 1 ? `equivalents.${item.key}_one` : `equivalents.${item.key}`;
+        let template = t(key, { x: xFormatted });
+        if (!template || template === key) {
+          template = t(`equivalents.${item.key}`, { x: xFormatted });
+        }
+
+        alt.textContent = template;
+        const w = alt.scrollWidth;
+        if (w > maxAltWidth) maxAltWidth = w;
+      });
+
+      // برگردوندن متن اصلی
+      alt.textContent = originalAltText;
+
+      // max عرض = بزرگ‌ترین بین normal و همه alt ها
+      const maxWidth = Math.max(normalWidth, maxAltWidth);
+      reading.style.minWidth = maxWidth + 'px';
+    }
+  }
 }
 
 /* ---------- اجرا ---------- */
@@ -360,274 +398,3 @@ if (document.readyState === 'loading') {
 }
 
 export { renderArticle, init };
-
-/* ============================================================
-   استایل‌ها
-   ============================================================ */
-(function injectDateSwitcherStyle() {
-  if (document.getElementById('date-switcher-style')) return;
-  const style = document.createElement('style');
-  style.id = 'date-switcher-style';
-style.textContent = `
-/* ============================================================
-   نوار متا
-   ============================================================ */
-
-/* ---------- سوییچ تاریخ ---------- */
-.date-switcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-direction: row-reverse;
-}
-.date-switcher__stack {
-  position: relative;
-  overflow: hidden;
-  height: 2.8em;
-  min-width: 180px;
-  white-space: nowrap;
-}
-.date-switcher__slide {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  transition: transform .35s ease, opacity .35s ease;
-}
-.date-switcher__slide:first-child { transform: translateY(0); opacity: 1; }
-.date-switcher__slide:last-child  { transform: translateY(100%); opacity: 0; }
-.date-switcher__slide .date-switcher__label-inner {
-  line-height: 1.3em;
-  margin-bottom: 0.35em;
-}
-.date-switcher__slide time { line-height: 1.4em; }
-
-.date-switcher.is-flipped .date-switcher__slide:first-child { transform: translateY(-100%); opacity: 0; }
-.date-switcher.is-flipped .date-switcher__slide:last-child  { transform: translateY(0);     opacity: 1; }
-
-.date-switcher__stack.is-clickable { cursor: pointer !important; }
-
-/* ---------- نقطه‌ها ---------- */
-.date-switcher__dots {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 3px;
-  background: none;
-  border: 0;
-  padding: 2px;
-  cursor: pointer;
-}
-.date-switcher__dots span {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: .5;
-  transition: opacity .2s ease, transform .2s ease;
-}
-.date-switcher__dots span.is-active {
-  opacity: 1;
-  background: var(--accent, currentColor);
-  box-shadow: 0 0 6px var(--accent, currentColor);
-  transform: scale(1.2);
-}
-
-/* ---------- جداکننده دسته‌بندی ---------- */
-.category-divider {
-  display: inline-block;
-  width: 1px;
-  height: 0.9em;
-  background: currentColor;
-  opacity: .1;
-  margin: 0 8px;
-  vertical-align: middle;
-}
-
-/* ---------- گرید ---------- */
-.meta-telemetry-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.5fr);
-  gap: 24px;
-  align-items: start;
-}
-
-/* ============================================================
-   معادل‌های زمان مطالعه
-   ============================================================ */
-.telemetry-item--reading {
-  position: relative;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.reading-normal {
-  display: flex;
-  flex-direction: column;
-  transition: opacity .35s ease, transform .35s ease;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reading-value {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-align: start;
-  transition: opacity .35s ease, transform .35s ease;
-  margin-top: 5px;
-}
-
-.reading-alt {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: 100%;
-  text-align: start;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  opacity: 0;
-  transform: translateY(100%);
-  transition: opacity .35s ease, transform .35s ease;
-  pointer-events: none;
-  margin-top: 5px;
-}
-
-/* ===== دسکتاپ: فقط مقدار اسلاید می‌شود، عنوان ثابت می‌ماند ===== */
-.telemetry-item--reading.is-showing-alt .reading-value {
-  opacity: 0;
-  transform: translateY(-100%);
-}
-.telemetry-item--reading.is-showing-alt .reading-alt {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ============================================================
-   موبایل
-   ============================================================ */
-@media (max-width: 768px) {
-  .date-switcher {
-    display: flex;
-    width: 100%;
-    flex-direction: row;
-    justify-content: space-between;
-    gap: 8px;
-    align-items: center;
-  }
-  .date-switcher__stack {
-    height: 22px;
-    min-width: 0;
-    flex: 1;
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-  }
-  .date-switcher__slide {
-    position: absolute;
-    inset: 0;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    transform: none;
-    opacity: 0;
-  }
-  .date-switcher__slide:first-child { opacity: 1; }
-
-  .date-switcher.is-flipped .date-switcher__slide:first-child {
-    opacity: 0;
-    transform: none;
-  }
-  .date-switcher.is-flipped .date-switcher__slide:last-child {
-    opacity: 1;
-    transform: none;
-  }
-  .date-switcher .date-switcher__dots { display: none; }
-
-  .date-switcher__slide .date-switcher__label-inner,
-  .date-switcher__slide time { line-height: 1; }
-
-  .meta-telemetry-grid {
-    border-top: 0;
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .telemetry-item {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  /* ----- بخش زمان مطالعه روی موبایل ----- */
-  .telemetry-item--reading {
-    display: block;
-    position: relative;
-    min-height: 22px;      /* ارتفاع ثابت ردیف تا کادر جمع نشود */
-  }
-
-  .reading-normal {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;   /* تراز عمودی */
-    width: 100%;
-    min-height: 22px;      /* هم‌ارتفاع با والد */
-    line-height: 1.2;      /* یکسان‌سازی ارتفاع خط کل ردیف */
-  }
-
-  .reading-normal .eyebrow {
-    flex-shrink: 0;
-    line-height: 1.2;
-    margin: 0;
-  }
-
-  .reading-value {
-    text-align: end;
-    margin-inline-start: auto;
-    margin-top: 0;         /* ← حذف فاصله بالایی که تراز را بهم می‌ریخت */
-    width: auto;
-    max-width: 60%;
-    line-height: 1.2;      /* هم‌تراز با eyebrow */
-  }
-
-  /* روی موبایل کل ردیف اسلاید می‌شود */
-  .telemetry-item--reading.is-showing-alt .reading-normal {
-    opacity: 0;
-    transform: translateY(-100%);
-  }
-
-  /* متن معادل: دقیقاً روی همون ردیف، هم‌ارتفاع با reading-normal */
-  .reading-alt {
-    inset: 0;
-    top: 0;
-    bottom: 0;
-    height: 45px;          /* ← هم‌ارتفاع با min-height والد */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    margin-top: 0;
-    line-height: 1.2;
-    transform: translateY(100%);
-  }
-
-  .telemetry-item--reading.is-showing-alt .reading-alt {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-`;
-  document.head.appendChild(style);
-})();

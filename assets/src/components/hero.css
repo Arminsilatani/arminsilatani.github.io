@@ -17,8 +17,12 @@
 .hero-container {
     direction: ltr;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    position: relative;
+    z-index: 2;
+    width: 100%;
 }
 
 
@@ -151,7 +155,8 @@
     pointer-events: none;
 }
 
-/* :::::::::::::::::::::::::: HERO AURORA (سایه‌های متحرک اکسنت) :::::::::::::::::::::::::: */
+
+/* :::::::::::::::::::::::::: HERO AURORA :::::::::::::::::::::::::: */
 
 .hero-aurora {
     position: absolute;
@@ -178,10 +183,9 @@
 
 
 /* ============================================================
-   گروه ۱: گوشه بالا-چپ (۵ blob) — فضای بازتر
+   گروه ۱: گوشه بالا-چپ (۵ blob)
    ============================================================ */
 
-/* --- blob 1: بزرگ، خیلی نزدیک گوشه، orbit --- */
 .hero-aurora__blob--1 {
     width: 480px;
     height: 480px;
@@ -192,7 +196,6 @@
     animation: auroraOrbit1 26s ease-in-out infinite;
 }
 
-/* --- blob 2: متوسط، دورتر از گوشه (وسط‌تر) --- */
 .hero-aurora__blob--2 {
     width: 240px;
     height: 240px;
@@ -201,7 +204,6 @@
     animation: auroraDrift2 20s ease-in-out infinite;
 }
 
-/* --- blob 3: کوچک، پایین‌تر از گوشه، نزدیک لبه چپ --- */
 .hero-aurora__blob--3 {
     width: 150px;
     height: 150px;
@@ -211,7 +213,6 @@
     animation: auroraPulse3 12s ease-in-out infinite;
 }
 
-/* --- blob 4: ریز، بالا ولی دورتر از blob 1 --- */
 .hero-aurora__blob--4 {
     width: 110px;
     height: 110px;
@@ -222,7 +223,6 @@
     animation: auroraBob4 15s ease-in-out infinite;
 }
 
-/* --- blob 5: متوسط، پایین‌تر و راست‌تر --- */
 .hero-aurora__blob--5 {
     width: 200px;
     height: 200px;
@@ -234,10 +234,9 @@
 
 
 /* ============================================================
-   گروه ۲: گوشه بالا-راست (۴ blob) — فضای بازتر
+   گروه ۲: گوشه بالا-راست (۴ blob)
    ============================================================ */
 
-/* --- blob 6: بزرگ، خیلی نزدیک گوشه، orbit معکوس --- */
 .hero-aurora__blob--6 {
     width: 460px;
     height: 460px;
@@ -248,7 +247,6 @@
     animation: auroraOrbit6 28s ease-in-out infinite;
 }
 
-/* --- blob 7: متوسط، دورتر از گوشه --- */
 .hero-aurora__blob--7 {
     width: 230px;
     height: 230px;
@@ -257,7 +255,6 @@
     animation: auroraDrift7 19s ease-in-out infinite;
 }
 
-/* --- blob 8: کوچک، پایین‌تر، لبه راست --- */
 .hero-aurora__blob--8 {
     width: 140px;
     height: 140px;
@@ -267,7 +264,6 @@
     animation: auroraPulse8 13s ease-in-out infinite;
 }
 
-/* --- blob 9: ریز، بالا ولی دورتر از blob 6 --- */
 .hero-aurora__blob--9 {
     width: 120px;
     height: 120px;
@@ -280,10 +276,9 @@
 
 
 /* ============================================================
-   گروه ۳: پخش‌شده در هیرو (۳ blob — ۲۵٪)
+   گروه ۳: پخش‌شده در هیرو (۳ blob)
    ============================================================ */
 
-/* --- blob 10: وسط-چپ، حرکت آزاد --- */
 .hero-aurora__blob--10 {
     width: 180px;
     height: 180px;
@@ -294,7 +289,6 @@
     animation: auroraRoam10 24s ease-in-out infinite;
 }
 
-/* --- blob 11: وسط-راست، حرکت آزاد --- */
 .hero-aurora__blob--11 {
     width: 170px;
     height: 170px;
@@ -305,7 +299,6 @@
     animation: auroraRoam11 26s ease-in-out infinite;
 }
 
-/* --- blob 12: پایین-وسط، خیلی آروم --- */
 .hero-aurora__blob--12 {
     width: 140px;
     height: 140px;
@@ -318,10 +311,9 @@
 
 
 /* ============================================================
-   KEYFRAMES — هر blob رفتار متفاوت
+   KEYFRAMES
    ============================================================ */
 
-/* orbit: مسیر دایره‌ای (چرخش دور نقطه) */
 @keyframes auroraOrbit1 {
     0%   { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.55; }
     25%  { transform: translate(80px, 60px) scale(1.15) rotate(90deg); opacity: 0.7; }
@@ -338,7 +330,6 @@
     100% { transform: translate(0, 0) scale(1) rotate(-360deg); opacity: 0.55; }
 }
 
-/* drift: دور شدن و نزدیک شدن افقی */
 @keyframes auroraDrift2 {
     0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
     35%      { transform: translate(90px, 50px) scale(1.25); opacity: 0.7; }
@@ -351,7 +342,6 @@
     75%      { transform: translate(50px, 40px) scale(0.9); opacity: 0.45; }
 }
 
-/* pulse: فقط بزرگ/کوچک می‌شه */
 @keyframes auroraPulse3 {
     0%, 100% { transform: scale(1); opacity: 0.45; }
     50%      { transform: scale(1.4); opacity: 0.7; }
@@ -362,7 +352,6 @@
     50%      { transform: scale(1.35); opacity: 0.65; }
 }
 
-/* bob: بالا-پایین */
 @keyframes auroraBob4 {
     0%, 100% { transform: translateY(0) scale(1); opacity: 0.4; }
     50%      { transform: translateY(70px) scale(1.2); opacity: 0.6; }
@@ -373,14 +362,12 @@
     50%      { transform: translateY(65px) scale(1.15); opacity: 0.55; }
 }
 
-/* diagonal: حرکت مورب */
 @keyframes auroraDiagonal5 {
     0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
     33%      { transform: translate(70px, 90px) scale(1.2); opacity: 0.55; }
     66%      { transform: translate(-50px, 50px) scale(0.9); opacity: 0.4; }
 }
 
-/* roam: پرسه‌زنی آزاد در کل فضا */
 @keyframes auroraRoam10 {
     0%   { transform: translate(0, 0) scale(1); opacity: 0.3; }
     20%  { transform: translate(120px, -60px) scale(1.3); opacity: 0.5; }
@@ -406,7 +393,380 @@
 
 
 /* ============================================================
-   ریسپانسیو — موبایل: ۶ blob (۴ گوشه + ۲ پخش)
+   HERO META — بج‌های متا
+   ============================================================ */
+
+.hero-meta {
+    position: relative;
+    z-index: var(--z-content);
+    width: 100%;
+    max-width: 720px;
+    margin: 50px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 10px;
+    direction: rtl;
+}
+
+/* همه چیز داخل hero-meta با یک اندازه */
+.hero-meta,
+.hero-meta * {
+    font-size: 10px !important;
+}
+
+/* کانتینر اصلی رو نامرئی کن تا بچه‌هاش مستقیم بیان */
+.hero-meta .article-meta-bar {
+    display: contents;
+}
+
+.hero-meta .meta-telemetry-grid {
+    display: contents;
+}
+
+
+/* ---------- بج نویسنده ---------- */
+
+.hero-meta .meta-author-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 2px 12px 20px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    line-height: 1;
+    height: 32px;
+    box-sizing: border-box;
+}
+
+.hero-meta .author-avatar-wrap {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+}
+
+.hero-meta .author-avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--border-active);
+}
+
+.hero-meta .author-details {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1;
+}
+
+.hero-meta .author-details .eyebrow {
+    display: none;
+}
+
+.hero-meta .author-name {
+    font-weight: 500;
+    color: var(--text);
+}
+
+
+/* ---------- بج‌های متا ---------- */
+
+.hero-meta .telemetry-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    line-height: 1;
+    height: 32px;
+    box-sizing: border-box;
+}
+
+.hero-meta .telemetry-item .eyebrow {
+    opacity: 0.55;
+    margin: 0;
+}
+
+.hero-meta .telemetry-item time,
+.hero-meta .telemetry-item > span:not(.eyebrow) {
+    color: var(--text);
+}
+
+
+/* ---------- بج دسته‌بندی (دومین telemetry-item) ---------- */
+
+.hero-meta .telemetry-item:nth-child(2) {
+    padding-inline: 15px;
+}
+
+
+/* ---------- بج تاریخ ---------- */
+
+.hero-meta .telemetry-item:has(.date-switcher) {
+    padding: 6px 5px;
+}
+
+.hero-meta .date-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.hero-meta .date-switcher__stack {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: 150px;
+    min-width: 0;
+    height: 22px;
+    overflow: hidden;
+}
+
+.hero-meta .date-switcher__slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform .35s ease, opacity .35s ease;
+}
+
+.hero-meta .date-switcher__slide:first-child {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.hero-meta .date-switcher__slide:last-child {
+    transform: translateY(100%);
+    opacity: 0;
+}
+
+.hero-meta .date-switcher.is-flipped .date-switcher__slide:first-child {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
+.hero-meta .date-switcher.is-flipped .date-switcher__slide:last-child {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.hero-meta .date-switcher__dots {
+    display: none;
+}
+
+.hero-meta .date-switcher__stack.is-clickable {
+    cursor: pointer;
+}
+
+
+/* ---------- بج زمان مطالعه ---------- */
+
+.hero-meta .telemetry-item--reading {
+    position: relative;
+    display: inline-grid;
+    grid-template-areas: "reading";
+    align-items: center;
+    height: 32px;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding-inline: 5px;
+}
+
+.hero-meta .telemetry-item--reading .reading-normal {
+    grid-area: reading;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: opacity .35s ease, transform .35s ease;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-meta .telemetry-item--reading .reading-normal .eyebrow {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.hero-meta .telemetry-item--reading .reading-value {
+    display: inline-block;
+    white-space: nowrap;
+    text-align: start;
+    margin: 0;
+    transition: none;
+}
+
+.hero-meta .telemetry-item--reading .reading-alt {
+    grid-area: reading;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: opacity .35s ease, transform .35s ease;
+    pointer-events: none;
+    margin: 0;
+    /* بدون position: absolute */
+}
+
+.hero-meta .telemetry-item--reading.is-showing-alt .reading-normal {
+    opacity: 0;
+    transform: translateY(-100%);
+}
+
+.hero-meta .telemetry-item--reading.is-showing-alt .reading-alt {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ---------- جداکننده دسته‌بندی ---------- */
+
+.hero-meta .category-divider {
+    display: inline-block;
+    width: 1px;
+    height: 0.9em;
+    background: var(--text-muted);
+    opacity: 0.4;
+    margin: 0 6px;
+    vertical-align: middle;
+}
+
+/* :::::::::::::::::::::::::: HERO COMMENTS BADGE :::::::::::::::::::::::::: */
+
+.hero-comments-badge {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 50px;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 4px;
+    background:transparent;
+    border: none;
+    border-radius: 999px;
+    direction: rtl;
+    height: 32px;
+    box-sizing: border-box;
+    font-size: 10px;
+}
+
+.hero-comments-badge,
+.hero-comments-badge * {
+    font-size: 10px !important;
+}
+
+/* آواتارها */
+.hero-comments-badge__avatars {
+    display: inline-flex;
+    align-items: center;
+}
+
+.hero-comments-badge__avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #0D0D0D;
+    background: var(--bg-card);
+    margin-inline-start: -7px;
+    flex-shrink: 0;
+}
+
+.hero-comments-badge__avatar:first-child {
+    margin-inline-start: 0;
+}
+
+.hero-comments-badge__avatar--initial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--accent);
+}
+
+.hero-comments-badge__divider {
+    display: inline-block;
+    width: 0.5px;
+    height: 0.9em;
+    background: var(--text-muted);
+    opacity: 0.4;
+    margin: 5px;
+    vertical-align: middle;
+    will-change: auto;
+    transform: none;
+    contain: none;
+}
+
+/* تعداد کامنت */
+.hero-comments-badge__count {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+/* امتیاز */
+.hero-comments-badge__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.hero-comments-badge__star {
+    color: var(--accent);
+    font-size: 10px;
+    line-height: 1;
+}
+
+.hero-comments-badge__star--empty {
+    opacity: 0.3;
+}
+
+.hero-comments-badge__rating-value {
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* موبایل */
+@media (max-width: 767px) {
+    .hero-comments-badge {
+        gap: 8px;
+        padding: 5px 10px;
+        height: 36px;
+    }
+
+    .hero-comments-badge__avatar {
+        width: 22px;
+        height: 22px;
+    }
+
+    .hero-comments-badge__count,
+    .hero-comments-badge__rating {
+        font-size: 10px;
+    }
+}
+/* ============================================================
+   ریسپانسیو — موبایل: ۶ blob
    ============================================================ */
 
 @media (max-width: 767px) {
@@ -414,8 +774,6 @@
     .hero-aurora__blob--2 { width: 160px; height: 160px; top: -70px; left: 14%; }
     .hero-aurora__blob--6 { width: 290px; height: 290px; top: -160px; right: -110px; }
     .hero-aurora__blob--7 { width: 150px; height: 150px; top: -65px; right: 12%; }
-
-    /* دو blob پخش‌شده در موبایل */
     .hero-aurora__blob--10 { width: 120px; height: 120px; top: 42%; left: 22%; }
     .hero-aurora__blob--11 { width: 110px; height: 110px; top: 62%; right: 18%; }
 
@@ -429,21 +787,27 @@
     }
 
     .hero-aurora__blob { filter: blur(40px); }
+
+    .hero-meta {
+        gap: 6px 8px;
+    }
+
+    .hero-meta .telemetry-item,
+    .hero-meta .meta-author-group {
+        padding: 5px 10px;
+    }
 }
 
 
 /* ============================================================
-   احترام به prefers-reduced-motion
+   REDUCED MOTION
    ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
     .hero-aurora__blob {
         animation: none;
     }
-}
-/* :::::::::::::::::::::::::: REDUCED MOTION :::::::::::::::::::::::::: */
 
-@media (prefers-reduced-motion: reduce) {
     .hero-section .hero-title h1,
     .hero-section .hero-title h1 * {
         animation: none;
@@ -454,7 +818,7 @@
 }
 
 
-/* :::::::::::::::::::::::::: 320PX - XS - IPHONE 5 (320X568) :::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: 320PX :::::::::::::::::::::::::: */
 
 @media (min-width: 320px) {
     @media (max-width: 768px) {
@@ -468,9 +832,9 @@
         .hero-section .hero-title {
             width: 100%;
             max-width: 100%;
-            align-self: stretch;
-            margin-left: 0;
-            margin-right: 0;
+            align-self: center;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .hero-container {
@@ -517,7 +881,7 @@
 }
 
 
-/* :::::::::::::::::::::::::: 380PX - S - GALAXY Z FLIP 3 / S24 ULTRA (380X880) :::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: 380PX :::::::::::::::::::::::::: */
 
 @media (min-width: 380px) {
 
@@ -528,7 +892,7 @@
 }
 
 
-/* :::::::::::::::::::::::::: 440PX - S+ - IPHONE 17 PRO MAX (440X956) :::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: 440PX :::::::::::::::::::::::::: */
 
 @media (min-width: 440px) {
 
@@ -539,7 +903,7 @@
 }
 
 
-/* :::::::::::::::::::::::::: 480PX - M - LARGE MOBILE :::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: 480PX :::::::::::::::::::::::::: */
 
 @media (min-width: 480px) {
 
@@ -550,7 +914,7 @@
 }
 
 
-/* :::::::::::::::::::::::::: 768PX - TAB - IPAD MINI / GALAXY FOLD INNER (768X1024) :::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: 768PX :::::::::::::::::::::::::: */
 
 @media (min-width: 768px) {
     .hero-section .hero-title {
@@ -569,14 +933,14 @@
 
     [dir="rtl"] .hero-section .hero-title h1 .h1_sub,
     [dir="rtl"] .hero-section .hero-title h1 .hero-title__sub {
-        text-align: right;
-        text-align-last: right;
+        text-align: center;
+        text-align-last: center;
     }
 
     [dir="ltr"] .hero-section .hero-title h1 .h1_sub,
     [dir="ltr"] .hero-section .hero-title h1 .hero-title__sub {
-        text-align: left;
-        text-align-last: left;
+        text-align: center;
+        text-align-last: center;
     }
 
     @media (max-width: 1023px) and (orientation: portrait) {
@@ -623,7 +987,7 @@
 }
 
 
-/* :::::::::::::::::::::::::: 800PX - TAB+ - GALAXY TAB S7 (800X1280) :::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: 800PX :::::::::::::::::::::::::: */
 
 @media (min-width: 800px) {
     @media (max-width: 1100px) and (orientation: portrait) {
@@ -658,13 +1022,13 @@
 }
 
 
-/* :::::::::::::::::::::::::: 1024PX - L - IPAD PRO 13 (1024X1376) :::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: 1024PX :::::::::::::::::::::::::: */
 
 @media (min-width: 1024px) {
     @media (max-height: 800px) and (min-width: 1020px) and (max-width: 1030px) and (orientation: landscape) {
         .hero-section .hero-title {
-            --title-fg: #0D0D0D;
-            --title-stroke: rgba(245, 245, 245, 0.3);
+            --title-fg: #F5F5F5;
+            --title-stroke: rgba(13, 13, 13, 0.3);
         }
     }
 
@@ -715,12 +1079,12 @@
     @media (pointer: fine) and (hover: hover) {
         [dir="rtl"] .hero-section .hero-title h1,
         [dir="rtl"] .hero-section .hero-title h1 .split-title {
-            text-align: right;
+            text-align: center;
         }
 
         [dir="ltr"] .hero-section .hero-title h1,
         [dir="ltr"] .hero-section .hero-title h1 .split-title {
-            text-align: left;
+            text-align: center;
         }
     }
 }
@@ -730,121 +1094,121 @@
 }
 
 
-/* :::::::::::::::::::::::::: 1366PX - XL - DESKTOP / LAPTOP FHD :::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: 1366PX :::::::::::::::::::::::::: */
 
 @media (min-width: 1366px) {
 
 }
 
 
-/* :::::::::::::::::::::::::: 1920PX - 2XL - FULL HD / 2K :::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: 1920PX :::::::::::::::::::::::::: */
 
 @media (min-width: 1920px) {
 
 }
 
 
-/* :::::::::::::::::::::::::: 2560PX - UW - ULTRAWIDE / 4K UHD :::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: 2560PX :::::::::::::::::::::::::: */
 
 @media (min-width: 2560px) {
 
 }
 
 
-/* :::::::::::::::::::::::::: LANDSCAPE PHONE - GENERAL LOW HEIGHT :::::::::::::::::::::::::: */
+/* :::::::::::::::::::::::::: LANDSCAPE PHONE :::::::::::::::::::::::::: */
 
 @media (max-height: 500px) and (orientation: landscape) {
     .hero-section .hero-title {
-        --title-fg: #0D0D0D;
-        --title-stroke: rgba(245, 245, 245, 0.3);
+        --title-fg: #F5F5F5;
+        --title-stroke: rgba(13, 13, 13, 0.3);
     }
 
     @media (min-width: 560px) and (max-width: 580px) and (max-height: 350px) and (orientation: landscape) {
         [dir="rtl"] .hero-section .hero-title {
-            align-self: flex-end;
+            align-self: center;
             width: 50%;
             max-width: 50%;
             margin-left: auto;
-            margin-right: 30px;
-            text-align: right;
+            margin-right: auto;
+            text-align: center;
         }
 
         [dir="rtl"] .hero-section .hero-title h1 {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            align-items: center;
             width: 100%;
             max-width: 100%;
             gap: 0.3em;
-            text-align: right;
+            text-align: center;
             font-size: 2rem;
         }
 
         [dir="rtl"] .hero-section .hero-title h1 .split-title {
             display: flex;
             flex-direction: row;
-            justify-content: flex-start;
+            justify-content: center;
             align-items: center;
             flex-wrap: wrap;
             width: 100%;
             direction: rtl;
-            text-align: right;
+            text-align: center;
         }
 
         [dir="rtl"] .hero-section .hero-title h1 .h1_sub {
             display: block;
-            align-self: flex-start;
+            align-self: center;
             width: auto;
             max-width: 100%;
             direction: rtl;
-            text-align: right;
-            text-align-last: right;
-            margin-right: 0;
+            text-align: center;
+            text-align-last: center;
+            margin-right: auto;
             margin-left: auto;
             margin-top: -5px;
             font-size: 0.5em;
         }
 
         [dir="ltr"] .hero-section .hero-title {
-            align-self: flex-end;
+            align-self: center;
             width: 50%;
             max-width: 50%;
-            margin-left: 30px;
+            margin-left: auto;
             margin-right: auto;
-            text-align: left;
+            text-align: center;
         }
 
         [dir="ltr"] .hero-section .hero-title h1 {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            align-items: center;
             width: 100%;
             max-width: 100%;
             gap: 0.3em;
-            text-align: left;
+            text-align: center;
             font-size: 2rem;
         }
 
         [dir="ltr"] .hero-section .hero-title h1 .split-title {
             display: flex;
             flex-direction: row;
-            justify-content: flex-start;
+            justify-content: center;
             align-items: center;
             flex-wrap: wrap;
             width: 100%;
             direction: ltr;
-            text-align: left;
+            text-align: center;
         }
 
         [dir="ltr"] .hero-section .hero-title h1 .h1_sub {
             display: block;
-            align-self: flex-start;
+            align-self: center;
             width: auto;
             max-width: 100%;
             direction: ltr;
-            text-align: left;
-            text-align-last: left;
-            margin-left: 0;
+            text-align: center;
+            text-align-last: center;
+            margin-left: auto;
             margin-right: auto;
             margin-top: -5px;
             font-size: 0.5em;
@@ -853,87 +1217,87 @@
 
     @media (min-width: 850px) and (max-width: 899px) and (max-height: 500px) and (orientation: landscape) {
         [dir="rtl"] .hero-section .hero-title {
-            align-self: flex-end;
+            align-self: center;
             width: 50%;
             max-width: 50%;
             margin-left: auto;
-            margin-right: 50px;
-            text-align: right;
+            margin-right: auto;
+            text-align: center;
         }
 
         [dir="rtl"] .hero-section .hero-title h1 {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            align-items: center;
             width: 100%;
             max-width: 100%;
             gap: 0.5em;
-            text-align: right;
+            text-align: center;
         }
 
         [dir="rtl"] .hero-section .hero-title h1 .split-title {
             display: flex;
             flex-direction: row;
-            justify-content: flex-start;
+            justify-content: center;
             align-items: center;
             flex-wrap: wrap;
             width: 100%;
             direction: rtl;
-            text-align: right;
+            text-align: center;
         }
 
         [dir="rtl"] .hero-section .hero-title h1 .h1_sub {
             display: block;
-            align-self: flex-start;
+            align-self: center;
             width: auto;
             max-width: 100%;
             direction: rtl;
-            text-align: right;
-            text-align-last: right;
-            margin-right: 0;
+            text-align: center;
+            text-align-last: center;
+            margin-right: auto;
             margin-left: auto;
             margin-top: -10px;
         }
 
         [dir="ltr"] .hero-section .hero-title {
-            align-self: flex-end;
+            align-self: center;
             width: 50%;
             max-width: 50%;
-            margin-left: 50px;
+            margin-left: auto;
             margin-right: auto;
-            text-align: left;
+            text-align: center;
         }
 
         [dir="ltr"] .hero-section .hero-title h1 {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            align-items: center;
             width: 100%;
             max-width: 100%;
             gap: 0.5em;
-            text-align: left;
+            text-align: center;
         }
 
         [dir="ltr"] .hero-section .hero-title h1 .split-title {
             display: flex;
             flex-direction: row;
-            justify-content: flex-start;
+            justify-content: center;
             align-items: center;
             flex-wrap: wrap;
             width: 100%;
             direction: ltr;
-            text-align: left;
+            text-align: center;
         }
 
         [dir="ltr"] .hero-section .hero-title h1 .h1_sub {
             display: block;
-            align-self: flex-start;
+            align-self: center;
             width: auto;
             max-width: 100%;
             direction: ltr;
-            text-align: left;
-            text-align-last: left;
-            margin-left: 0;
+            text-align: center;
+            text-align-last: center;
+            margin-left: auto;
             margin-right: auto;
             margin-top: -10px;
         }
@@ -941,87 +1305,87 @@
 
     @media (min-width: 860px) and (max-width: 899px) and (max-height: 400px) and (orientation: landscape) {
         [dir="rtl"] .hero-section .hero-title {
-            align-self: flex-end;
+            align-self: center;
             width: 50%;
             max-width: 50%;
             margin-left: auto;
-            margin-right: 50px;
-            text-align: right;
+            margin-right: auto;
+            text-align: center;
         }
 
         [dir="rtl"] .hero-section .hero-title h1 {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            align-items: center;
             width: 100%;
             max-width: 100%;
             gap: 0.4em;
-            text-align: right;
+            text-align: center;
         }
 
         [dir="rtl"] .hero-section .hero-title h1 .split-title {
             display: flex;
             flex-direction: row;
-            justify-content: flex-start;
+            justify-content: center;
             align-items: center;
             flex-wrap: wrap;
             width: 100%;
             direction: rtl;
-            text-align: right;
+            text-align: center;
         }
 
         [dir="rtl"] .hero-section .hero-title h1 .h1_sub {
             display: block;
-            align-self: flex-start;
+            align-self: center;
             width: auto;
             max-width: 100%;
             direction: rtl;
-            text-align: right;
-            text-align-last: right;
-            margin-right: 0;
+            text-align: center;
+            text-align-last: center;
+            margin-right: auto;
             margin-left: auto;
             margin-top: -10px;
         }
 
         [dir="ltr"] .hero-section .hero-title {
-            align-self: flex-end;
+            align-self: center;
             width: 50%;
             max-width: 50%;
-            margin-left: 50px;
+            margin-left: auto;
             margin-right: auto;
-            text-align: left;
+            text-align: center;
         }
 
         [dir="ltr"] .hero-section .hero-title h1 {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            align-items: center;
             width: 100%;
             max-width: 100%;
             gap: 0.4em;
-            text-align: left;
+            text-align: center;
         }
 
         [dir="ltr"] .hero-section .hero-title h1 .split-title {
             display: flex;
             flex-direction: row;
-            justify-content: flex-start;
+            justify-content: center;
             align-items: center;
             flex-wrap: wrap;
             width: 100%;
             direction: ltr;
-            text-align: left;
+            text-align: center;
         }
 
         [dir="ltr"] .hero-section .hero-title h1 .h1_sub {
             display: block;
-            align-self: flex-start;
+            align-self: center;
             width: auto;
             max-width: 100%;
             direction: ltr;
-            text-align: left;
-            text-align-last: left;
-            margin-left: 0;
+            text-align: center;
+            text-align-last: center;
+            margin-left: auto;
             margin-right: auto;
             margin-top: -10px;
         }
@@ -1029,87 +1393,87 @@
 
     @media (min-width: 900px) and (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
         [dir="rtl"] .hero-section .hero-title {
-            align-self: flex-end;
+            align-self: center;
             width: 50%;
             max-width: 50%;
             margin-left: auto;
-            margin-right: 50px;
-            text-align: right;
+            margin-right: auto;
+            text-align: center;
         }
 
         [dir="rtl"] .hero-section .hero-title h1 {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            align-items: center;
             width: 100%;
             max-width: 100%;
             gap: 0.5em;
-            text-align: right;
+            text-align: center;
         }
 
         [dir="rtl"] .hero-section .hero-title h1 .split-title {
             display: flex;
             flex-direction: row;
-            justify-content: flex-start;
+            justify-content: center;
             align-items: center;
             flex-wrap: wrap;
             width: 100%;
             direction: rtl;
-            text-align: right;
+            text-align: center;
         }
 
         [dir="rtl"] .hero-section .hero-title h1 .h1_sub {
             display: block;
-            align-self: flex-start;
+            align-self: center;
             width: auto;
             max-width: 100%;
             direction: rtl;
-            text-align: right;
-            text-align-last: right;
-            margin-right: 0;
+            text-align: center;
+            text-align-last: center;
+            margin-right: auto;
             margin-left: auto;
             margin-top: -10px;
         }
 
         [dir="ltr"] .hero-section .hero-title {
-            align-self: flex-end;
+            align-self: center;
             width: 50%;
             max-width: 50%;
-            margin-left: 50px;
+            margin-left: auto;
             margin-right: auto;
-            text-align: left;
+            text-align: center;
         }
 
         [dir="ltr"] .hero-section .hero-title h1 {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            align-items: center;
             width: 100%;
             max-width: 100%;
             gap: 0.5em;
-            text-align: left;
+            text-align: center;
         }
 
         [dir="ltr"] .hero-section .hero-title h1 .split-title {
             display: flex;
             flex-direction: row;
-            justify-content: flex-start;
+            justify-content: center;
             align-items: center;
             flex-wrap: wrap;
             width: 100%;
             direction: ltr;
-            text-align: left;
+            text-align: center;
         }
 
         [dir="ltr"] .hero-section .hero-title h1 .h1_sub {
             display: block;
-            align-self: flex-start;
+            align-self: center;
             width: auto;
             max-width: 100%;
             direction: ltr;
-            text-align: left;
-            text-align-last: left;
-            margin-left: 0;
+            text-align: center;
+            text-align-last: center;
+            margin-left: auto;
             margin-right: auto;
             margin-top: -10px;
         }

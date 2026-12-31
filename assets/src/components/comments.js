@@ -388,6 +388,7 @@
 
         render(data || []);
         revealComments();
+            renderHeroBadge(data || []);
     }
 
     // ═══════════════════════════════════════════════════════════
@@ -493,6 +494,57 @@
             </div>
         `;
     }
+
+    /* ═══════════════════════════════════════════════════════════
+   HERO COMMENTS BADGE
+   ═══════════════════════════════════════════════════════════ */
+
+function renderHeroBadge(comments, ratingAvg = null) {
+    const badge = document.querySelector('[data-comments-badge]');
+    if (!badge) return;
+
+    // ۳ آواتار (اولویت با کسایی که user_avatar دارن)
+    const withAvatar = comments.filter(c => c.user_avatar);
+    const withoutAvatar = comments.filter(c => !c.user_avatar);
+    const picked = [...withAvatar, ...withoutAvatar].slice(0, 3);
+
+    const avatarsHtml = picked.map(c => {
+        if (c.user_avatar) {
+            return `<img class="hero-comments-badge__avatar" src="${escapeHtml(c.user_avatar)}" alt="" loading="lazy">`;
+        }
+        const initial = (c.author_name || '?').trim().charAt(0).toUpperCase();
+        return `<span class="hero-comments-badge__avatar hero-comments-badge__avatar--initial">${escapeHtml(initial)}</span>`;
+    }).join('');
+
+    // تعداد کامنت
+    const countText = comments.length === 0
+        ? t('comments.emptyCount')
+        : t('comments.count', { count: toLocalizedNum(comments.length) });
+
+    // امتیاز (ستاره‌ها ۱ تا ۵)
+    const avg = ratingAvg != null ? Number(ratingAvg) : 0;
+    const fullStars = Math.round(avg);
+    const stars = Array.from({ length: 5 }, (_, i) =>
+        `<span class="hero-comments-badge__star${i < fullStars ? '' : ' hero-comments-badge__star--empty'}">★</span>`
+    ).join('');
+
+badge.innerHTML = `
+    ${picked.length ? `<div class="hero-comments-badge__avatars" data-cursor="disabled">${avatarsHtml}</div>` : ''}
+    ${picked.length ? `<span class="hero-comments-badge__divider" data-cursor="disabled"></span>` : ''}
+    <span class="hero-comments-badge__count" data-cursor="disabled">${countText}</span>
+    <span class="hero-comments-badge__divider" data-cursor="disabled"></span>
+    <span class="hero-comments-badge__rating" data-cursor="disabled">
+        ${stars}
+        <span class="hero-comments-badge__rating-value" data-cursor="disabled">${avg > 0 ? avg.toFixed(1) : '—'}</span>
+    </span>
+`;
+
+setTimeout(() => {
+    badge.querySelectorAll('.hero-comments-badge__divider').forEach(el => {
+        el.removeAttribute('style');
+    });
+}, 2000);
+}
 
     // ═══════════════════════════════════════════════════════════
     //  REPLY
